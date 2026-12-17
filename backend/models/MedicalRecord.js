@@ -32,6 +32,9 @@ const medicalRecordSchema = new mongoose.Schema(
     profileId: { type: mongoose.Schema.Types.ObjectId, ref: 'FamilyProfile', default: null },
     // Who actually uploaded it (may differ from owner when shared access is used)
     uploadedByUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+    // Shared-access edit tracking (record itself stays with its owner)
+    lastEditedByUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+    lastEditedAt:       { type: Date, default: null },
 
     recordType: {
       type: String,

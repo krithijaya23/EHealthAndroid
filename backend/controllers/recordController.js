@@ -1,6 +1,9 @@
 ﻿const MedicalRecord = require("../models/MedicalRecord");
-const { runOCR }    = require("../services/ocrService");
+const FamilyProfile = require("../models/FamilyProfile");
+const AccessControl = require("../models/AccessControl");
+const { runOCR } = require("../services/ocrService");
 const { successResponse, errorResponse } = require("../utils/apiResponse");
+const { getUsableGrant, grantAllows, canAccessRecord, logAudit } = require("../middleware/permissions");
 
 const parseJSON = (str, fallback = []) => {
   if (!str) return fallback;
@@ -8,26 +11,7 @@ const parseJSON = (str, fallback = []) => {
   try { return JSON.parse(str); } catch { return fallback; }
 };
 
-const canAccessRecord = async (record, userId, userEmail, requireWrite = false) => {
-  const uid = userId.toString();
-  // Owner check
-  if (record.ownerUserId && record.ownerUserId.toString() === uid) return true;
-  // Uploader check — user who uploaded the record can always access/delete it
-  if (record.uploadedByUserId && record.uploadedByUserId.toString() === uid) return true;
-  // Shared access check
-  const AccessControl = require("../models/AccessControl");
-  const query = {
-    ownerUserId: record.ownerUserId,
-    $or: [{ targetUserId: userId }, { targetEmail: userEmail }],
-    status: "active",
-    expiryDate: { $gt: new Date() },
-  };
-  if (requireWrite) query.accessType = { $in: ["upload", "manage"] };
-  const access = await AccessControl.findOne(query);
-  return !!access;
-};
-
-// POST /api/records/ocr-extract
+// POST /api/records/ocr-extract — OCR only, never persists
 const ocrExtract = async (req, res, next) => {
   try {
     if (!req.file) return errorResponse(res, 400, "No file uploaded");
@@ -49,7 +33,10 @@ const ocrExtract = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
-// POST /api/records/upload
+// POST /api/records/upload — saves into the OWNER's record collection.
+// Normal upload → owner = authenticated user.
+// Shared upload (ownerUserId supplied and different) → validates a usable,
+// non-expired grant with upload permission and a profile owned by that owner.
 const uploadRecord = async (req, res, next) => {
   try {
     const b = req.body;
@@ -61,10 +48,33 @@ const uploadRecord = async (req, res, next) => {
       } catch (e) { console.error("OCR:", e.message); }
     }
 
-    // ownerUserId is ALWAYS the authenticated user's _id.
-    // profileId is an optional tag indicating which family profile this record belongs to.
-    const ownerUserId      = req.user._id;
-    const uploadedByUserId = null; // same user uploading their own record
+    // ── Resolve the resource owner ──────────────────────────────────────────
+    let ownerUserId = req.user._id;
+    let uploadedByUserId = null;
+    let grant = null;
+
+    const requestedOwner = b.ownerUserId && b.ownerUserId !== req.user._id.toString()
+      ? b.ownerUserId : null;
+
+    if (requestedOwner) {
+      // Shared-context upload — enforce permission + expiry + profile ownership
+      grant = await getUsableGrant(requestedOwner, req.user);
+      if (!grant) return errorResponse(res, 403, "Access denied — no active sharing permission for this owner");
+      if (!grantAllows(grant, "upload"))
+        return errorResponse(res, 403, "Upload permission not granted for this shared profile");
+      if (b.profileId) {
+        const profile = await FamilyProfile.findOne({ _id: b.profileId, ownerUserId: requestedOwner });
+        if (!profile) return errorResponse(res, 403, "Shared profile does not belong to the record owner");
+        if (!grant.coversProfile(b.profileId))
+          return errorResponse(res, 403, "This shared profile is not covered by your access grant");
+      } else {
+        return errorResponse(res, 400, "A shared profile must be selected for shared uploads");
+      }
+      ownerUserId = requestedOwner;
+      uploadedByUserId = req.user._id; // preserve recipient identity
+      grant.lastActivityAt = new Date();
+      await grant.save().catch(() => {});
+    }
 
     const medicines = parseJSON(b.medicines).length > 0 ? parseJSON(b.medicines) : (ocrData.medicines || []);
     const labTests  = parseJSON(b.labTests).length  > 0 ? parseJSON(b.labTests)  : (ocrData.labTests  || []);
@@ -74,6 +84,7 @@ const uploadRecord = async (req, res, next) => {
       ownerUserId,
       uploadedByUserId,
       profileId:            b.profileId            || null,
+      recordType:           b.recordType           || ocrData.documentType    || "Other",
       doctorName:           b.doctorName           || ocrData.doctorName      || "",
       hospitalName:         b.hospitalName         || ocrData.hospitalName    || "",
       diagnosis:            b.diagnosis            || ocrData.diagnosis       || "",
@@ -103,6 +114,17 @@ const uploadRecord = async (req, res, next) => {
       fileMimeType:     req.file?.mimetype      || "",
     });
 
+    logAudit({
+      ownerUserId,
+      actorUserId: req.user._id,
+      actorEmail: req.user.email,
+      action: "record_uploaded",
+      recordId: record._id,
+      accessControlId: grant ? grant._id : null,
+      profileId: record.profileId,
+      detail: grant ? "uploaded via shared access" : "uploaded by owner",
+    });
+
     if (req.file?.filename) {
       console.log(`📎 File saved: ${req.file.filename} (${req.file.originalname}, ${req.file.mimetype})`);
     } else {
@@ -116,16 +138,43 @@ const uploadRecord = async (req, res, next) => {
   }
 };
 
-// GET /api/records
+// GET /api/records — own records (owner OR uploader), or a shared owner's
+// records when ?ownerUserId= belongs to an owner who granted view access.
 const getRecords = async (req, res, next) => {
   try {
-    const { search, recordType, startDate, endDate, page = 1, limit = 10 } = req.query;
+    const { ownerUserId, profileId, search, recordType, startDate, endDate, page = 1, limit = 10 } = req.query;
 
-    // Base filter: user owns OR uploaded the record
+    let targetOwner = req.user._id;
+    let grant = null;
+
+    if (ownerUserId && ownerUserId !== req.user._id.toString()) {
+      grant = await getUsableGrant(ownerUserId, req.user);
+      if (!grant) return errorResponse(res, 403, "Access denied or expired");
+      if (!grantAllows(grant, "view")) return errorResponse(res, 403, "View permission not granted");
+      targetOwner = ownerUserId;
+
+      grant.lastActivityAt = new Date();
+      await grant.save().catch(() => {});
+
+      logAudit({ ownerUserId: targetOwner, actorUserId: req.user._id,
+        actorEmail: req.user.email, action: "record_viewed",
+        accessControlId: grant._id, profileId: profileId || null,
+        detail: "recipient listed shared records" });
+    }
+
     const baseFilter = {
-      $or: [{ ownerUserId: req.user._id }, { uploadedByUserId: req.user._id }],
+      $or: [
+        { ownerUserId: targetOwner },
+        ...(targetOwner.equals(req.user._id) ? [{ uploadedByUserId: req.user._id }] : []),
+      ],
       isDeleted: false,
+      ...(targetOwner.equals(req.user._id) ? {} : { ownerUserId: targetOwner }),
     };
+
+    if (targetOwner.equals(req.user._id) && !profileId) {
+      // own full history — keep owner-or-uploader scope
+    }
+    if (profileId) baseFilter.profileId = profileId;
 
     if (recordType) baseFilter.recordType = recordType;
     if (startDate || endDate) {
@@ -134,7 +183,6 @@ const getRecords = async (req, res, next) => {
       if (endDate)   baseFilter.visitDate.$lte = new Date(endDate);
     }
 
-    // Search needs to be wrapped so it ANDs with $or above
     let query = baseFilter;
     if (search) {
       query = {
@@ -154,7 +202,8 @@ const getRecords = async (req, res, next) => {
       .sort({ visitDate: -1 })
       .skip((parseInt(page) - 1) * parseInt(limit))
       .limit(parseInt(limit))
-      .populate("uploadedByUserId", "fullName email role");
+      .populate("uploadedByUserId", "fullName email role")
+      .populate("lastEditedByUserId", "fullName email");
 
     return successResponse(res, 200, "Records fetched", {
       records,
@@ -163,24 +212,38 @@ const getRecords = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
-// GET /api/records/detail/:id
+// GET /api/records/detail/:id — owner / uploader / view-permitted recipient
 const getRecord = async (req, res, next) => {
   try {
-    const record = await MedicalRecord.findById(req.params.id).populate("uploadedByUserId", "fullName email role");
+    const record = await MedicalRecord.findById(req.params.id)
+      .populate("uploadedByUserId", "fullName email role")
+      .populate("lastEditedByUserId", "fullName email");
     if (!record || record.isDeleted) return errorResponse(res, 404, "Record not found");
-    const hasAccess = await canAccessRecord(record, req.user._id, req.user.email);
-    if (!hasAccess) return errorResponse(res, 403, "Access denied");
-    return successResponse(res, 200, "Record fetched", { record });
+
+    const { allowed, grant } = await canAccessRecord({ record, user: req.user, permission: "view" });
+    if (!allowed) return errorResponse(res, 403, "Access denied");
+
+    if (grant) {
+      logAudit({ ownerUserId: record.ownerUserId, actorUserId: req.user._id,
+        actorEmail: req.user.email, action: "record_viewed", recordId: record._id,
+        accessControlId: grant._id, profileId: record.profileId });
+    }
+
+    const plain = record.toObject();
+    plain.uploadedByName  = record.uploadedByUserId?.fullName  || null;
+    plain.lastEditedByName = record.lastEditedByUserId?.fullName || null;
+
+    return successResponse(res, 200, "Record fetched", { record: plain });
   } catch (error) { next(error); }
 };
 
-// GET /api/records/detail/:id/download
+// GET /api/records/detail/:id/download — text export of extracted data
 const downloadRecord = async (req, res, next) => {
   try {
     const record = await MedicalRecord.findById(req.params.id);
     if (!record || record.isDeleted) return errorResponse(res, 404, "Record not found");
-    const hasAccess = await canAccessRecord(record, req.user._id, req.user.email);
-    if (!hasAccess) return errorResponse(res, 403, "Access denied");
+    const { allowed } = await canAccessRecord({ record, user: req.user, permission: "view" });
+    if (!allowed) return errorResponse(res, 403, "Access denied");
 
     const lines = [];
     const add = (label, value) => { if (value) lines.push(`${label}: ${value}`); };
@@ -216,13 +279,13 @@ const downloadRecord = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
-// GET /api/records/detail/:id/file
+// GET /api/records/detail/:id/file — original document stream
 const serveFile = async (req, res, next) => {
   try {
     const record = await MedicalRecord.findById(req.params.id);
     if (!record || record.isDeleted) return errorResponse(res, 404, "Record not found");
-    const hasAccess = await canAccessRecord(record, req.user._id, req.user.email);
-    if (!hasAccess) return errorResponse(res, 403, "Access denied");
+    const { allowed } = await canAccessRecord({ record, user: req.user, permission: "view" });
+    if (!allowed) return errorResponse(res, 403, "Access denied");
     if (!record.filePath) return errorResponse(res, 404, "No file attached to this record");
 
     const { UPLOADS_DIR } = require("../middleware/uploadMiddleware");
@@ -238,34 +301,59 @@ const serveFile = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
-// PUT /api/records/:id
+// PUT /api/records/:id — owner always; recipient only with usable edit grant
+// covering the record's profile. Updates the OWNER's original document
+// in place (same record id, same owner) and tracks who edited and when.
 const updateRecord = async (req, res, next) => {
   try {
     const record = await MedicalRecord.findById(req.params.id);
     if (!record || record.isDeleted) return errorResponse(res, 404, "Record not found");
-    const hasAccess = await canAccessRecord(record, req.user._id, req.user.email, true);
-    if (!hasAccess) return errorResponse(res, 403, "Access denied");
 
+    const { allowed, grant } = await canAccessRecord({ record, user: req.user, permission: "edit" });
+    if (!allowed) return errorResponse(res, 403, "Edit permission not granted for this record");
+
+    const b = req.body;
     const fields = ["recordType","doctorName","hospitalName","diagnosis","notes","visitDate","labName","patientName","impression","scanType","bodyPart","findings","admissionDate","dischargeDate","treatmentSummary","dischargeAdvice","conditionAtDischarge","billNumber","totalAmount"];
-    fields.forEach(f => { if (req.body[f] !== undefined) record[f] = req.body[f]; });
-    if (req.body.medicines  !== undefined) record.medicines  = parseJSON(req.body.medicines);
-    if (req.body.labTests   !== undefined) record.labTests   = parseJSON(req.body.labTests);
-    if (req.body.lineItems  !== undefined) record.lineItems  = parseJSON(req.body.lineItems);
+    fields.forEach(f => { if (b[f] !== undefined) record[f] = b[f]; });
+    if (b.medicines  !== undefined) record.medicines  = parseJSON(b.medicines);
+    if (b.labTests   !== undefined) record.labTests   = parseJSON(b.labTests);
+    if (b.lineItems  !== undefined) record.lineItems  = parseJSON(b.lineItems);
 
+    // Ownership preserved; editor identity + timestamp tracked
+    record.lastEditedByUserId = req.user._id;
+    record.lastEditedAt = new Date();
     await record.save();
-    return successResponse(res, 200, "Record updated", { record });
+
+    logAudit({ ownerUserId: record.ownerUserId, actorUserId: req.user._id,
+      actorEmail: req.user.email, action: "record_edited", recordId: record._id,
+      accessControlId: grant ? grant._id : null, profileId: record.profileId,
+      detail: grant ? "edited via shared access" : "edited by owner" });
+
+    const fresh = await MedicalRecord.findById(record._id)
+      .populate("uploadedByUserId", "fullName email role")
+      .populate("lastEditedByUserId", "fullName email");
+    return successResponse(res, 200, "Record updated", { record: fresh });
   } catch (error) { next(error); }
 };
 
-// DELETE /api/records/:id
+// DELETE /api/records/:id — owner or original uploader only (recipients cannot delete)
 const deleteRecord = async (req, res, next) => {
   try {
     const record = await MedicalRecord.findById(req.params.id);
     if (!record || record.isDeleted) return errorResponse(res, 404, "Record not found");
-    const hasAccess = await canAccessRecord(record, req.user._id, req.user.email, true);
-    if (!hasAccess) return errorResponse(res, 403, "Access denied");
+
+    const uid = req.user._id.toString();
+    const isOwner    = record.ownerUserId && record.ownerUserId.toString() === uid;
+    const isUploader = record.uploadedByUserId && record.uploadedByUserId.toString() === uid;
+    if (!isOwner && !isUploader) return errorResponse(res, 403, "Only the record owner or uploader can delete this record");
+
     record.isDeleted = true;
     await record.save();
+
+    logAudit({ ownerUserId: record.ownerUserId, actorUserId: req.user._id,
+      actorEmail: req.user.email, action: "record_edited", recordId: record._id,
+      profileId: record.profileId, detail: "record deleted (soft)" });
+
     return successResponse(res, 200, "Record deleted successfully");
   } catch (error) { next(error); }
 };

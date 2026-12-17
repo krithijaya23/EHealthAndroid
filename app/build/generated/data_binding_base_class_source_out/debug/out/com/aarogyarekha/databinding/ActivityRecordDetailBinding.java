@@ -31,6 +31,9 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
   public final MaterialButton btnDownload;
 
   @NonNull
+  public final MaterialButton btnEdit;
+
+  @NonNull
   public final MaterialButton btnSave;
 
   @NonNull
@@ -73,6 +76,9 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
   public final TextView tvDoctorName;
 
   @NonNull
+  public final TextView tvEditedBy;
+
+  @NonNull
   public final TextView tvFileName;
 
   @NonNull
@@ -100,23 +106,29 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
   public final TextView tvTreatmentSummary;
 
   @NonNull
+  public final TextView tvUploadedBy;
+
+  @NonNull
   public final TextView tvVisitDate;
 
   private ActivityRecordDetailBinding(@NonNull LinearLayout rootView,
       @NonNull MaterialButton btnDelete, @NonNull MaterialButton btnDownload,
-      @NonNull MaterialButton btnSave, @NonNull CardView cardDischarge,
-      @NonNull CardView cardDownload, @NonNull CardView cardLabTests,
-      @NonNull CardView cardMedicines, @NonNull CardView cardScan, @NonNull ProgressBar progressBar,
-      @NonNull TableLayout tableLabTests, @NonNull TableLayout tableMedicines,
-      @NonNull Toolbar toolbar, @NonNull TextView tvAdmissionDate, @NonNull TextView tvDiagnosis,
+      @NonNull MaterialButton btnEdit, @NonNull MaterialButton btnSave,
+      @NonNull CardView cardDischarge, @NonNull CardView cardDownload,
+      @NonNull CardView cardLabTests, @NonNull CardView cardMedicines, @NonNull CardView cardScan,
+      @NonNull ProgressBar progressBar, @NonNull TableLayout tableLabTests,
+      @NonNull TableLayout tableMedicines, @NonNull Toolbar toolbar,
+      @NonNull TextView tvAdmissionDate, @NonNull TextView tvDiagnosis,
       @NonNull TextView tvDischargeDate, @NonNull TextView tvDoctorName,
-      @NonNull TextView tvFileName, @NonNull TextView tvFileSubtitle, @NonNull TextView tvFindings,
-      @NonNull TextView tvHospitalName, @NonNull TextView tvNotes, @NonNull TextView tvOcrStatus,
-      @NonNull TextView tvRecordType, @NonNull TextView tvScanType,
-      @NonNull TextView tvTreatmentSummary, @NonNull TextView tvVisitDate) {
+      @NonNull TextView tvEditedBy, @NonNull TextView tvFileName, @NonNull TextView tvFileSubtitle,
+      @NonNull TextView tvFindings, @NonNull TextView tvHospitalName, @NonNull TextView tvNotes,
+      @NonNull TextView tvOcrStatus, @NonNull TextView tvRecordType, @NonNull TextView tvScanType,
+      @NonNull TextView tvTreatmentSummary, @NonNull TextView tvUploadedBy,
+      @NonNull TextView tvVisitDate) {
     this.rootView = rootView;
     this.btnDelete = btnDelete;
     this.btnDownload = btnDownload;
+    this.btnEdit = btnEdit;
     this.btnSave = btnSave;
     this.cardDischarge = cardDischarge;
     this.cardDownload = cardDownload;
@@ -131,6 +143,7 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
     this.tvDiagnosis = tvDiagnosis;
     this.tvDischargeDate = tvDischargeDate;
     this.tvDoctorName = tvDoctorName;
+    this.tvEditedBy = tvEditedBy;
     this.tvFileName = tvFileName;
     this.tvFileSubtitle = tvFileSubtitle;
     this.tvFindings = tvFindings;
@@ -140,6 +153,7 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
     this.tvRecordType = tvRecordType;
     this.tvScanType = tvScanType;
     this.tvTreatmentSummary = tvTreatmentSummary;
+    this.tvUploadedBy = tvUploadedBy;
     this.tvVisitDate = tvVisitDate;
   }
 
@@ -179,6 +193,12 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
       id = R.id.btn_download;
       MaterialButton btnDownload = ViewBindings.findChildViewById(rootView, id);
       if (btnDownload == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_edit;
+      MaterialButton btnEdit = ViewBindings.findChildViewById(rootView, id);
+      if (btnEdit == null) {
         break missingId;
       }
 
@@ -266,6 +286,12 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_edited_by;
+      TextView tvEditedBy = ViewBindings.findChildViewById(rootView, id);
+      if (tvEditedBy == null) {
+        break missingId;
+      }
+
       id = R.id.tv_file_name;
       TextView tvFileName = ViewBindings.findChildViewById(rootView, id);
       if (tvFileName == null) {
@@ -320,6 +346,12 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_uploaded_by;
+      TextView tvUploadedBy = ViewBindings.findChildViewById(rootView, id);
+      if (tvUploadedBy == null) {
+        break missingId;
+      }
+
       id = R.id.tv_visit_date;
       TextView tvVisitDate = ViewBindings.findChildViewById(rootView, id);
       if (tvVisitDate == null) {
@@ -327,10 +359,11 @@ public final class ActivityRecordDetailBinding implements ViewBinding {
       }
 
       return new ActivityRecordDetailBinding((LinearLayout) rootView, btnDelete, btnDownload,
-          btnSave, cardDischarge, cardDownload, cardLabTests, cardMedicines, cardScan, progressBar,
-          tableLabTests, tableMedicines, toolbar, tvAdmissionDate, tvDiagnosis, tvDischargeDate,
-          tvDoctorName, tvFileName, tvFileSubtitle, tvFindings, tvHospitalName, tvNotes,
-          tvOcrStatus, tvRecordType, tvScanType, tvTreatmentSummary, tvVisitDate);
+          btnEdit, btnSave, cardDischarge, cardDownload, cardLabTests, cardMedicines, cardScan,
+          progressBar, tableLabTests, tableMedicines, toolbar, tvAdmissionDate, tvDiagnosis,
+          tvDischargeDate, tvDoctorName, tvEditedBy, tvFileName, tvFileSubtitle, tvFindings,
+          tvHospitalName, tvNotes, tvOcrStatus, tvRecordType, tvScanType, tvTreatmentSummary,
+          tvUploadedBy, tvVisitDate);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

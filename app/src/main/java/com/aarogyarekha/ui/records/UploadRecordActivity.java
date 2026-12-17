@@ -25,10 +25,17 @@ import retrofit2.Response;
 
 public class UploadRecordActivity extends AppCompatActivity {
 
+    // Shared-access context (uploading into ANOTHER owner's profile)
+    public static final String EXTRA_SHARED_OWNER_ID       = "shared_owner_id";
+    public static final String EXTRA_SHARED_OWNER_NAME     = "shared_owner_name";
+    public static final String EXTRA_SHARED_PROFILE_ID     = "shared_profile_id";
+    public static final String EXTRA_SHARED_PROFILE_NAME   = "shared_profile_name";
+
     private ActivityUploadRecordBinding binding;
     private Uri selectedFileUri;
     private String selectedFileName;
     private File cachedFile; // kept alive until OcrReviewActivity uploads it
+    private String sharedOwnerId, sharedOwnerName, sharedProfileId, sharedProfileName;
 
     private final ActivityResultLauncher<Intent> filePickerLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(),
@@ -54,6 +61,17 @@ public class UploadRecordActivity extends AppCompatActivity {
         binding.btnSelectFile.setOnClickListener(v -> openFilePicker());
         binding.btnExtract.setOnClickListener(v -> runOcrExtraction());
         binding.btnExtract.setEnabled(false);
+
+        // Shared-access context (from SharedProfileActivity)
+        sharedOwnerId     = getIntent().getStringExtra(EXTRA_SHARED_OWNER_ID);
+        sharedOwnerName  = getIntent().getStringExtra(EXTRA_SHARED_OWNER_NAME);
+        sharedProfileId   = getIntent().getStringExtra(EXTRA_SHARED_PROFILE_ID);
+        sharedProfileName = getIntent().getStringExtra(EXTRA_SHARED_PROFILE_NAME);
+        if (sharedOwnerId != null) {
+            binding.tvSharedBanner.setVisibility(View.VISIBLE);
+            binding.tvSharedBanner.setText("⇪ Uploading into " + (sharedOwnerName != null ? sharedOwnerName : "owner")
+                    + "’s profile — " + (sharedProfileName != null ? sharedProfileName : ""));
+        }
     }
 
     private void openFilePicker() {
@@ -134,6 +152,18 @@ public class UploadRecordActivity extends AppCompatActivity {
                                 String activeProfile = SessionManager.getInstance(UploadRecordActivity.this)
                                         .getActiveProfile();
                                 if (activeProfile != null) intent.putExtra("profile_id", activeProfile);
+
+                                // Forward the shared-access context so the record is
+                                // saved into the OWNER's collection, not the uploader's
+                                if (sharedOwnerId != null) {
+                                    intent.putExtra("shared_owner_id", sharedOwnerId);
+                                    if (sharedOwnerName != null)
+                                        intent.putExtra("shared_owner_name", sharedOwnerName);
+                                    if (sharedProfileId != null)
+                                        intent.putExtra("shared_profile_id", sharedProfileId);
+                                    if (sharedProfileName != null)
+                                        intent.putExtra("shared_profile_name", sharedProfileName);
+                                }
 
                                 startActivity(intent);
                                 finish(); // cachedFile stays in app cache — OcrReviewActivity cleans up

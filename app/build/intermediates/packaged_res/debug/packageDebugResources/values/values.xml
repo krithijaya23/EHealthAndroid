@@ -59,6 +59,7 @@
     <color name="type_vaccination">#DB2777</color>
     <color name="white">#FFFFFF</color>
     <dimen name="toolbar_status_bar_padding">28dp</dimen>
+    <string name="access_control">Access Control</string>
     <string name="active_profile">Active</string>
     <string name="actual_name">Actual Full Name</string>
     <string name="add_profile">Add Profile</string>
@@ -77,12 +78,15 @@
     <string name="diagnosis">Diagnosis</string>
     <string name="diagnosis_distribution">Diagnosis Distribution</string>
     <string name="doctor_name">Doctor Name</string>
+    <string name="edit_record">Edit Record</string>
     <string name="email">Email Address</string>
+    <string name="expiration_label">Expiration</string>
     <string name="extract_with_ai">Extract with AI + OCR</string>
     <string name="extracting">Extracting with AI…</string>
     <string name="family_profiles">Family Profiles</string>
     <string name="forgot_password">Forgot Password?</string>
     <string name="full_name">Full Name</string>
+    <string name="grant_access">Grant Access</string>
     <string name="health_analytics">Health Analytics</string>
     <string name="hospital_name">Hospital / Clinic</string>
     <string name="hospital_visits">Hospital Visits</string>
@@ -102,9 +106,11 @@
     <string name="no_records">No records found</string>
     <string name="notes">Notes</string>
     <string name="password">Password</string>
+    <string name="permissions_label">Permissions</string>
     <string name="pick_time">Pick Date &amp; Time</string>
     <string name="profile_name">Profile Name (e.g. Self, Mom)</string>
     <string name="recent_uploads">Recent Uploads</string>
+    <string name="recipient_email">Recipient Email (registered user)</string>
     <string name="reminder_description">Description (optional)</string>
     <string name="reminder_title">Reminder Title</string>
     <string name="reminders">Reminders</string>
@@ -114,6 +120,8 @@
     <string name="select_file">Select File (PDF / Image)</string>
     <string name="select_profile_first">Please select a family profile first</string>
     <string name="settings">Settings</string>
+    <string name="shared_by_me">Shared By Me</string>
+    <string name="shared_with_me">Shared With Me</string>
     <string name="signup">Create Account</string>
     <string name="this_month">This Month</string>
     <string name="total_records">Total Records</string>

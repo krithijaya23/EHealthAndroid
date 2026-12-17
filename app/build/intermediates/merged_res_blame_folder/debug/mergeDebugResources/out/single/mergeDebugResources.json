@@ -16,16 +16,20 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\mipmap-xxhdpi\\ic_launcher.xml"
     },
     {
-        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_avatar_circle.xml.flat",
-        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_avatar_circle.xml"
-    },
-    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_upload.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\ic_upload.xml"
     },
     {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_avatar_circle.xml.flat",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_avatar_circle.xml"
+    },
+    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\layout_item_reminder.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_reminder.xml"
+    },
+    {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_access_control.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_access_control.xml"
     },
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\layout_fragment_dashboard.xml.flat",
@@ -44,12 +48,12 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\ic_dashboard.xml"
     },
     {
-        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_history.xml.flat",
-        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\ic_history.xml"
-    },
-    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\color_bottom_nav_colors.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\color\\bottom_nav_colors.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_history.xml.flat",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\ic_history.xml"
     },
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_add.xml.flat",
@@ -72,6 +76,10 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_main.xml"
     },
     {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_shared_profile.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_shared_profile.xml"
+    },
+    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\layout_activity_upload_record.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_upload_record.xml"
     },
@@ -80,12 +88,12 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_profile_card.xml"
     },
     {
-        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_badge_red.xml.flat",
-        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_badge_red.xml"
-    },
-    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\mipmap-xhdpi_ic_launcher.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\mipmap-xhdpi\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_badge_red.xml.flat",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_badge_red.xml"
     },
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_badge_yellow.xml.flat",
@@ -124,6 +132,14 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_profiles.xml"
     },
     {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_item_access_card.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/item_access_card.xml"
+    },
+    {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_upload_record.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_upload_record.xml"
+    },
+    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\layout_item_record_card.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_record_card.xml"
     },
@@ -136,8 +152,16 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_splash.xml"
     },
     {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_fragment_settings.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/fragment_settings.xml"
+    },
+    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_bg_badge_green.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_badge_green.xml"
+    },
+    {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_edit_record.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_edit_record.xml"
     },
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_edit.xml.flat",
@@ -184,6 +208,10 @@
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\bg_header_gradient.xml"
     },
     {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_grant_access.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_grant_access.xml"
+    },
+    {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\layout_activity_record_detail.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_record_detail.xml"
     },
@@ -194,6 +222,10 @@
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\drawable_ic_analytics.xml.flat",
         "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\drawable\\ic_analytics.xml"
+    },
+    {
+        "merged": "com.aarogyarekha.app-debug-4:/layout_activity_ocr_review.xml.flat",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_ocr_review.xml"
     },
     {
         "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-debug-4:\\menu_bottom_nav_menu.xml.flat",

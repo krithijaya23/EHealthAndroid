@@ -104,7 +104,7 @@ public class HistoryFragment extends Fragment {
         binding.tvEmpty.setVisibility(View.GONE);
 
         ApiClient.getApiService()
-                .getRecords(session.getBearerToken(), profileId,
+                .getRecords(session.getBearerToken(), null, profileId,
                         1, 20, currentSearch, currentType)
                 .enqueue(new Callback<RecordListResponse>() {
                     @Override

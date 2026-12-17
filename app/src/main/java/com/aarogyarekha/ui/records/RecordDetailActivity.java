@@ -36,6 +36,7 @@ public class RecordDetailActivity extends AppCompatActivity {
     private ActivityRecordDetailBinding binding;
     private MedicalRecord record;
     private String recordId;
+    private boolean sharedCanEdit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,11 +48,18 @@ public class RecordDetailActivity extends AppCompatActivity {
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
         recordId = getIntent().getStringExtra("record_id");
+        sharedCanEdit = getIntent().getBooleanExtra("shared_can_edit", false);
         if (recordId != null) loadRecord();
 
         binding.btnDelete.setOnClickListener(v -> confirmDelete());
         binding.btnDownload.setOnClickListener(v -> viewOriginalFile());
-        binding.btnSave.setOnClickListener(v -> saveToDownloads());    }
+        binding.btnSave.setOnClickListener(v -> saveToDownloads());
+        binding.btnEdit.setOnClickListener(v -> {
+            Intent edit = new Intent(this, EditRecordActivity.class);
+            edit.putExtra("record_id", recordId);
+            startActivity(edit);
+        });
+    }
 
     private void loadRecord() {
         binding.progressBar.setVisibility(View.VISIBLE);
@@ -97,6 +105,26 @@ public class RecordDetailActivity extends AppCompatActivity {
             binding.tvOcrStatus.setText("AI Processed");
             binding.tvOcrStatus.setVisibility(View.VISIBLE);
         }
+
+        // ── Attribution — who uploaded / last edited this record ─────────────
+        binding.tvUploadedBy.setText(notEmpty(record.uploadedByName)
+                ? record.uploadedByName
+                : (record.uploadedByUserId != null ? record.uploadedByUserId : "Record owner"));
+        binding.tvEditedBy.setText(notEmpty(record.lastEditedByName)
+                ? record.lastEditedByName + (notEmpty(record.lastEditedAt)
+                        ? " · " + record.lastEditedAt.substring(0, Math.min(16, record.lastEditedAt.length())).replace('T', ' ')
+                        : "")
+                : "—");
+
+        // ── Edit button — owner/uploader always, recipient only with edit permission ──
+        String uid = SessionManager.getInstance(this).getUserId();
+        boolean isOwnerOrUploader =
+                (uid != null && record.ownerUserId != null && uid.equals(record.ownerUserId))
+                || (uid != null && record.uploadedByUserId != null && uid.equals(record.uploadedByUserId));
+        binding.btnEdit.setVisibility(isOwnerOrUploader || sharedCanEdit ? View.VISIBLE : View.GONE);
+
+        // Recipients without ownership never see the destructive action
+        binding.btnDelete.setVisibility(isOwnerOrUploader ? View.VISIBLE : View.GONE);
 
         // ── Download card ─────────────────────────────────────────────────────
         if (notEmpty(record.filePath) || notEmpty(record.fileOriginalName)) {
@@ -468,6 +496,13 @@ public class RecordDetailActivity extends AppCompatActivity {
 
     private boolean notEmpty(String s) { return s != null && !s.isEmpty(); }
     private String safe(String s) { return s != null ? s : ""; }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Refresh after returning from EditRecordActivity so corrections show immediately
+        if (recordId != null) loadRecord();
+    }
 
     @Override
     public boolean onSupportNavigateUp() { onBackPressed(); return true; }

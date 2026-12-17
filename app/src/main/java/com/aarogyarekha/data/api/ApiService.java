@@ -56,7 +56,8 @@ public interface ApiService {
     // ── RECORDS ─────────────────────────────────────────────────────────────
     @GET("records")
     Call<RecordListResponse> getRecords(@Header("Authorization") String token,
-                                         @Query("ownerUserId") String profileId,
+                                         @Query("ownerUserId") String ownerUserId,
+                                         @Query("profileId") String profileId,
                                          @Query("page") int page,
                                          @Query("limit") int limit,
                                          @Query("search") String search,
@@ -106,6 +107,10 @@ public interface ApiService {
                                       @Query("ownerUserId") String profileId);
 
     // ── ACCESS CONTROL ──────────────────────────────────────────────────────
+    @GET("access/lookup-user")
+    Call<AccessResponse> lookupUser(@Header("Authorization") String token,
+                                     @Query("email") String email);
+
     @GET("access/granted")
     Call<AccessListResponse> getGrantedAccess(@Header("Authorization") String token);
 
@@ -116,7 +121,16 @@ public interface ApiService {
     Call<AccessResponse> shareAccess(@Header("Authorization") String token,
                                       @Body ShareAccessRequest body);
 
+    @POST("access/accept/{id}")
+    Call<BaseResponse> acceptInvitation(@Header("Authorization") String token,
+                                          @Path("id") String accessId);
+
+    @PUT("access/permissions/{id}")
+    Call<AccessResponse> updateAccessPermissions(@Header("Authorization") String token,
+                                                   @Path("id") String accessId,
+                                                   @Body ShareAccessRequest body);
+
     @DELETE("access/revoke/{id}")
     Call<BaseResponse> revokeAccess(@Header("Authorization") String token,
-                                     @Path("id") String id);
+                                     @Path("id") String accessId);
 }

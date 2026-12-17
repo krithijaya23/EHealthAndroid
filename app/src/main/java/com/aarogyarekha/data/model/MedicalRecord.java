@@ -39,6 +39,10 @@ public class MedicalRecord {
     @SerializedName("dischargeDate")   public String dischargeDate;
     @SerializedName("treatmentSummary") public String treatmentSummary;
 
+    @SerializedName("uploadedByName")   public String uploadedByName;
+    @SerializedName("lastEditedByName") public String lastEditedByName;
+    @SerializedName("lastEditedAt")     public String lastEditedAt;
+
     // File
     @SerializedName("filePath")        public String filePath;
     @SerializedName("fileOriginalName") public String fileOriginalName;

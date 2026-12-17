@@ -1,20 +1,20 @@
 -- Merging decision tree log ---
 provider#androidx.core.content.FileProvider
-INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:9-84:20
+INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:92:9-100:20
 	android:grantUriPermissions
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:80:13-47
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:96:13-47
 	android:authorities
 		INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:78:13-64
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:94:13-64
 	android:exported
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:79:13-37
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:13-37
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:77:13-62
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:93:13-62
 manifest
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-103:12
-INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-103:12
-INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-103:12
-INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-103:12
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-119:12
+INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-119:12
+INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-119:12
+INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:2:1-119:12
 MERGED from [androidx.databinding:viewbinding:8.10.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\7d2bf85860a8fdc7b7969c3dbc0490f8\transformed\jetified-viewbinding-8.10.1\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.navigation:navigation-common:2.8.9] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\e295a2863a3dfb4af58a98f4abe0bbc6\transformed\navigation-common-2.8.9\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.navigation:navigation-runtime:2.8.9] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\ebdaa6904b4c09f5dc4bb557634b7597\transformed\navigation-runtime-2.8.9\AndroidManifest.xml:17:1-22:12
@@ -144,8 +144,8 @@ ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:22:5-74
 	android:name
 		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:22:22-71
 application
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:24:5-102:19
-INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:24:5-102:19
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:24:5-118:19
+INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:24:5-118:19
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\986a212a12622cb964fe17b956b45cb8\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\986a212a12622cb964fe17b956b45cb8\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\62c72fc1179da7e0add9ef2b48f1559a\transformed\constraintlayout-2.2.1\AndroidManifest.xml:7:5-20
@@ -262,38 +262,70 @@ ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:9-73:58
 		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:72:13-66
 	android:name
 		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:19-63
-activity#com.aarogyarekha.ui.reminder.RemindersActivity
+activity#com.aarogyarekha.ui.records.EditRecordActivity
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:9-78:58
+	android:windowSoftInputMode
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:78:13-55
+	android:theme
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:77:13-66
+	android:name
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:19-64
+activity#com.aarogyarekha.ui.access.AccessControlActivity
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:9-83:58
+	android:windowSoftInputMode
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:83:13-55
+	android:theme
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:82:13-66
+	android:name
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:19-66
+activity#com.aarogyarekha.ui.access.GrantAccessActivity
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:84:9-86:58
+	android:windowSoftInputMode
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:86:13-55
+	android:theme
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:85:13-66
+	android:name
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:84:19-64
+activity#com.aarogyarekha.ui.access.SharedProfileActivity
 ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:87:9-89:58
 	android:windowSoftInputMode
 		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:89:13-55
 	android:theme
 		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:88:13-66
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:87:19-64
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:87:19-66
+activity#com.aarogyarekha.ui.reminder.RemindersActivity
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:9-105:58
+	android:windowSoftInputMode
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:105:13-55
+	android:theme
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:104:13-66
+	android:name
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:19-64
 receiver#com.aarogyarekha.reminder.ReminderReceiver
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:92:9-93:40
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:108:9-109:40
 	android:exported
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:93:13-37
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:109:13-37
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:92:19-60
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:108:19-60
 receiver#com.aarogyarekha.reminder.BootReceiver
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:9-100:20
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:111:9-116:20
 	android:exported
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:96:13-36
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:112:13-36
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:19-56
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:111:19-56
 intent-filter#action:name:android.intent.action.BOOT_COMPLETED
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:97:13-99:29
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:113:13-115:29
 action#android.intent.action.BOOT_COMPLETED
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:98:17-79
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:114:17-79
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:98:25-76
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:114:25-76
 meta-data#android.support.FILE_PROVIDER_PATHS
-ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:13-83:54
+ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:97:13-99:54
 	android:resource
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:83:17-51
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:99:17-51
 	android:name
-		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:82:17-67
+		ADDED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:98:17-67
 uses-sdk
 INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml

@@ -100,6 +100,26 @@
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Edit Record Activity (owner or edit-permitted recipient) -->
+        <activity
+            android:name="com.aarogyarekha.ui.records.EditRecordActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Access Control activities -->
+        <activity
+            android:name="com.aarogyarekha.ui.access.AccessControlActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.aarogyarekha.ui.access.GrantAccessActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.aarogyarekha.ui.access.SharedProfileActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
         <!-- File Provider for camera/file sharing -->
         <provider
             android:name="androidx.core.content.FileProvider"

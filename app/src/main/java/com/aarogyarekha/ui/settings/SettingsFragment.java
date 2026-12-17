@@ -48,6 +48,9 @@ public class SettingsFragment extends Fragment {
         binding.tvUserRole.setText(role != null ? role.toUpperCase() : "PATIENT");
 
         binding.btnChangePassword.setOnClickListener(v -> showChangePasswordDialog(session));
+        binding.btnAccessControl.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(),
+                        com.aarogyarekha.ui.access.AccessControlActivity.class)));
         binding.btnReminders.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), RemindersActivity.class)));
         binding.btnLogout.setOnClickListener(v -> confirmLogout());

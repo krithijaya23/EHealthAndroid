@@ -30,6 +30,18 @@
             android:orientation="vertical"
             android:padding="12dp">
 
+            <!-- Shared-context banner -->
+            <TextView
+                android:id="@+id/tv_shared_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/primary_light"
+                android:textColor="@color/primary"
+                android:textSize="12sp"
+                android:padding="10dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"/>
+
             <!-- ── 1. Confidence badge ───────────────────────────── -->
             <TextView
                 android:id="@+id/tv_confidence"
@@ -58,6 +70,7 @@
 
             <!-- ── 3. PROFILE SELECTOR ────────────────────────────── -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/card_profile_select"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="10dp"

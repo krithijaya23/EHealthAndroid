@@ -35,6 +35,8 @@ public class OcrReviewActivity extends AppCompatActivity {
     private String fileUriStr;
     private String fileName;
     private String fileMime;
+    // Shared-access context — when set, the record is saved into the OWNER's collection
+    private String sharedOwnerId, sharedOwnerName, sharedProfileId, sharedProfileName;
     private List<MedicalRecord.LabTest> labTests = new ArrayList<>();
     private List<MedicalRecord.Medicine> medicines = new ArrayList<>();
     private List<FamilyProfile> availableProfiles = new ArrayList<>();
@@ -59,6 +61,10 @@ public class OcrReviewActivity extends AppCompatActivity {
         fileUriStr    = getIntent().getStringExtra("cached_file_path");
         fileName      = getIntent().getStringExtra("file_name");
         fileMime      = getIntent().getStringExtra("file_mime");
+        sharedOwnerId     = getIntent().getStringExtra("shared_owner_id");
+        sharedOwnerName  = getIntent().getStringExtra("shared_owner_name");
+        sharedProfileId   = getIntent().getStringExtra("shared_profile_id");
+        sharedProfileName = getIntent().getStringExtra("shared_profile_name");
 
         String docType       = getIntent().getStringExtra("document_type");
         String doctorName    = getIntent().getStringExtra("doctor_name");
@@ -122,10 +128,19 @@ public class OcrReviewActivity extends AppCompatActivity {
             binding.tvMedicinesList.setText(sb.toString().trim());
         }
 
-        // Profile selector
-        updateProfileDisplay();
-        binding.btnSelectProfile.setOnClickListener(v -> showProfileSelector());
-        loadProfiles();
+        // Profile selector — hidden in shared mode (the owner's profile is fixed)
+        if (sharedOwnerId != null) {
+            binding.cardProfileSelect.setVisibility(View.GONE);
+            binding.tvSharedBanner.setVisibility(View.VISIBLE);
+            binding.tvSharedBanner.setText("⇪ Saving into " + (sharedOwnerName != null ? sharedOwnerName : "owner")
+                    + "’s profile — " + (sharedProfileName != null ? sharedProfileName : ""));
+            // Session active profile must NOT override the shared target
+            profileId = null;
+        } else {
+            updateProfileDisplay();
+            binding.btnSelectProfile.setOnClickListener(v -> showProfileSelector());
+            loadProfiles();
+        }
 
         binding.btnSaveRecord.setOnClickListener(v -> saveRecord());
         binding.btnCancel.setOnClickListener(v -> finish());
@@ -354,7 +369,8 @@ public class OcrReviewActivity extends AppCompatActivity {
     }
 
     private void saveRecord() {
-        if (profileId == null || profileId.isEmpty()) {
+        // Shared mode requires the owner's profile context, not a local selection
+        if (sharedOwnerId == null && (profileId == null || profileId.isEmpty())) {
             showProfileSelector();
             return;
         }
@@ -373,10 +389,17 @@ public class OcrReviewActivity extends AppCompatActivity {
         try {
             Gson gson = new Gson();
             Map<String, RequestBody> fields = new HashMap<>();
-            // ownerUserId must be the logged-in USER's ID, not the profile ID
-            String userId = SessionManager.getInstance(this).getUserId();
-            fields.put("ownerUserId",   toBody(userId != null ? userId : ""));
-            fields.put("profileId",     toBody(profileId));  // family profile tag
+            if (sharedOwnerId != null) {
+                // SHARED UPLOAD — record belongs to the OWNER; backend validates
+                // the recipient's usable upload grant before persisting.
+                fields.put("ownerUserId",   toBody(sharedOwnerId));
+                fields.put("profileId",     toBody(sharedProfileId != null ? sharedProfileId : ""));
+            } else {
+                // Own upload — ownerUserId is the logged-in user, profileId tags the record
+                String userId = SessionManager.getInstance(this).getUserId();
+                fields.put("ownerUserId",   toBody(userId != null ? userId : ""));
+                fields.put("profileId",     toBody(profileId));
+            }
             fields.put("recordType",    toBody(recordType));
             fields.put("doctorName",    toBody(doctorName));
             fields.put("hospitalName",  toBody(hospital));

@@ -1,8 +1,9 @@
 ﻿const MedicalRecord = require("../models/MedicalRecord");
 const { generateHealthSummary } = require("../services/aiSummaryService");
 const { successResponse, errorResponse } = require("../utils/apiResponse");
+const { getUsableGrant, grantAllows, logAudit } = require("../middleware/permissions");
 
-// GET /api/summary
+// GET /api/summary — own records (owner or uploader)
 const getHealthSummary = async (req, res, next) => {
   try {
     const filter = {
@@ -15,20 +16,24 @@ const getHealthSummary = async (req, res, next) => {
   } catch (error) { next(error); }
 };
 
-// GET /api/summary/shared/:ownerUserId
+// GET /api/summary/shared/:ownerUserId — recipient with view permission only
 const getSharedSummary = async (req, res, next) => {
   try {
     const { ownerUserId } = req.params;
-    const AccessControl = require("../models/AccessControl");
-    const access = await AccessControl.findOne({
-      ownerUserId,
-      $or: [{ targetUserId: req.user._id }, { targetEmail: req.user.email }],
-      status: "active",
-      expiryDate: { $gt: new Date() },
-    });
-    if (!access) return errorResponse(res, 403, "Access denied");
 
-    const records = await MedicalRecord.find({ ownerUserId, isDeleted: false }).lean();
+    const grant = await getUsableGrant(ownerUserId, req.user);
+    if (!grant || !grantAllows(grant, "view"))
+      return errorResponse(res, 403, "Access denied or expired");
+
+    const filter = { ownerUserId, isDeleted: false };
+    if (grant.profileId) filter.profileId = grant.profileId; // profile-scoped grant
+    const records = await MedicalRecord.find(filter).lean();
+
+    logAudit({ ownerUserId: grant.ownerUserId, actorUserId: req.user._id,
+      actorEmail: req.user.email, action: "record_viewed",
+      accessControlId: grant._id, profileId: grant.profileId,
+      detail: "recipient viewed shared health summary" });
+
     const summary = await generateHealthSummary(records);
     return successResponse(res, 200, "Shared health summary generated", { summary });
   } catch (error) { next(error); }

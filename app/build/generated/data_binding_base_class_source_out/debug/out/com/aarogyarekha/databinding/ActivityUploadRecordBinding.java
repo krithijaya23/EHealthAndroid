@@ -58,6 +58,9 @@ public final class ActivityUploadRecordBinding implements ViewBinding {
   public final TextView tvFileName;
 
   @NonNull
+  public final TextView tvSharedBanner;
+
+  @NonNull
   public final TextView tvStatus;
 
   private ActivityUploadRecordBinding(@NonNull LinearLayout rootView,
@@ -66,7 +69,7 @@ public final class ActivityUploadRecordBinding implements ViewBinding {
       @NonNull RadioButton rbDischarge, @NonNull RadioButton rbLab,
       @NonNull RadioButton rbPrescription, @NonNull RadioButton rbScan,
       @NonNull RadioGroup rgDocumentType, @NonNull Toolbar toolbar, @NonNull TextView tvFileName,
-      @NonNull TextView tvStatus) {
+      @NonNull TextView tvSharedBanner, @NonNull TextView tvStatus) {
     this.rootView = rootView;
     this.btnExtract = btnExtract;
     this.btnSelectFile = btnSelectFile;
@@ -79,6 +82,7 @@ public final class ActivityUploadRecordBinding implements ViewBinding {
     this.rgDocumentType = rgDocumentType;
     this.toolbar = toolbar;
     this.tvFileName = tvFileName;
+    this.tvSharedBanner = tvSharedBanner;
     this.tvStatus = tvStatus;
   }
 
@@ -175,6 +179,12 @@ public final class ActivityUploadRecordBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tv_shared_banner;
+      TextView tvSharedBanner = ViewBindings.findChildViewById(rootView, id);
+      if (tvSharedBanner == null) {
+        break missingId;
+      }
+
       id = R.id.tv_status;
       TextView tvStatus = ViewBindings.findChildViewById(rootView, id);
       if (tvStatus == null) {
@@ -183,7 +193,7 @@ public final class ActivityUploadRecordBinding implements ViewBinding {
 
       return new ActivityUploadRecordBinding((LinearLayout) rootView, btnExtract, btnSelectFile,
           progressBar, rbBill, rbDischarge, rbLab, rbPrescription, rbScan, rgDocumentType, toolbar,
-          tvFileName, tvStatus);
+          tvFileName, tvSharedBanner, tvStatus);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

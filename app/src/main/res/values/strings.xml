@@ -77,6 +77,16 @@
     <string name="current_password">Current Password</string>
     <string name="new_password">New Password</string>
 
+    <!-- Access Control -->
+    <string name="access_control">Access Control</string>
+    <string name="shared_by_me">Shared By Me</string>
+    <string name="shared_with_me">Shared With Me</string>
+    <string name="grant_access">Grant Access</string>
+    <string name="recipient_email">Recipient Email (registered user)</string>
+    <string name="permissions_label">Permissions</string>
+    <string name="expiration_label">Expiration</string>
+    <string name="edit_record">Edit Record</string>
+
     <!-- Errors -->
     <string name="network_error">Network error. Check your connection.</string>
     <string name="select_profile_first">Please select a family profile first</string>

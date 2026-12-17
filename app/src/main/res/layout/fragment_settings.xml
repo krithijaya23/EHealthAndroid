@@ -101,6 +101,33 @@
                 <View android:layout_width="match_parent" android:layout_height="1dp"
                     android:background="@color/border_color" android:layout_marginHorizontal="12dp"/>
 
+                <!-- Access control -->
+                <LinearLayout
+                    android:id="@+id/btn_access_control"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="12dp"
+                    android:background="?attr/selectableItemBackground">
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Access Control"
+                        android:textSize="15sp"
+                        android:textColor="@color/text_primary"/>
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textSize="20sp"
+                        android:textColor="@color/text_muted"/>
+                </LinearLayout>
+
+                <View android:layout_width="match_parent" android:layout_height="1dp"
+                    android:background="@color/border_color" android:layout_marginHorizontal="12dp"/>
+
                 <!-- Reminders -->
                 <LinearLayout
                     android:id="@+id/btn_reminders"

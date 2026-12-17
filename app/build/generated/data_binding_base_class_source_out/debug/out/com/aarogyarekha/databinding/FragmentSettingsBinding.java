@@ -21,6 +21,9 @@ public final class FragmentSettingsBinding implements ViewBinding {
   private final ScrollView rootView;
 
   @NonNull
+  public final LinearLayout btnAccessControl;
+
+  @NonNull
   public final LinearLayout btnChangePassword;
 
   @NonNull
@@ -39,10 +42,11 @@ public final class FragmentSettingsBinding implements ViewBinding {
   public final TextView tvUserRole;
 
   private FragmentSettingsBinding(@NonNull ScrollView rootView,
-      @NonNull LinearLayout btnChangePassword, @NonNull LinearLayout btnLogout,
-      @NonNull LinearLayout btnReminders, @NonNull TextView tvUserEmail,
-      @NonNull TextView tvUserName, @NonNull TextView tvUserRole) {
+      @NonNull LinearLayout btnAccessControl, @NonNull LinearLayout btnChangePassword,
+      @NonNull LinearLayout btnLogout, @NonNull LinearLayout btnReminders,
+      @NonNull TextView tvUserEmail, @NonNull TextView tvUserName, @NonNull TextView tvUserRole) {
     this.rootView = rootView;
+    this.btnAccessControl = btnAccessControl;
     this.btnChangePassword = btnChangePassword;
     this.btnLogout = btnLogout;
     this.btnReminders = btnReminders;
@@ -78,6 +82,12 @@ public final class FragmentSettingsBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_access_control;
+      LinearLayout btnAccessControl = ViewBindings.findChildViewById(rootView, id);
+      if (btnAccessControl == null) {
+        break missingId;
+      }
+
       id = R.id.btn_change_password;
       LinearLayout btnChangePassword = ViewBindings.findChildViewById(rootView, id);
       if (btnChangePassword == null) {
@@ -114,8 +124,8 @@ public final class FragmentSettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new FragmentSettingsBinding((ScrollView) rootView, btnChangePassword, btnLogout,
-          btnReminders, tvUserEmail, tvUserName, tvUserRole);
+      return new FragmentSettingsBinding((ScrollView) rootView, btnAccessControl, btnChangePassword,
+          btnLogout, btnReminders, tvUserEmail, tvUserName, tvUserRole);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

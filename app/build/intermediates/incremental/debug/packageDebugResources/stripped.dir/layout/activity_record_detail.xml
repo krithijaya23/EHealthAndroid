@@ -105,6 +105,20 @@
                         android:layout_marginBottom="10dp"/>
 
                     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Uploaded By" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_uploaded_by"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="13sp" android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Last Edited By" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_edited_by"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="13sp" android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="8dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
                         android:text="Notes / Impression" android:textSize="11sp" android:textColor="@color/text_muted"/>
                     <TextView android:id="@+id/tv_notes"
                         android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -311,6 +325,22 @@
         android:paddingHorizontal="12dp"
         android:paddingTop="10dp"
         android:paddingBottom="12dp">
+
+        <!-- Edit button (owner always; recipient when edit permission granted) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_edit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:layout_marginBottom="8dp"
+            android:text="Edit Record"
+            android:textSize="15sp"
+            android:textColor="@color/primary"
+            app:strokeColor="@color/primary"
+            app:cornerRadius="10dp"
+            app:icon="@drawable/ic_edit"
+            app:iconGravity="textStart"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
 
         <!-- Delete button -->
         <com.google.android.material.button.MaterialButton
