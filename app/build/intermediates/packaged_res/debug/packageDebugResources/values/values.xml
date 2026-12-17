@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="blood_groups">
+        <item>Unknown</item>
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+    <string-array name="genders">
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="record_types">
+        <item>Prescription</item>
+        <item>Lab Report</item>
+        <item>Scan</item>
+        <item>Discharge Summary</item>
+        <item>Medical Bill</item>
+        <item>Vaccination</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="relationships">
+        <item>Self</item>
+        <item>Mom</item>
+        <item>Dad</item>
+        <item>Spouse</item>
+        <item>Son</item>
+        <item>Daughter</item>
+        <item>Sibling</item>
+        <item>Other</item>
+    </string-array>
+    <color name="accent">#7C3AED</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_light">#F0F4FF</color>
+    <color name="bg_white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="border_color">#E2E8F0</color>
+    <color name="color_error">#DC2626</color>
+    <color name="color_info">#0891B2</color>
+    <color name="color_success">#059669</color>
+    <color name="color_warning">#D97706</color>
+    <color name="primary">#1E3A8A</color>
+    <color name="primary_dark">#1D4ED8</color>
+    <color name="primary_light">#DBEAFE</color>
+    <color name="text_muted">#94A3B8</color>
+    <color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="type_bill">#0891B2</color>
+    <color name="type_discharge">#D97706</color>
+    <color name="type_lab">#7C3AED</color>
+    <color name="type_prescription">#2563EB</color>
+    <color name="type_scan">#059669</color>
+    <color name="type_vaccination">#DB2777</color>
+    <color name="white">#FFFFFF</color>
+    <dimen name="toolbar_status_bar_padding">28dp</dimen>
+    <string name="active_profile">Active</string>
+    <string name="actual_name">Actual Full Name</string>
+    <string name="add_profile">Add Profile</string>
+    <string name="add_reminder">Add Reminder</string>
+    <string name="age">Age</string>
+    <string name="ai_extracted">AI Extracted — please verify before saving</string>
+    <string name="ai_summary">AI Health Summary</string>
+    <string name="already_have_account">Already have an account? Sign In</string>
+    <string name="app_name">AarogyaRekha</string>
+    <string name="app_tagline">Health Pulse</string>
+    <string name="cancel">Cancel</string>
+    <string name="change_password">Change Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="current_password">Current Password</string>
+    <string name="delete">Delete</string>
+    <string name="diagnosis">Diagnosis</string>
+    <string name="diagnosis_distribution">Diagnosis Distribution</string>
+    <string name="doctor_name">Doctor Name</string>
+    <string name="email">Email Address</string>
+    <string name="extract_with_ai">Extract with AI + OCR</string>
+    <string name="extracting">Extracting with AI…</string>
+    <string name="family_profiles">Family Profiles</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="full_name">Full Name</string>
+    <string name="health_analytics">Health Analytics</string>
+    <string name="hospital_name">Hospital / Clinic</string>
+    <string name="hospital_visits">Hospital Visits</string>
+    <string name="login">Sign In</string>
+    <string name="logout">Logout</string>
+    <string name="medical_history">Medical History</string>
+    <string name="monthly_visits">Monthly Visits</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_history">History</string>
+    <string name="nav_profiles">Profiles</string>
+    <string name="nav_settings">Settings</string>
+    <string name="network_error">Network error. Check your connection.</string>
+    <string name="new_password">New Password</string>
+    <string name="no_account">Don\'t have an account? Sign Up</string>
+    <string name="no_profile_selected">No profile selected. Go to Profiles tab.</string>
+    <string name="no_records">No records found</string>
+    <string name="notes">Notes</string>
+    <string name="password">Password</string>
+    <string name="pick_time">Pick Date &amp; Time</string>
+    <string name="profile_name">Profile Name (e.g. Self, Mom)</string>
+    <string name="recent_uploads">Recent Uploads</string>
+    <string name="reminder_description">Description (optional)</string>
+    <string name="reminder_title">Reminder Title</string>
+    <string name="reminders">Reminders</string>
+    <string name="review_extracted">Review Extracted Data</string>
+    <string name="save_record">Save Record</string>
+    <string name="search_records">Search records…</string>
+    <string name="select_file">Select File (PDF / Image)</string>
+    <string name="select_profile_first">Please select a family profile first</string>
+    <string name="settings">Settings</string>
+    <string name="signup">Create Account</string>
+    <string name="this_month">This Month</string>
+    <string name="total_records">Total Records</string>
+    <string name="upload_record">Upload Record</string>
+    <string name="view_history">View History</string>
+    <string name="visit_date">Visit Date (YYYY-MM-DD)</string>
+    <style name="CardStyle" parent="Widget.MaterialComponents.CardView">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/bg_card</item>
+        <item name="contentPadding">16dp</item>
+    </style>
+    <style name="TextInput" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxStrokeColor">@color/border_color</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+    </style>
+    <style name="Theme.AarogyaRekha" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/accent</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:windowBackground">@color/bg_light</item>
+        <item name="materialButtonStyle">@style/Widget.AarogyaRekha.Button</item>
+    </style>
+    <style name="Theme.AarogyaRekha.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Theme.AarogyaRekha.Splash" parent="Theme.AarogyaRekha.NoActionBar">
+        <item name="android:windowBackground">@drawable/bg_splash</item>
+        <item name="android:statusBarColor">@color/primary</item>
+    </style>
+    <style name="Widget.AarogyaRekha.Button" parent="Widget.MaterialComponents.Button">
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <style name="Widget.AarogyaRekha.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:paddingTop">14dp</item>
+        <item name="android:paddingBottom">14dp</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/primary</item>
+        <item name="android:textColor">@color/primary</item>
+    </style>
+</resources>

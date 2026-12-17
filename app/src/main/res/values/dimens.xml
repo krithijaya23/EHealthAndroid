@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Extra padding added to Toolbar top so content clears the status bar.
+         On most Android phones the status bar is 24–28dp; we add it on top
+         of the Toolbar's own height so the title/back-arrow are not hidden. -->
+    <dimen name="toolbar_status_bar_padding">28dp</dimen>
+</resources>

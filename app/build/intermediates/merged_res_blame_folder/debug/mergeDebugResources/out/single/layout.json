@@ -1,0 +1,98 @@
+[
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_record_card.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_record_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\fragment_profiles.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_profiles.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_login.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_profile_card.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_profile_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_upload_record.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_upload_record.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_profile_selector.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_profile_selector.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\dialog_select_profile.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\dialog_select_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_reminder.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_reminder.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_record_detail.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_record_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_recent_record.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_recent_record.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_ocr_review.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_ocr_review.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\fragment_history.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_history.xml"
+    },
+    {
+        "merged": "com.aarogyarekha.app-mergeDebugResources-3:/layout/activity_record_detail.xml",
+        "source": "com.aarogyarekha.app-main-6:/layout/activity_record_detail.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\fragment_settings.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\fragment_dashboard.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_dashboard.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_splash.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\fragment_analytics.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\fragment_analytics.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_signup.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_signup.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\item_lab_test.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\item_lab_test.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\dialog_change_password.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\dialog_change_password.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\dialog_add_profile.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\dialog_add_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_reminders.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_reminders.xml"
+    },
+    {
+        "merged": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-mergeDebugResources-3:\\layout\\activity_forgot_password.xml",
+        "source": "C:\\Users\\Krithi\\.gradle\\daemon\\8.11.1\\com.aarogyarekha.app-main-6:\\layout\\activity_forgot_password.xml"
+    }
+]

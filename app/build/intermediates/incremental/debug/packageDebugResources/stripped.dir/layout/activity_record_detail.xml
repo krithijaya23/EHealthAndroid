@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_light">
+
+    <!-- Toolbar — padded top to clear status bar -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:paddingTop="@dimen/toolbar_status_bar_padding"
+        android:background="@color/primary"
+        app:titleTextColor="@color/white"/>
+
+    <!-- Scrollable content -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="8dp">
+
+            <ProgressBar android:id="@+id/progress_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="40dp"
+                android:visibility="gone"/>
+
+            <!-- ── Main info card ──────────────────────────────────────────── -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="12dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+                        <TextView android:id="@+id/tv_record_type"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Lab Report"
+                            android:textSize="11sp"
+                            android:textColor="@color/white"
+                            android:background="@color/primary"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="5dp"/>
+                        <TextView android:id="@+id/tv_ocr_status"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AI Processed"
+                            android:textSize="11sp"
+                            android:textColor="@color/white"
+                            android:background="@color/color_success"
+                            android:paddingHorizontal="10dp"
+                            android:paddingVertical="5dp"
+                            android:layout_marginStart="8dp"
+                            android:visibility="gone"/>
+                    </LinearLayout>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Doctor" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_doctor_name"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="15sp" android:textColor="@color/text_primary"
+                        android:textStyle="bold" android:layout_marginBottom="10dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Hospital / Lab" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_hospital_name"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="15sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Diagnosis / Report" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_diagnosis"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="15sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Visit / Report Date" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_visit_date"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="15sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="10dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Notes / Impression" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_notes"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Download original document card ───────────────────────── -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_download"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="2dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="14dp">
+
+                    <!-- Document icon -->
+                    <LinearLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@color/primary_light"
+                        android:gravity="center">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="📄"
+                            android:textSize="22sp"/>
+                    </LinearLayout>
+
+                    <!-- File name + subtitle -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp">
+
+                        <TextView
+                            android:id="@+id/tv_file_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Original Document"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"
+                            android:maxLines="1"
+                            android:ellipsize="end"/>
+
+                        <TextView
+                            android:id="@+id/tv_file_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Tap to view or download"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_muted"
+                            android:layout_marginTop="2dp"/>
+                    </LinearLayout>
+
+                    <!-- Action buttons: View + Save to Downloads -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_download"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:text="View"
+                            android:textSize="13sp"
+                            app:cornerRadius="8dp"
+                            android:layout_marginEnd="6dp"/>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_save"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:text="Save"
+                            android:textSize="13sp"
+                            app:cornerRadius="8dp"
+                            style="@style/Widget.AarogyaRekha.Button.Outlined"
+                            app:icon="@android:drawable/ic_menu_save"
+                            app:iconSize="16dp"
+                            app:iconGravity="textStart"/>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Medicines table ──────────────────────────────────────────── -->
+            <androidx.cardview.widget.CardView android:id="@+id/card_medicines"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp" app:cardElevation="2dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Prescribed Medicines" android:textSize="14sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="10dp"/>
+                    <TableLayout android:id="@+id/table_medicines"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:stretchColumns="0,1,2,3"
+                        android:shrinkColumns="0,1,2,3"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Lab tests table ──────────────────────────────────────────── -->
+            <androidx.cardview.widget.CardView android:id="@+id/card_lab_tests"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp" app:cardElevation="2dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Lab Test Results" android:textSize="14sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="10dp"/>
+                    <TableLayout android:id="@+id/table_lab_tests"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:stretchColumns="0,1,2,3,4"
+                        android:shrinkColumns="0,1,2,3,4"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Scan ──────────────────────────────────────────────────────── -->
+            <androidx.cardview.widget.CardView android:id="@+id/card_scan"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp" app:cardElevation="2dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Scan Information" android:textSize="14sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Type" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_scan_type"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Findings" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_findings"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ── Discharge ─────────────────────────────────────────────────── -->
+            <androidx.cardview.widget.CardView android:id="@+id/card_discharge"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp" android:layout_marginBottom="10dp"
+                app:cardCornerRadius="14dp" app:cardElevation="2dp" android:visibility="gone">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="vertical" android:padding="14dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Discharge Information" android:textSize="14sp"
+                        android:textStyle="bold" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Admission Date" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_admission_date"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Discharge Date" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_discharge_date"
+                        android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_primary"
+                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                        android:text="Treatment Summary" android:textSize="11sp" android:textColor="@color/text_muted"/>
+                    <TextView android:id="@+id/tv_treatment_summary"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="—" android:textSize="14sp" android:textColor="@color/text_secondary"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ── Pinned bottom action bar ──────────────────────────────────────────── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/white"
+        android:elevation="8dp"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
+
+        <!-- Delete button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_delete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="52dp"
+            android:text="Delete Record"
+            android:textSize="15sp"
+            android:textColor="@color/color_error"
+            app:strokeColor="@color/color_error"
+            app:cornerRadius="10dp"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"/>
+
+    </LinearLayout>
+
+</LinearLayout>

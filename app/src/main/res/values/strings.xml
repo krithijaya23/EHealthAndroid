@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AarogyaRekha</string>
+    <string name="app_tagline">Health Pulse</string>
+
+    <!-- Auth -->
+    <string name="login">Sign In</string>
+    <string name="signup">Create Account</string>
+    <string name="logout">Logout</string>
+    <string name="email">Email Address</string>
+    <string name="password">Password</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="forgot_password">Forgot Password?</string>
+    <string name="already_have_account">Already have an account? Sign In</string>
+    <string name="no_account">Don\'t have an account? Sign Up</string>
+
+    <!-- Navigation -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_history">History</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_profiles">Profiles</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Dashboard -->
+    <string name="total_records">Total Records</string>
+    <string name="this_month">This Month</string>
+    <string name="family_profiles">Family Profiles</string>
+    <string name="recent_uploads">Recent Uploads</string>
+    <string name="upload_record">Upload Record</string>
+    <string name="view_history">View History</string>
+
+    <!-- Records -->
+    <string name="medical_history">Medical History</string>
+    <string name="no_records">No records found</string>
+    <string name="search_records">Search records…</string>
+    <string name="select_file">Select File (PDF / Image)</string>
+    <string name="extract_with_ai">Extract with AI + OCR</string>
+    <string name="extracting">Extracting with AI…</string>
+    <string name="save_record">Save Record</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <!-- OCR Review -->
+    <string name="review_extracted">Review Extracted Data</string>
+    <string name="ai_extracted">AI Extracted — please verify before saving</string>
+    <string name="doctor_name">Doctor Name</string>
+    <string name="hospital_name">Hospital / Clinic</string>
+    <string name="diagnosis">Diagnosis</string>
+    <string name="visit_date">Visit Date (YYYY-MM-DD)</string>
+    <string name="notes">Notes</string>
+
+    <!-- Profiles -->
+    <string name="add_profile">Add Profile</string>
+    <string name="profile_name">Profile Name (e.g. Self, Mom)</string>
+    <string name="actual_name">Actual Full Name</string>
+    <string name="age">Age</string>
+    <string name="active_profile">Active</string>
+
+    <!-- Analytics -->
+    <string name="health_analytics">Health Analytics</string>
+    <string name="ai_summary">AI Health Summary</string>
+    <string name="monthly_visits">Monthly Visits</string>
+    <string name="diagnosis_distribution">Diagnosis Distribution</string>
+    <string name="hospital_visits">Hospital Visits</string>
+
+    <!-- Reminders -->
+    <string name="reminders">Reminders</string>
+    <string name="add_reminder">Add Reminder</string>
+    <string name="reminder_title">Reminder Title</string>
+    <string name="reminder_description">Description (optional)</string>
+    <string name="pick_time">Pick Date &amp; Time</string>
+
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="change_password">Change Password</string>
+    <string name="current_password">Current Password</string>
+    <string name="new_password">New Password</string>
+
+    <!-- Errors -->
+    <string name="network_error">Network error. Check your connection.</string>
+    <string name="select_profile_first">Please select a family profile first</string>
+    <string name="no_profile_selected">No profile selected. Go to Profiles tab.</string>
+
+    <!-- Record types array -->
+    <string-array name="record_types">
+        <item>Prescription</item>
+        <item>Lab Report</item>
+        <item>Scan</item>
+        <item>Discharge Summary</item>
+        <item>Medical Bill</item>
+        <item>Vaccination</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Gender array -->
+    <string-array name="genders">
+        <item>Male</item>
+        <item>Female</item>
+        <item>Other</item>
+    </string-array>
+
+    <!-- Blood groups array -->
+    <string-array name="blood_groups">
+        <item>Unknown</item>
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+
+    <!-- Relationship array -->
+    <string-array name="relationships">
+        <item>Self</item>
+        <item>Mom</item>
+        <item>Dad</item>
+        <item>Spouse</item>
+        <item>Son</item>
+        <item>Daughter</item>
+        <item>Sibling</item>
+        <item>Other</item>
+    </string-array>
+</resources>

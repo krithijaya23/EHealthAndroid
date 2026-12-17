@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Network -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Storage (for file upload) -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+
+    <!-- Camera -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- Notifications -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+
+    <application
+        android:name=".AarogyaRekhaApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.AarogyaRekha"
+        android:usesCleartextTraffic="true">
+
+        <!-- Splash / Entry Activity -->
+        <activity
+            android:name=".ui.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AarogyaRekha.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Auth Activities -->
+        <activity android:name=".ui.auth.LoginActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.SignupActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.auth.ForgotPasswordActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Main Activity (hosts bottom nav + fragments) -->
+        <activity android:name=".ui.MainActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:exported="false" />
+
+        <!-- Record Detail Activity -->
+        <activity android:name=".ui.records.RecordDetailActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+
+        <!-- Upload Activity -->
+        <activity android:name=".ui.records.UploadRecordActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- OCR Review Activity -->
+        <activity android:name=".ui.records.OcrReviewActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- File Provider for camera/file sharing -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <!-- Reminders Activity -->
+        <activity android:name=".ui.reminder.RemindersActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Reminder Receiver -->
+        <receiver android:name=".reminder.ReminderReceiver"
+            android:exported="false" />
+
+        <receiver android:name=".reminder.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
