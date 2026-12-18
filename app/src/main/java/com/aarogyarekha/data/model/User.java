@@ -7,6 +7,8 @@ public class User {
     @SerializedName("fullName")     public String fullName;
     @SerializedName("email")        public String email;
     @SerializedName("role")         public String role;
+    /** 'pending' or 'verified'. Doctors start as pending. Used for UI routing only. */
+    @SerializedName("verificationStatus") public String verificationStatus;
     @SerializedName("profilePhoto") public String profilePhoto;
     @SerializedName("authProvider") public String authProvider;
     @SerializedName("activeProfileId") public String activeProfileId;

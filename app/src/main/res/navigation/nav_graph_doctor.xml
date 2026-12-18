@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph_doctor"
+    app:startDestination="@id/nav_doc_dashboard">
+
+    <fragment android:id="@+id/nav_doc_dashboard"
+        android:name="com.aarogyarekha.ui.doctor.DoctorDashboardFragment"
+        android:label="Doctor Dashboard"/>
+    <fragment android:id="@+id/nav_doc_patients"
+        android:name="com.aarogyarekha.ui.doctor.MyPatientsFragment"
+        android:label="My Patients"/>
+    <fragment android:id="@+id/nav_doc_settings"
+        android:name="com.aarogyarekha.ui.doctor.DoctorSettingsFragment"
+        android:label="Doctor Settings"/>
+</navigation>

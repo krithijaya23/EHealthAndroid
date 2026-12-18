@@ -1,22 +1,29 @@
 package com.aarogyarekha.ui.profiles;
 
 import android.app.Dialog;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.*;
+import android.widget.ImageButton;
+import android.widget.TextView;
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.aarogyarekha.R;
 import com.aarogyarekha.data.api.ApiClient;
 import com.aarogyarekha.data.model.*;
 import com.aarogyarekha.databinding.FragmentProfilesBinding;
+import com.aarogyarekha.ui.access.GrantAccessActivity;
 import com.aarogyarekha.utils.SessionManager;
 import java.util.ArrayList;
+import java.util.List;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -25,6 +32,8 @@ public class ProfilesFragment extends Fragment {
 
     private FragmentProfilesBinding binding;
     private ProfilesAdapter adapter;
+    private DoctorsAdapter doctorsAdapter;
+    private boolean showingDoctors = false;
 
     @Nullable
     @Override
@@ -39,32 +48,88 @@ public class ProfilesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        // ── Family profiles adapter (existing behaviour preserved) ───────────
         adapter = new ProfilesAdapter(
                 new ArrayList<>(),
-                // Click → set as active profile
                 profile -> {
                     SessionManager.getInstance(requireContext()).setActiveProfile(profile.id);
                     String name = (profile.actualName != null && !profile.actualName.isEmpty())
                             ? profile.actualName : profile.profileName;
                     Toast.makeText(requireContext(), name + " set as active profile",
                             Toast.LENGTH_SHORT).show();
-                    adapter.notifyDataSetChanged(); // refresh active badge
+                    adapter.notifyDataSetChanged();
                 },
-                // Edit
                 this::showEditProfileDialog,
-                // Delete
                 this::confirmDeleteProfile
         );
-
         binding.rvProfiles.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvProfiles.setAdapter(adapter);
-        binding.fabAddProfile.setOnClickListener(v -> showAddProfileDialog());
-        binding.swipeRefresh.setOnRefreshListener(this::loadProfiles);
+
+        // ── Doctors adapter ─────────────────────────────────────────────────
+        doctorsAdapter = new DoctorsAdapter(new ArrayList<>(),
+                this::confirmRemoveDoctor,
+                doctor -> {
+                    Intent intent = new Intent(requireContext(), GrantAccessActivity.class);
+                    intent.putExtra(GrantAccessActivity.EXTRA_PREFILL_EMAIL, doctor.email);
+                    intent.putExtra(GrantAccessActivity.EXTRA_RECIPIENT_ROLE, "doctor");
+                    startActivity(intent);
+                });
+        binding.rvDoctors.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvDoctors.setAdapter(doctorsAdapter);
+
+        // ── Tabs ────────────────────────────────────────────────────────────
+        binding.btnTabFamily.setOnClickListener(v -> showSection(false));
+        binding.btnTabDoctors.setOnClickListener(v -> showSection(true));
+
+        // ── FAB launches the right flow for the visible section ─────────────
+        binding.fabAddProfile.setOnClickListener(v -> {
+            if (showingDoctors) {
+                startActivity(new Intent(requireContext(), AddDoctorActivity.class));
+            } else {
+                showAddProfileDialog();
+            }
+        });
+
+        binding.swipeRefresh.setOnRefreshListener(() -> { loadProfiles(); loadDoctors(); });
+
         loadProfiles();
+        loadDoctors();
+        showSection(false);
     }
 
     @Override
-    public void onResume() { super.onResume(); loadProfiles(); }
+    public void onResume() {
+        super.onResume();
+        loadProfiles();
+        loadDoctors();
+    }
+
+    private void showSection(boolean doctors) {
+        showingDoctors = doctors;
+        binding.rvProfiles.setVisibility(doctors ? View.GONE : View.VISIBLE);
+        binding.swipeRefresh.setVisibility(doctors ? View.GONE : View.VISIBLE);
+        binding.rvDoctors.setVisibility(doctors ? View.VISIBLE : View.GONE);
+        styleTab(binding.btnTabFamily, !doctors);
+        styleTab(binding.btnTabDoctors, doctors);
+        if (doctors) {
+            binding.tvEmpty.setText("No doctors added yet. Tap + to add one.");
+            binding.fabAddProfile.setContentDescription("Add doctor");
+        } else {
+            binding.tvEmpty.setText("No profiles yet. Add a family member.");
+            binding.fabAddProfile.setContentDescription("Add profile");
+        }
+    }
+
+    private void styleTab(com.google.android.material.button.MaterialButton btn, boolean selected) {
+        android.content.res.ColorStateList bg = android.content.res.ColorStateList.valueOf(
+                selected ? getResources().getColor(R.color.primary, null)
+                         : getResources().getColor(R.color.white, null));
+        btn.setBackgroundTintList(bg);
+        btn.setTextColor(selected ? Color.WHITE
+                : getResources().getColor(R.color.primary, null));
+    }
+
+    // ── Family profiles load (unchanged logic) ────────────────────────────────
 
     private void loadProfiles() {
         if (binding == null) return;
@@ -80,7 +145,7 @@ public class ProfilesFragment extends Fragment {
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().profiles != null) {
                             adapter.updateData(response.body().profiles);
-                            binding.tvEmpty.setVisibility(
+                            if (!showingDoctors) binding.tvEmpty.setVisibility(
                                     response.body().profiles.isEmpty() ? View.VISIBLE : View.GONE);
                         }
                     }
@@ -91,19 +156,65 @@ public class ProfilesFragment extends Fragment {
                 });
     }
 
-    // ── Add profile ───────────────────────────────────────────────────────────
+    // ── Doctors load ──────────────────────────────────────────────────────────
 
-    private void showAddProfileDialog() {
-        showProfileDialog(null);
+    private void loadDoctors() {
+        if (binding == null) return;
+        SessionManager session = SessionManager.getInstance(requireContext());
+        ApiClient.getApiService()
+                .getMyDoctors(session.getBearerToken())
+                .enqueue(new Callback<DoctorListResponse>() {
+                    @Override
+                    public void onResponse(Call<DoctorListResponse> call,
+                                           Response<DoctorListResponse> response) {
+                        if (binding == null) return;
+                        if (response.isSuccessful() && response.body() != null
+                                && response.body().doctors != null) {
+                            doctorsAdapter.updateData(response.body().doctors);
+                            if (showingDoctors) binding.tvEmpty.setVisibility(
+                                    response.body().doctors.isEmpty() ? View.VISIBLE : View.GONE);
+                        }
+                    }
+                    @Override
+                    public void onFailure(Call<DoctorListResponse> call, Throwable t) {}
+                });
     }
 
-    // ── Edit profile ──────────────────────────────────────────────────────────
-
-    private void showEditProfileDialog(FamilyProfile existing) {
-        showProfileDialog(existing);
+    private void confirmRemoveDoctor(DoctorRelationship doctor) {
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Remove Doctor")
+                .setMessage("Remove " + doctor.fullName + " from your doctors list?")
+                .setPositiveButton("Remove", (d, w) -> removeDoctor(doctor))
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 
-    // ── Shared add/edit dialog ────────────────────────────────────────────────
+    private void removeDoctor(DoctorRelationship doctor) {
+        SessionManager session = SessionManager.getInstance(requireContext());
+        ApiClient.getApiService()
+                .removeDoctor(session.getBearerToken(), doctor.doctorId)
+                .enqueue(new Callback<BaseResponse>() {
+                    @Override
+                    public void onResponse(Call<BaseResponse> call, Response<BaseResponse> response) {
+                        if (response.isSuccessful() && response.body() != null
+                                && response.body().success) {
+                            Toast.makeText(requireContext(), "Doctor removed", Toast.LENGTH_SHORT).show();
+                            loadDoctors();
+                        } else {
+                            Toast.makeText(requireContext(), "Failed to remove doctor", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                    @Override
+                    public void onFailure(Call<BaseResponse> call, Throwable t) {
+                        Toast.makeText(requireContext(), "Network error", Toast.LENGTH_SHORT).show();
+                    }
+                });
+    }
+
+    // ── Add / edit family profile dialog (unchanged behaviour) ────────────────
+
+    private void showAddProfileDialog() { showProfileDialog(null); }
+    private void showEditProfileDialog(FamilyProfile existing) { showProfileDialog(existing); }
 
     private void showProfileDialog(@Nullable FamilyProfile existing) {
         Dialog dialog = new Dialog(requireContext());
@@ -129,7 +240,6 @@ public class ProfilesFragment extends Fragment {
         com.google.android.material.button.MaterialButton btnCancel =
                 dialog.findViewById(R.id.btn_cancel);
 
-        // Populate ExposedDropdown adapters
         String[] relationships = getResources().getStringArray(R.array.relationships);
         String[] genders       = getResources().getStringArray(R.array.genders);
         String[] bloodGroups   = getResources().getStringArray(R.array.blood_groups);
@@ -141,7 +251,6 @@ public class ProfilesFragment extends Fragment {
         etBlood.setAdapter(new android.widget.ArrayAdapter<>(
                 requireContext(), android.R.layout.simple_dropdown_item_1line, bloodGroups));
 
-        // Pre-fill for edit
         if (existing != null) {
             if (etActual != null) etActual.setText(
                     existing.actualName != null && !existing.actualName.isEmpty()
@@ -165,13 +274,7 @@ public class ProfilesFragment extends Fragment {
             String blood    = etBlood    != null ? etBlood.getText().toString().trim()    : "Unknown";
 
             if (actual.isEmpty()) {
-                Toast.makeText(requireContext(), "Full name is required",
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (ageStr.isEmpty()) {
-                Toast.makeText(requireContext(), "Age is required",
-                        Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), "Full name is required", Toast.LENGTH_SHORT).show();
                 return;
             }
             int age;
@@ -181,7 +284,7 @@ public class ProfilesFragment extends Fragment {
             }
 
             ProfileRequest req = new ProfileRequest();
-            req.profileName  = actual;   // profileName same as actualName — backend stores both
+            req.profileName  = actual;
             req.actualName   = actual;
             req.age          = age;
             req.gender       = gender.isEmpty() ? "Female" : gender;
@@ -191,70 +294,44 @@ public class ProfilesFragment extends Fragment {
             btnSave.setEnabled(false);
             SessionManager session = SessionManager.getInstance(requireContext());
 
-            if (existing == null) {
-                ApiClient.getApiService()
-                        .createProfile(session.getBearerToken(), req)
-                        .enqueue(new Callback<ProfileResponse>() {
-                            @Override
-                            public void onResponse(Call<ProfileResponse> call,
-                                                   Response<ProfileResponse> response) {
-                                dialog.dismiss();
-                                if (response.isSuccessful() && response.body() != null
-                                        && response.body().success) {
-                                    Toast.makeText(requireContext(), "Profile created",
-                                            Toast.LENGTH_SHORT).show();
-                                    loadProfiles();
-                                } else {
-                                    Toast.makeText(requireContext(), "Failed to create profile",
-                                            Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                            @Override
-                            public void onFailure(Call<ProfileResponse> call, Throwable t) {
-                                dialog.dismiss();
-                                Toast.makeText(requireContext(), "Network error",
-                                        Toast.LENGTH_SHORT).show();
-                            }
-                        });
-            } else {
-                ApiClient.getApiService()
-                        .updateProfile(session.getBearerToken(), existing.id, req)
-                        .enqueue(new Callback<ProfileResponse>() {
-                            @Override
-                            public void onResponse(Call<ProfileResponse> call,
-                                                   Response<ProfileResponse> response) {
-                                dialog.dismiss();
-                                if (response.isSuccessful() && response.body() != null
-                                        && response.body().success) {
-                                    Toast.makeText(requireContext(), "Profile updated",
-                                            Toast.LENGTH_SHORT).show();
-                                    loadProfiles();
-                                } else {
-                                    Toast.makeText(requireContext(), "Failed to update profile",
-                                            Toast.LENGTH_SHORT).show();
-                                }
-                            }
-                            @Override
-                            public void onFailure(Call<ProfileResponse> call, Throwable t) {
-                                dialog.dismiss();
-                                Toast.makeText(requireContext(), "Network error",
-                                        Toast.LENGTH_SHORT).show();
-                            }
-                        });
-            }
+            retrofit2.Call<ProfileResponse> call = existing == null
+                    ? ApiClient.getApiService().createProfile(session.getBearerToken(), req)
+                    : ApiClient.getApiService().updateProfile(session.getBearerToken(), existing.id, req);
+
+            call.enqueue(new Callback<ProfileResponse>() {
+                @Override
+                public void onResponse(Call<ProfileResponse> call2,
+                                       Response<ProfileResponse> response) {
+                    dialog.dismiss();
+                    if (response.isSuccessful() && response.body() != null
+                            && response.body().success) {
+                        Toast.makeText(requireContext(),
+                                existing == null ? "Profile created" : "Profile updated",
+                                Toast.LENGTH_SHORT).show();
+                        loadProfiles();
+                    } else {
+                        Toast.makeText(requireContext(), "Failed to save profile", Toast.LENGTH_SHORT).show();
+                    }
+                }
+                @Override
+                public void onFailure(Call<ProfileResponse> call2, Throwable t) {
+                    dialog.dismiss();
+                    Toast.makeText(requireContext(), "Network error", Toast.LENGTH_SHORT).show();
+                }
+            });
         });
 
         dialog.show();
     }
 
-    // ── Delete profile ────────────────────────────────────────────────────────
+    // ── Delete family profile (unchanged) ─────────────────────────────────────
 
     private void confirmDeleteProfile(FamilyProfile profile) {
         String name = (profile.actualName != null && !profile.actualName.isEmpty())
                 ? profile.actualName : profile.profileName;
         new AlertDialog.Builder(requireContext())
                 .setTitle("Delete Profile")
-                .setMessage("Delete \"" + name + "\"? All records linked to this profile will remain but the profile will be removed.")
+                .setMessage("Delete \"" + name + "\"? Records linked to this profile remain.")
                 .setPositiveButton("Delete", (d, w) -> deleteProfile(profile))
                 .setNegativeButton("Cancel", null)
                 .show();
@@ -269,15 +346,12 @@ public class ProfilesFragment extends Fragment {
                     public void onResponse(Call<BaseResponse> call, Response<BaseResponse> response) {
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().success) {
-                            // Clear active profile if it was the deleted one
                             if (profile.id.equals(session.getActiveProfile()))
                                 session.setActiveProfile(null);
-                            Toast.makeText(requireContext(), "Profile deleted",
-                                    Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), "Profile deleted", Toast.LENGTH_SHORT).show();
                             loadProfiles();
                         } else {
-                            Toast.makeText(requireContext(), "Failed to delete profile",
-                                    Toast.LENGTH_SHORT).show();
+                            Toast.makeText(requireContext(), "Failed to delete profile", Toast.LENGTH_SHORT).show();
                         }
                     }
                     @Override
@@ -287,11 +361,84 @@ public class ProfilesFragment extends Fragment {
                 });
     }
 
-    // ── Helper: select correct spinner item — kept for backward compat ───────
-    private void setSpinner(android.widget.Spinner spinner, String[] entries, String value) {
-        if (spinner == null || value == null) return;
-        for (int i = 0; i < entries.length; i++) {
-            if (entries[i].equalsIgnoreCase(value)) { spinner.setSelection(i); return; }
+    // ── Doctors list adapter ──────────────────────────────────────────────────
+
+    static class DoctorsAdapter extends RecyclerView.Adapter<DoctorsAdapter.VH> {
+        interface OnRemoveListener { void onRemove(DoctorRelationship doctor); }
+        interface OnGrantListener  { void onGrant(DoctorRelationship doctor);  }
+
+        private List<DoctorRelationship> doctors;
+        private final OnRemoveListener removeListener;
+        private final OnGrantListener grantListener;
+
+        DoctorsAdapter(List<DoctorRelationship> doctors,
+                       OnRemoveListener removeListener,
+                       OnGrantListener grantListener) {
+            this.doctors = doctors;
+            this.removeListener = removeListener;
+            this.grantListener = grantListener;
+        }
+
+        void updateData(List<DoctorRelationship> data) {
+            this.doctors = data;
+            notifyDataSetChanged();
+        }
+
+        @Override
+        public VH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_doctor_card, parent, false);
+            return new VH(v);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull VH h, int position) {
+            DoctorRelationship d = doctors.get(position);
+
+            String nameForInitial = d.fullName != null ? d.fullName : "";
+            h.tvInitial.setText(!nameForInitial.isEmpty()
+                    ? nameForInitial.substring(0, 1).toUpperCase() : "D");
+
+            h.tvName.setText(nameForInitial);
+            h.tvEmail.setText(d.email != null ? d.email : "");
+
+            StringBuilder details = new StringBuilder();
+            if (d.specialization != null && !d.specialization.isEmpty())
+                details.append(d.specialization);
+            if (d.hospital != null && !d.hospital.isEmpty())
+                details.append(details.length() > 0 ? " · " : "").append(d.hospital);
+            if (details.length() == 0) details.append("Details not provided");
+            h.tvDetails.setText(details.toString());
+
+            // Access status line
+            if (d.hasActiveGrant) {
+                h.tvAccess.setText("ACCESS GRANTED");
+                h.tvAccess.setTextColor(h.itemView.getResources().getColor(R.color.color_success, null));
+            } else {
+                h.tvAccess.setText("NO RECORD ACCESS — grant via Access Control");
+                h.tvAccess.setTextColor(h.itemView.getResources().getColor(R.color.color_warning, null));
+            }
+
+            h.btnRemove.setOnClickListener(v -> { if (removeListener != null) removeListener.onRemove(d); });
+            h.btnGrant.setOnClickListener(v -> { if (grantListener != null) grantListener.onGrant(d); });
+        }
+
+        @Override
+        public int getItemCount() { return doctors != null ? doctors.size() : 0; }
+
+        static class VH extends RecyclerView.ViewHolder {
+            TextView tvInitial, tvName, tvEmail, tvDetails, tvAccess;
+            ImageButton btnRemove, btnGrant;
+            VH(@NonNull View v) {
+                super(v);
+                tvInitial = v.findViewById(R.id.tv_doctor_initial);
+                tvName    = v.findViewById(R.id.tv_doctor_name);
+                tvEmail   = v.findViewById(R.id.tv_doctor_email);
+                tvDetails = v.findViewById(R.id.tv_doctor_details);
+                tvAccess  = v.findViewById(R.id.tv_doctor_access_status);
+                btnRemove = v.findViewById(R.id.btn_remove_doctor);
+                btnGrant  = v.findViewById(R.id.btn_grant_access);
+            }
         }
     }
 

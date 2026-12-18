@@ -11,19 +11,27 @@ const {
   getSharedProfileRecords,
   checkAccess,
 } = require('../controllers/accessController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, requirePatient, blockPendingDoctors } = require('../middleware/authMiddleware');
 
 router.use(protect);
+router.use(blockPendingDoctors);
 
-router.get('/lookup-user',            lookupUser);
-router.post('/share',                shareAccess);
-router.post('/accept/:id',           acceptInvitation);      // recipient accepts invitation
-router.put('/permissions/:id',        updatePermissions);    // owner updates perms/expiry
-router.delete('/revoke/:id',         revokeAccess);
-router.get('/granted',               getGrantedAccess);      // Shared By Me
+// Look up any registered user by email (used by both patients and verified doctors)
+router.get('/lookup-user', lookupUser);
+
+// ── Grant management — patients only ─────────────────────────────────────────
+// Only a patient (record owner) may create, update, or revoke access grants.
+router.post('/share',          requirePatient, shareAccess);
+router.put('/permissions/:id', requirePatient, updatePermissions);
+router.delete('/revoke/:id',   requirePatient, revokeAccess);
+router.get('/granted',         requirePatient, getGrantedAccess); // Shared By Me
+
+// ── Recipient operations — patients + verified doctors ────────────────────────
+// acceptInvitation: the recipient (doctor or family member) accepts.
+router.post('/accept/:id',           acceptInvitation);
 router.get('/shared-with-me',        getSharedWithMe);       // Shared With Me
+router.get('/received',              getSharedWithMe);        // backward compat
 router.get('/shared-profile/:profileId', getSharedProfileRecords);
 router.get('/check/:profileId',      checkAccess);
-router.get('/received',              getSharedWithMe); // backward compat
 
 module.exports = router;

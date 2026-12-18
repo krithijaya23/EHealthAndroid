@@ -57,6 +57,17 @@ const shareAccess = async (req, res, next) => {
     const edit = !!canEdit;
     if (!view) return errorResponse(res, 400, 'View permission must be granted with any access');
 
+    // ── Doctor recipients are ALWAYS view-only — enforced server-side ─────────
+    // Even if the client sends canUpload/canEdit, they are silently ignored for
+    // doctor recipients. Family members (role: 'patient') may receive upload/edit.
+    const targetIsDoctor = targetUser.role === 'doctor';
+    const effectiveUp   = targetIsDoctor ? false : up;
+    const effectiveEdit = targetIsDoctor ? false : edit;
+    if (targetIsDoctor && (up || edit)) {
+      // Log the attempt but don't error — just silently cap to view-only
+      console.log(`[access] Doctor recipient ${emailLower}: canUpload/canEdit stripped to false (doctors are read-only)`);
+    }
+
     // Expiration — mandatory, must be in the future (stored in UTC)
     let expiryDate;
     if (expiresAt) {
@@ -81,8 +92,8 @@ const shareAccess = async (req, res, next) => {
     let grant;
     if (existing) {
       existing.canView = view;
-      existing.canUpload = up;
-      existing.canEdit = edit;
+      existing.canUpload = effectiveUp;
+      existing.canEdit = effectiveEdit;
       existing.expiryDate = expiryDate;
       existing.profileId = profileId || null;
       // If the invitation was already accepted, keep it active (permission update);
@@ -103,7 +114,7 @@ const shareAccess = async (req, res, next) => {
         targetEmail: emailLower,
         targetUserId: targetUser._id,
         profileId: profileId || null,
-        canView: view, canUpload: up, canEdit: edit,
+        canView: view, canUpload: effectiveUp, canEdit: effectiveEdit,
         expiryDate,
         status: 'pending', // recipient must accept with their own credentials
         invitationToken: crypto.randomBytes(32).toString('hex'),
@@ -168,9 +179,19 @@ const updatePermissions = async (req, res, next) => {
     if (canView === false && !canUpload && !canEdit)
       return errorResponse(res, 400, 'At least the view permission is required');
 
+    // ── Doctor recipients are ALWAYS view-only — enforced on updates too ─────
+    // Never allow a permission update to elevate a doctor grant beyond viewing.
+    const targetUser = await User.findOne({ email: grant.targetEmail }).select('role');
+    const targetIsDoctor = targetUser && targetUser.role === 'doctor';
+    const effectiveUp   = targetIsDoctor ? false : (canUpload !== undefined ? !!canUpload : grant.canUpload);
+    const effectiveEdit = targetIsDoctor ? false : (canEdit   !== undefined ? !!canEdit   : grant.canEdit);
+    if (targetIsDoctor && (canUpload || canEdit)) {
+      console.log(`[access] Permission update for doctor ${grant.targetEmail}: upload/edit stripped (doctors are read-only)`);
+    }
+
     if (canView !== undefined)   grant.canView = canView !== false;
-    if (canUpload !== undefined) grant.canUpload = !!canUpload;
-    if (canEdit !== undefined)    grant.canEdit = !!canEdit;
+    grant.canUpload = effectiveUp;
+    grant.canEdit   = effectiveEdit;
 
     if (expiresAt) {
       const d = new Date(expiresAt);

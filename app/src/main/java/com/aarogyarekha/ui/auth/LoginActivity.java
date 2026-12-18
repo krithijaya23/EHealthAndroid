@@ -69,14 +69,15 @@ public class LoginActivity extends AppCompatActivity {
                             SessionManager.getInstance(LoginActivity.this)
                                     .saveSession(body.token, body.user.id,
                                             body.user.fullName, body.user.email,
-                                            body.user.role);
+                                            body.user.role, body.user.verificationStatus);
                             if (body.user.activeProfileId != null)
                                 SessionManager.getInstance(LoginActivity.this)
                                         .setActiveProfile(body.user.activeProfileId);
 
-                            Intent intent = new Intent(LoginActivity.this, MainActivity.class);
-                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
-                                    | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            // Route by role + verificationStatus (UI only — backend enforces)
+                            Class<?> destination = resolveDestination(body.user.role, body.user.verificationStatus);
+                            Intent intent = new Intent(LoginActivity.this, destination);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(intent);
                         } else {
                             String msg = "Invalid email or password";
@@ -104,5 +105,17 @@ public class LoginActivity extends AppCompatActivity {
         binding.btnLogin.setEnabled(!loading);
         binding.progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);
         binding.tvError.setVisibility(View.GONE);
+    }
+
+    /** UI-only routing — backend enforces actual authorization independently. */
+    private Class<?> resolveDestination(String role, String verificationStatus) {
+        if ("doctor".equals(role)) {
+            if ("verified".equals(verificationStatus)) {
+                return com.aarogyarekha.ui.doctor.DoctorMainActivity.class;
+            } else {
+                return com.aarogyarekha.ui.doctor.DoctorPendingActivity.class;
+            }
+        }
+        return MainActivity.class; // patient default
     }
 }

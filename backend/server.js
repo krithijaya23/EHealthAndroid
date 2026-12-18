@@ -7,14 +7,15 @@ require("dotenv").config();
 
 const { connectDB } = require("./config/db");
 
-const authRoutes      = require("./routes/authRoutes");
-const recordRoutes    = require("./routes/recordRoutes");
-const accessRoutes    = require("./routes/accessRoutes");
-const analyticsRoutes = require("./routes/analyticsRoutes");
-const summaryRoutes   = require("./routes/summaryRoutes");
-const doctorRoutes    = require("./routes/doctorRoutes");
-const profileRoutes   = require("./routes/profileRoutes");
-const errorHandler    = require("./middleware/errorHandler");
+const authRoutes         = require("./routes/authRoutes");
+const recordRoutes       = require("./routes/recordRoutes");
+const accessRoutes       = require("./routes/accessRoutes");
+const analyticsRoutes    = require("./routes/analyticsRoutes");
+const summaryRoutes      = require("./routes/summaryRoutes");
+const doctorRoutes       = require("./routes/doctorRoutes");
+const profileRoutes      = require("./routes/profileRoutes");
+const doctorPatientRoutes = require("./routes/doctorPatientRoutes");
+const errorHandler       = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -63,13 +64,14 @@ if (process.env.NODE_ENV === "development") {
   });
 }
 
-app.use("/api/auth",      authRoutes);
-app.use("/api/records",   recordRoutes);
-app.use("/api/access",    accessRoutes);
-app.use("/api/analytics", analyticsRoutes);
-app.use("/api/summary",   summaryRoutes);
-app.use("/api/doctor",    doctorRoutes);
-app.use("/api/profiles",  profileRoutes);
+app.use("/api/auth",           authRoutes);
+app.use("/api/records",        recordRoutes);
+app.use("/api/access",         accessRoutes);
+app.use("/api/analytics",      analyticsRoutes);
+app.use("/api/summary",        summaryRoutes);
+app.use("/api/doctor",         doctorRoutes);
+app.use("/api/profiles",       profileRoutes);
+app.use("/api/doctor-patient", doctorPatientRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "OK", message: "AarogyaRekha API is running (MongoDB)" });

@@ -22,9 +22,20 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // Check session
-        if (!SessionManager.getInstance(this).isLoggedIn()) {
+        // Check session — doctors are always routed to the doctor interface
+        SessionManager session = SessionManager.getInstance(this);
+        if (!session.isLoggedIn()) {
             startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        if (session.isDoctor()) {
+            Intent intent = new Intent(this,
+                    session.isPendingDoctor()
+                            ? com.aarogyarekha.ui.doctor.DoctorPendingActivity.class
+                            : com.aarogyarekha.ui.doctor.DoctorMainActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
             finish();
             return;
         }

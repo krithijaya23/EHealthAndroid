@@ -276,7 +276,14 @@ public class AccessControlActivity extends AppCompatActivity {
                     ? "Profile: " + a.profileId.displayName()
                     : "Profile: All profiles");
 
-            h.permissions.setText("Permissions: " + a.permissionSummary());
+            // Include recipient role on Shared-By-Me cards (backend populates targetUserId.role)
+            if (sharedWithMe) {
+                h.permissions.setText("Permissions: " + a.permissionSummary());
+            } else {
+                String role = a.targetUserId != null ? a.targetUserId.role : null;
+                String roleLabel = "doctor".equals(role) ? "Doctor" : "Family member";
+                h.permissions.setText("Role: " + roleLabel + " · Permissions: " + a.permissionSummary());
+            }
             h.expiry.setText("Expires: " + formatLocal(a.expiryDate));
 
             int bg, fg;

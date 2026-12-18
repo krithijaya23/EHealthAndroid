@@ -36,6 +36,15 @@ public class ReminderStorage {
         save(ctx, list);
     }
 
+    /** Replaces a stored reminder in place (same id) — used by the edit flow. */
+    public static void updateReminder(Context ctx, Reminder updated) {
+        List<Reminder> list = getReminders(ctx);
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).id == updated.id) { list.set(i, updated); break; }
+        }
+        save(ctx, list);
+    }
+
     private static void save(Context ctx, List<Reminder> list) {
         ctx.getSharedPreferences(PREF, Context.MODE_PRIVATE)
                 .edit().putString(KEY, GSON.toJson(list)).apply();

@@ -258,41 +258,64 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Lab Test Results"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/text_primary"
-                        android:layout_marginBottom="6dp"/>
-
-                    <!-- Column headers -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="horizontal"
-                        android:paddingVertical="6dp"
-                        android:background="@color/bg_light">
-                        <TextView android:layout_width="24dp" android:layout_height="wrap_content" android:text=""/>
-                        <TextView android:layout_width="0dp" android:layout_weight="2"
-                            android:layout_height="wrap_content" android:text="Test"
-                            android:textSize="11sp" android:textColor="@color/text_muted"
-                            android:textStyle="bold" android:layout_marginStart="4dp"/>
-                        <TextView android:layout_width="0dp" android:layout_weight="1"
-                            android:layout_height="wrap_content" android:text="Value"
-                            android:textSize="11sp" android:textColor="@color/text_muted"
-                            android:textStyle="bold" android:gravity="center"/>
-                        <TextView android:layout_width="0dp" android:layout_weight="1.5"
-                            android:layout_height="wrap_content" android:text="Reference"
-                            android:textSize="11sp" android:textColor="@color/text_muted"
-                            android:textStyle="bold" android:gravity="end"/>
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Lab Test Results"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_add_lab_row"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+ Add Row"
+                            android:textSize="12sp"
+                            app:cornerRadius="8dp"
+                            style="@style/Widget.AarogyaRekha.Button.Outlined"/>
                     </LinearLayout>
 
-                    <View android:layout_width="match_parent" android:layout_height="1dp"
-                        android:background="@color/border_color" android:layout_marginBottom="4dp"/>
+                    <!-- Column headers matching item_lab_test_edit.xml weights -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingVertical="4dp"
+                        android:paddingHorizontal="2dp"
+                        android:background="@color/primary">
+
+                        <TextView android:layout_width="0dp" android:layout_weight="2.5"
+                            android:layout_height="wrap_content"
+                            android:text="Test / Parameter"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1.5"
+                            android:layout_height="wrap_content"
+                            android:text="Value"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1.2"
+                            android:layout_height="wrap_content"
+                            android:text="Unit"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="2"
+                            android:layout_height="wrap_content"
+                            android:text="Ref. Range"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <!-- Space for delete button column -->
+                        <View android:layout_width="32dp" android:layout_height="1dp"/>
+                    </LinearLayout>
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rv_lab_tests"
@@ -317,24 +340,64 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="12dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Prescribed Medicines"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/text_primary"
-                        android:layout_marginBottom="8dp"/>
-
-                    <TextView
-                        android:id="@+id/tv_medicines_list"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textSize="13sp"
-                        android:textColor="@color/text_secondary"
-                        android:lineSpacingExtra="4dp"/>
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="Prescribed Medicines"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/text_primary"/>
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_add_medicine_row"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+ Add Row"
+                            android:textSize="12sp"
+                            app:cornerRadius="8dp"
+                            style="@style/Widget.AarogyaRekha.Button.Outlined"/>
+                    </LinearLayout>
+
+                    <!-- Medicine column headers -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingVertical="4dp"
+                        android:paddingHorizontal="2dp"
+                        android:background="@color/primary">
+                        <TextView android:layout_width="0dp" android:layout_weight="2"
+                            android:layout_height="wrap_content" android:text="Medicine"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1.2"
+                            android:layout_height="wrap_content" android:text="Dosage"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1.5"
+                            android:layout_height="wrap_content" android:text="Frequency"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <TextView android:layout_width="0dp" android:layout_weight="1.5"
+                            android:layout_height="wrap_content" android:text="Duration"
+                            android:textSize="11sp" android:textColor="@color/white"
+                            android:textStyle="bold" android:padding="4dp"/>
+                        <View android:layout_width="32dp" android:layout_height="1dp"/>
+                    </LinearLayout>
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rv_medicines"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false"/>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

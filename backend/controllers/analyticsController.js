@@ -11,31 +11,54 @@ const userFilter = (userId) => ({
 // GET /api/analytics/dashboard
 const getDashboardStats = async (req, res, next) => {
   try {
-    const filter = userFilter(req.user._id);
+    // ── Verified doctors: scope to records covered by active grants ───────────
+    if (req.user.role === 'doctor') {
+      const AccessControl = require('../models/AccessControl');
+      const grants = await AccessControl.find({
+        $or: [{ targetUserId: req.user._id }, { targetEmail: req.user.email }],
+        status: 'active',
+        expiryDate: { $gt: new Date() },
+        canView: true,
+      });
+      if (!grants.length) {
+        return successResponse(res, 200, 'No active patient grants', {
+          stats: { totalRecords: 0, recordsThisMonth: 0, sharedCount: 0, recentRecords: [] },
+        });
+      }
+      const ownerIds = grants.map(g => g.ownerUserId);
+      const profileIds = grants.map(g => g.profileId).filter(Boolean);
+      const filter = {
+        ownerUserId: { $in: ownerIds },
+        isDeleted: false,
+        ...(profileIds.length ? { profileId: { $in: profileIds } } : {}),
+      };
+      const totalRecords = await MedicalRecord.countDocuments(filter);
+      const startOfMonth = new Date(); startOfMonth.setDate(1); startOfMonth.setHours(0,0,0,0);
+      const recordsThisMonth = await MedicalRecord.countDocuments({ ...filter, createdAt: { $gte: startOfMonth } });
+      const recentRecords = await MedicalRecord.find(filter)
+        .sort({ createdAt: -1 }).limit(5)
+        .select('_id recordType doctorName hospitalName diagnosis visitDate createdAt');
+      return successResponse(res, 200, 'Dashboard stats fetched', {
+        stats: { totalRecords, recordsThisMonth, sharedCount: grants.length, recentRecords },
+      });
+    }
 
+    // ── Patients: existing owner/uploader filter ──────────────────────────────
+    const filter = {
+      $or: [{ ownerUserId: req.user._id }, { uploadedByUserId: req.user._id }],
+      isDeleted: false,
+    };
     const totalRecords = await MedicalRecord.countDocuments(filter);
-
-    const startOfMonth = new Date();
-    startOfMonth.setDate(1);
-    startOfMonth.setHours(0, 0, 0, 0);
-    const recordsThisMonth = await MedicalRecord.countDocuments({
-      ...filter,
-      createdAt: { $gte: startOfMonth },
-    });
-
-    const AccessControl = require("../models/AccessControl");
+    const startOfMonth = new Date(); startOfMonth.setDate(1); startOfMonth.setHours(0,0,0,0);
+    const recordsThisMonth = await MedicalRecord.countDocuments({ ...filter, createdAt: { $gte: startOfMonth } });
+    const AccessControl = require('../models/AccessControl');
     const sharedCount = await AccessControl.countDocuments({
-      ownerUserId: req.user._id,
-      status: "active",
-      expiryDate: { $gt: new Date() },
+      ownerUserId: req.user._id, status: 'active', expiryDate: { $gt: new Date() },
     });
-
     const recentRecords = await MedicalRecord.find(filter)
-      .sort({ createdAt: -1 })
-      .limit(5)
-      .select("_id recordType doctorName hospitalName diagnosis visitDate createdAt");
-
-    return successResponse(res, 200, "Dashboard stats fetched", {
+      .sort({ createdAt: -1 }).limit(5)
+      .select('_id recordType doctorName hospitalName diagnosis visitDate createdAt');
+    return successResponse(res, 200, 'Dashboard stats fetched', {
       stats: { totalRecords, recordsThisMonth, sharedCount, recentRecords },
     });
   } catch (error) { next(error); }

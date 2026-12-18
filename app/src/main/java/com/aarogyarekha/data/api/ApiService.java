@@ -133,4 +133,20 @@ public interface ApiService {
     @DELETE("access/revoke/{id}")
     Call<BaseResponse> revokeAccess(@Header("Authorization") String token,
                                      @Path("id") String accessId);
+
+    // ── DOCTOR-PATIENT RELATIONSHIPS ────────────────────────────────────────
+    @GET("doctor-patient/lookup")
+    Call<DoctorLookupResponse> lookupDoctor(@Header("Authorization") String token,
+                                             @Query("email") String email);
+
+    @POST("doctor-patient/add")
+    Call<BaseResponse> addDoctor(@Header("Authorization") String token,
+                                  @Body AddDoctorRequest body);
+
+    @GET("doctor-patient/my-doctors")
+    Call<DoctorListResponse> getMyDoctors(@Header("Authorization") String token);
+
+    @DELETE("doctor-patient/remove/{doctorId}")
+    Call<BaseResponse> removeDoctor(@Header("Authorization") String token,
+                                     @Path("doctorId") String doctorId);
 }

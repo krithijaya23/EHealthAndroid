@@ -56,12 +56,20 @@ public class SignupActivity extends AppCompatActivity {
                             SessionManager.getInstance(SignupActivity.this)
                                     .saveSession(body.token, body.user.id,
                                             body.user.fullName, body.user.email,
-                                            body.user.role);
+                                            body.user.role, body.user.verificationStatus);
                             if (body.user.activeProfileId != null)
                                 SessionManager.getInstance(SignupActivity.this)
                                         .setActiveProfile(body.user.activeProfileId);
-                            Intent intent = new Intent(SignupActivity.this,
-                                    MainActivity.class);
+
+                            Class<?> destination;
+                            if ("doctor".equals(body.user.role)) {
+                                destination = "verified".equals(body.user.verificationStatus)
+                                        ? com.aarogyarekha.ui.doctor.DoctorMainActivity.class
+                                        : com.aarogyarekha.ui.doctor.DoctorPendingActivity.class;
+                            } else {
+                                destination = MainActivity.class;
+                            }
+                            Intent intent = new Intent(SignupActivity.this, destination);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK
                                     | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                             startActivity(intent);

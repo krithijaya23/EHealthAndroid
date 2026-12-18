@@ -20,7 +20,13 @@ public class SplashActivity extends AppCompatActivity {
             SessionManager session = SessionManager.getInstance(this);
             Intent intent;
             if (session.isLoggedIn() && session.getToken() != null) {
-                intent = new Intent(this, MainActivity.class);
+                if (session.isPendingDoctor()) {
+                    intent = new Intent(this, com.aarogyarekha.ui.doctor.DoctorPendingActivity.class);
+                } else if (session.isVerifiedDoctor()) {
+                    intent = new Intent(this, com.aarogyarekha.ui.doctor.DoctorMainActivity.class);
+                } else {
+                    intent = new Intent(this, MainActivity.class);
+                }
             } else {
                 intent = new Intent(this, LoginActivity.class);
             }

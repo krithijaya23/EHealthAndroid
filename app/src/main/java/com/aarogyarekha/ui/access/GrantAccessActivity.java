@@ -30,6 +30,11 @@ import retrofit2.Response;
 /** Screen 2 — Grant Access: email + profile + permissions + expiry pickers. */
 public class GrantAccessActivity extends AppCompatActivity {
 
+    // Optional extras — used when launching from a doctor card so the flow
+    // starts pre-targeted at that doctor and locks permissions to view-only.
+    public static final String EXTRA_PREFILL_EMAIL  = "prefill_email";
+    public static final String EXTRA_RECIPIENT_ROLE = "recipient_role";
+
     private ActivityGrantAccessBinding binding;
     private List<FamilyProfile> profiles;
     private FamilyProfile selectedProfile;
@@ -48,7 +53,31 @@ public class GrantAccessActivity extends AppCompatActivity {
         binding.btnPickExpiryTime.setOnClickListener(v -> pickTime());
         binding.btnGrant.setOnClickListener(v -> grant());
 
+        // Pre-fill for doctor-targeted grants launched from the doctor list
+        String prefillEmail = getIntent().getStringExtra(EXTRA_PREFILL_EMAIL);
+        String recipientRole = getIntent().getStringExtra(EXTRA_RECIPIENT_ROLE);
+        if (prefillEmail != null && !prefillEmail.isEmpty()) {
+            binding.etRecipientEmail.setText(prefillEmail);
+        }
+        applyRecipientRoleUi(recipientRole);
+
         loadProfiles();
+    }
+
+    /** Doctors always receive VIEW-only access — the backend enforces this too,
+     *  but the UI reflects it by disabling the extra permission checkboxes. */
+    private void applyRecipientRoleUi(String role) {
+        boolean isDoctor = "doctor".equals(role);
+        binding.cbPermUpload.setEnabled(!isDoctor);
+        binding.cbPermEdit.setEnabled(!isDoctor);
+        if (isDoctor) {
+            binding.cbPermUpload.setChecked(false);
+            binding.cbPermEdit.setChecked(false);
+            binding.cbPermUpload.setAlpha(0.45f);
+            binding.cbPermEdit.setAlpha(0.45f);
+            binding.tvExpiryPreview.setText("Doctor grants are view-only");
+            binding.tvExpiryPreview.setVisibility(View.VISIBLE);
+        }
     }
 
     private void loadProfiles() {

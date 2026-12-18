@@ -24,6 +24,9 @@ public final class ItemReminderBinding implements ViewBinding {
   public final ImageButton btnDeleteReminder;
 
   @NonNull
+  public final ImageButton btnEditReminder;
+
+  @NonNull
   public final TextView tvReminderDesc;
 
   @NonNull
@@ -36,10 +39,12 @@ public final class ItemReminderBinding implements ViewBinding {
   public final TextView tvReminderType;
 
   private ItemReminderBinding(@NonNull CardView rootView, @NonNull ImageButton btnDeleteReminder,
-      @NonNull TextView tvReminderDesc, @NonNull TextView tvReminderTime,
-      @NonNull TextView tvReminderTitle, @NonNull TextView tvReminderType) {
+      @NonNull ImageButton btnEditReminder, @NonNull TextView tvReminderDesc,
+      @NonNull TextView tvReminderTime, @NonNull TextView tvReminderTitle,
+      @NonNull TextView tvReminderType) {
     this.rootView = rootView;
     this.btnDeleteReminder = btnDeleteReminder;
+    this.btnEditReminder = btnEditReminder;
     this.tvReminderDesc = tvReminderDesc;
     this.tvReminderTime = tvReminderTime;
     this.tvReminderTitle = tvReminderTitle;
@@ -79,6 +84,12 @@ public final class ItemReminderBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.btn_edit_reminder;
+      ImageButton btnEditReminder = ViewBindings.findChildViewById(rootView, id);
+      if (btnEditReminder == null) {
+        break missingId;
+      }
+
       id = R.id.tv_reminder_desc;
       TextView tvReminderDesc = ViewBindings.findChildViewById(rootView, id);
       if (tvReminderDesc == null) {
@@ -103,8 +114,8 @@ public final class ItemReminderBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ItemReminderBinding((CardView) rootView, btnDeleteReminder, tvReminderDesc,
-          tvReminderTime, tvReminderTitle, tvReminderType);
+      return new ItemReminderBinding((CardView) rootView, btnDeleteReminder, btnEditReminder,
+          tvReminderDesc, tvReminderTime, tvReminderTitle, tvReminderType);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

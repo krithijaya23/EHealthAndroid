@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const bcrypt = require('bcryptjs');
+const bcrypt   = require('bcryptjs');
 
 const userSchema = new mongoose.Schema(
   {
@@ -27,35 +27,32 @@ const userSchema = new mongoose.Schema(
       enum: ['patient', 'doctor'],
       default: 'patient',
     },
-    // profilePhoto replaces avatar — stores URL (Google photo or uploaded)
-    profilePhoto: {
+
+    // ── Doctor verification ────────────────────────────────────────────────
+    // Set EXPLICITLY in the signup controller — no schema default is used so
+    // we never accidentally auto-verify a doctor.
+    // Patients  → 'verified' (set in controller)
+    // Doctors   → 'pending'  (set in controller; admin promotes to 'verified')
+    // Existing accounts without this field → treated as 'pending' by helpers below
+    verificationStatus: {
       type: String,
-      default: null,
+      enum: ['pending', 'verified'],
     },
-    // Google OAuth sub ID for deduplication
-    googleId: {
-      type: String,
-      default: null,
-    },
-    // authProvider: 'local' | 'google'
+
+    profilePhoto: { type: String, default: null },
+    googleId:     { type: String, default: null },
     authProvider: {
       type: String,
       enum: ['local', 'google'],
       default: 'local',
     },
-    isActive: {
-      type: Boolean,
-      default: true,
-    },
-    lastLogin: {
-      type: Date,
-      default: null,
-    },
+    isActive:  { type: Boolean, default: true },
+    lastLogin: { type: Date,    default: null },
   },
   { timestamps: true }
 );
 
-// Hash password before saving (only for local auth)
+// ── Password hashing ───────────────────────────────────────────────────────
 userSchema.pre('save', async function (next) {
   if (!this.isModified('password') || !this.password) return next();
   const salt = await bcrypt.genSalt(12);
@@ -63,10 +60,23 @@ userSchema.pre('save', async function (next) {
   next();
 });
 
-// Compare password method
 userSchema.methods.comparePassword = async function (enteredPassword) {
   if (!this.password) return false;
   return await bcrypt.compare(enteredPassword, this.password);
+};
+
+// ── Verification helpers ───────────────────────────────────────────────────
+// Undefined verificationStatus → treated as 'pending' for doctors.
+// This handles existing doctor accounts created before the field existed.
+
+/** Returns true when this is a doctor who has been verified by admin. */
+userSchema.methods.isVerifiedDoctor = function () {
+  return this.role === 'doctor' && this.verificationStatus === 'verified';
+};
+
+/** Returns true when this is a doctor awaiting verification (or missing status). */
+userSchema.methods.isPendingDoctor = function () {
+  return this.role === 'doctor' && this.verificationStatus !== 'verified';
 };
 
 module.exports = mongoose.model('User', userSchema);

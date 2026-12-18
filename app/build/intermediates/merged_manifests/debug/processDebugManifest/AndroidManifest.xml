@@ -120,6 +120,26 @@
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Profile Management: Add Doctor -->
+        <activity
+            android:name="com.aarogyarekha.ui.profiles.AddDoctorActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Doctor activities -->
+        <activity
+            android:name="com.aarogyarekha.ui.doctor.DoctorMainActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+        <activity
+            android:name="com.aarogyarekha.ui.doctor.PatientRecordsActivity"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="com.aarogyarekha.ui.doctor.DoctorPendingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+
         <!-- File Provider for camera/file sharing -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -146,6 +166,9 @@
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
 

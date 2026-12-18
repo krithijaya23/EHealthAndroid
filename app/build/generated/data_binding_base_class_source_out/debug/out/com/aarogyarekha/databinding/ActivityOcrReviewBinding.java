@@ -27,6 +27,12 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
   private final LinearLayout rootView;
 
   @NonNull
+  public final MaterialButton btnAddLabRow;
+
+  @NonNull
+  public final MaterialButton btnAddMedicineRow;
+
+  @NonNull
   public final MaterialButton btnCancel;
 
   @NonNull
@@ -72,6 +78,9 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
   public final RecyclerView rvLabTests;
 
   @NonNull
+  public final RecyclerView rvMedicines;
+
+  @NonNull
   public final Spinner spinnerRecordType;
 
   @NonNull
@@ -84,15 +93,13 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
   public final TextView tvDocumentType;
 
   @NonNull
-  public final TextView tvMedicinesList;
-
-  @NonNull
   public final TextView tvSelectedProfile;
 
   @NonNull
   public final TextView tvSharedBanner;
 
   private ActivityOcrReviewBinding(@NonNull LinearLayout rootView,
+      @NonNull MaterialButton btnAddLabRow, @NonNull MaterialButton btnAddMedicineRow,
       @NonNull MaterialButton btnCancel, @NonNull MaterialButton btnSaveRecord,
       @NonNull MaterialButton btnSelectProfile, @NonNull CardView cardLabTests,
       @NonNull CardView cardMedicines, @NonNull CardView cardProfileSelect,
@@ -100,11 +107,13 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
       @NonNull TextInputEditText etHospitalName, @NonNull TextInputEditText etLabName,
       @NonNull TextInputEditText etNotes, @NonNull TextInputEditText etPatientName,
       @NonNull TextInputEditText etVisitDate, @NonNull ProgressBar progressBar,
-      @NonNull RecyclerView rvLabTests, @NonNull Spinner spinnerRecordType,
-      @NonNull Toolbar toolbar, @NonNull TextView tvConfidence, @NonNull TextView tvDocumentType,
-      @NonNull TextView tvMedicinesList, @NonNull TextView tvSelectedProfile,
+      @NonNull RecyclerView rvLabTests, @NonNull RecyclerView rvMedicines,
+      @NonNull Spinner spinnerRecordType, @NonNull Toolbar toolbar, @NonNull TextView tvConfidence,
+      @NonNull TextView tvDocumentType, @NonNull TextView tvSelectedProfile,
       @NonNull TextView tvSharedBanner) {
     this.rootView = rootView;
+    this.btnAddLabRow = btnAddLabRow;
+    this.btnAddMedicineRow = btnAddMedicineRow;
     this.btnCancel = btnCancel;
     this.btnSaveRecord = btnSaveRecord;
     this.btnSelectProfile = btnSelectProfile;
@@ -120,11 +129,11 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
     this.etVisitDate = etVisitDate;
     this.progressBar = progressBar;
     this.rvLabTests = rvLabTests;
+    this.rvMedicines = rvMedicines;
     this.spinnerRecordType = spinnerRecordType;
     this.toolbar = toolbar;
     this.tvConfidence = tvConfidence;
     this.tvDocumentType = tvDocumentType;
-    this.tvMedicinesList = tvMedicinesList;
     this.tvSelectedProfile = tvSelectedProfile;
     this.tvSharedBanner = tvSharedBanner;
   }
@@ -156,6 +165,18 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
     // This is done to optimize the compiled bytecode for size and performance.
     int id;
     missingId: {
+      id = R.id.btn_add_lab_row;
+      MaterialButton btnAddLabRow = ViewBindings.findChildViewById(rootView, id);
+      if (btnAddLabRow == null) {
+        break missingId;
+      }
+
+      id = R.id.btn_add_medicine_row;
+      MaterialButton btnAddMedicineRow = ViewBindings.findChildViewById(rootView, id);
+      if (btnAddMedicineRow == null) {
+        break missingId;
+      }
+
       id = R.id.btn_cancel;
       MaterialButton btnCancel = ViewBindings.findChildViewById(rootView, id);
       if (btnCancel == null) {
@@ -246,6 +267,12 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.rv_medicines;
+      RecyclerView rvMedicines = ViewBindings.findChildViewById(rootView, id);
+      if (rvMedicines == null) {
+        break missingId;
+      }
+
       id = R.id.spinner_record_type;
       Spinner spinnerRecordType = ViewBindings.findChildViewById(rootView, id);
       if (spinnerRecordType == null) {
@@ -270,12 +297,6 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tv_medicines_list;
-      TextView tvMedicinesList = ViewBindings.findChildViewById(rootView, id);
-      if (tvMedicinesList == null) {
-        break missingId;
-      }
-
       id = R.id.tv_selected_profile;
       TextView tvSelectedProfile = ViewBindings.findChildViewById(rootView, id);
       if (tvSelectedProfile == null) {
@@ -288,11 +309,11 @@ public final class ActivityOcrReviewBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivityOcrReviewBinding((LinearLayout) rootView, btnCancel, btnSaveRecord,
-          btnSelectProfile, cardLabTests, cardMedicines, cardProfileSelect, etDiagnosis,
-          etDoctorName, etHospitalName, etLabName, etNotes, etPatientName, etVisitDate, progressBar,
-          rvLabTests, spinnerRecordType, toolbar, tvConfidence, tvDocumentType, tvMedicinesList,
-          tvSelectedProfile, tvSharedBanner);
+      return new ActivityOcrReviewBinding((LinearLayout) rootView, btnAddLabRow, btnAddMedicineRow,
+          btnCancel, btnSaveRecord, btnSelectProfile, cardLabTests, cardMedicines,
+          cardProfileSelect, etDiagnosis, etDoctorName, etHospitalName, etLabName, etNotes,
+          etPatientName, etVisitDate, progressBar, rvLabTests, rvMedicines, spinnerRecordType,
+          toolbar, tvConfidence, tvDocumentType, tvSelectedProfile, tvSharedBanner);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

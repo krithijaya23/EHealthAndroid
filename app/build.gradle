@@ -14,11 +14,8 @@ android {
         versionName "1.0"
 
         // ── Backend URL ───────────────────────────────────────────────────────
-        // Emulator        → http://10.0.2.2:5000/api/
-        // Real phone (WiFi) → http://172.17.4.25:5000/api/
-        // NOTE: if login gives a network error on your phone, run `ipconfig`,
-        // take the Wi-Fi IPv4 address, update this line, and resync.
-        buildConfigField "String", "BASE_URL", '"http://172.17.4.25:5000/api/"'
+        // Deployed on Render
+        buildConfigField "String", "BASE_URL", '"https://ehealthandroid.onrender.com/api/"'
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -28,7 +25,7 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'),
                           'proguard-rules.pro'
-            buildConfigField "String", "BASE_URL", '"https://your-app.onrender.com/api/"'
+            buildConfigField "String", "BASE_URL", '"https://ehealthandroid.onrender.com/api/"'
         }
     }
 

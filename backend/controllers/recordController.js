@@ -40,12 +40,23 @@ const ocrExtract = async (req, res, next) => {
 const uploadRecord = async (req, res, next) => {
   try {
     const b = req.body;
+
+    // ── Skip OCR on save if extraction already happened client-side ──────────
+    // The review screen sends extractedText + all structured fields.
+    // Re-running OCR here wastes 30-90 s and overwrites the user's corrections.
+    // Only run OCR when no structured data was sent (e.g. doctor quick-upload).
     let ocrData = {};
-    if (req.file) {
+    const hasClientData = !!(b.extractedText || b.labTests || b.medicines
+        || b.doctorName || b.hospitalName || b.diagnosis);
+
+    if (req.file && !hasClientData) {
       try {
         const buf = req.file.buffer || (req.file.path ? require("fs").readFileSync(req.file.path) : null);
         if (buf) ocrData = await runOCR(buf, req.file.mimetype, b.recordType || null);
       } catch (e) { console.error("OCR:", e.message); }
+    } else if (req.file && hasClientData) {
+      // File is present for storage only — no re-extraction needed
+      console.log("📋 Skipping OCR re-extraction (client sent reviewed data)");
     }
 
     // ── Resolve the resource owner ──────────────────────────────────────────

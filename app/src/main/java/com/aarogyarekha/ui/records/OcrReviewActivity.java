@@ -2,6 +2,9 @@ package com.aarogyarekha.ui.records;
 
 import android.app.Dialog;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
@@ -28,18 +31,17 @@ import retrofit2.Response;
 public class OcrReviewActivity extends AppCompatActivity {
 
     private ActivityOcrReviewBinding binding;
-    private String profileId;
-    private String profileName;
-    private String ocrConfidence;
-    private String extractedText;
-    private String fileUriStr;
-    private String fileName;
-    private String fileMime;
-    // Shared-access context — when set, the record is saved into the OWNER's collection
+    private String profileId, profileName, ocrConfidence, extractedText;
+    private String fileUriStr, fileName, fileMime;
     private String sharedOwnerId, sharedOwnerName, sharedProfileId, sharedProfileName;
-    private List<MedicalRecord.LabTest> labTests = new ArrayList<>();
-    private List<MedicalRecord.Medicine> medicines = new ArrayList<>();
-    private List<FamilyProfile> availableProfiles = new ArrayList<>();
+
+    // These lists are the LIVE editable data — the adapters read/write them directly
+    private final List<MedicalRecord.LabTest> labTests   = new ArrayList<>();
+    private final List<MedicalRecord.Medicine> medicines  = new ArrayList<>();
+    private final List<FamilyProfile> availableProfiles   = new ArrayList<>();
+
+    private EditableLabTestAdapter labAdapter;
+    private EditableMedicineAdapter medAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,48 +52,47 @@ public class OcrReviewActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) {
             getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-            getSupportActionBar().setTitle("Review Extracted Data");
+            getSupportActionBar().setTitle("Review & Edit Extracted Data");
         }
 
-        // Read all extras
-        profileId     = getIntent().getStringExtra("profile_id");
-        ocrConfidence = getIntent().getStringExtra("ocr_confidence");
-        extractedText = getIntent().getStringExtra("extracted_text");
-        // Use the pre-cached file path — URI permissions expire, file paths don't
-        fileUriStr    = getIntent().getStringExtra("cached_file_path");
-        fileName      = getIntent().getStringExtra("file_name");
-        fileMime      = getIntent().getStringExtra("file_mime");
+        // ── Read intent extras ────────────────────────────────────────────────
+        profileId         = getIntent().getStringExtra("profile_id");
+        ocrConfidence     = getIntent().getStringExtra("ocr_confidence");
+        extractedText     = getIntent().getStringExtra("extracted_text");
+        fileUriStr        = getIntent().getStringExtra("cached_file_path");
+        fileName          = getIntent().getStringExtra("file_name");
+        fileMime          = getIntent().getStringExtra("file_mime");
         sharedOwnerId     = getIntent().getStringExtra("shared_owner_id");
-        sharedOwnerName  = getIntent().getStringExtra("shared_owner_name");
+        sharedOwnerName   = getIntent().getStringExtra("shared_owner_name");
         sharedProfileId   = getIntent().getStringExtra("shared_profile_id");
         sharedProfileName = getIntent().getStringExtra("shared_profile_name");
 
-        String docType       = getIntent().getStringExtra("document_type");
-        String doctorName    = getIntent().getStringExtra("doctor_name");
-        String hospital      = getIntent().getStringExtra("hospital_name");
-        String diagnosis     = getIntent().getStringExtra("diagnosis");
-        String visitDate     = getIntent().getStringExtra("visit_date");
-        String notes         = getIntent().getStringExtra("notes");
-        String patientName   = getIntent().getStringExtra("patient_name");
-        String labName       = getIntent().getStringExtra("lab_name");
-        String impression    = getIntent().getStringExtra("impression");
+        String docType    = getIntent().getStringExtra("document_type");
+        String doctorName = getIntent().getStringExtra("doctor_name");
+        String hospital   = getIntent().getStringExtra("hospital_name");
+        String diagnosis  = getIntent().getStringExtra("diagnosis");
+        String visitDate  = getIntent().getStringExtra("visit_date");
+        String notes      = getIntent().getStringExtra("notes");
+        String patientName = getIntent().getStringExtra("patient_name");
+        String labName    = getIntent().getStringExtra("lab_name");
+        String impression = getIntent().getStringExtra("impression");
 
-        // Parse complex objects from JSON
+        // ── Parse complex objects from JSON ───────────────────────────────────
         Gson gson = new Gson();
         String labTestsJson  = getIntent().getStringExtra("lab_tests_json");
         String medicinesJson = getIntent().getStringExtra("medicines_json");
         if (labTestsJson != null) {
             Type t = new TypeToken<List<MedicalRecord.LabTest>>(){}.getType();
             List<MedicalRecord.LabTest> parsed = gson.fromJson(labTestsJson, t);
-            if (parsed != null) labTests = parsed;
+            if (parsed != null) labTests.addAll(parsed);
         }
         if (medicinesJson != null) {
             Type t = new TypeToken<List<MedicalRecord.Medicine>>(){}.getType();
             List<MedicalRecord.Medicine> parsed = gson.fromJson(medicinesJson, t);
-            if (parsed != null) medicines = parsed;
+            if (parsed != null) medicines.addAll(parsed);
         }
 
-        // Pre-fill fields
+        // ── Pre-fill scalar fields ────────────────────────────────────────────
         if (docType != null)     binding.tvDocumentType.setText("Detected: " + docType);
         if (doctorName != null)  binding.etDoctorName.setText(doctorName);
         if (hospital != null)    binding.etHospitalName.setText(hospital);
@@ -106,39 +107,43 @@ public class OcrReviewActivity extends AppCompatActivity {
         showConfidenceBadge(ocrConfidence);
         setRecordTypeSelection(docType);
 
-        // Show lab tests
-        if (!labTests.isEmpty()) {
-            binding.cardLabTests.setVisibility(View.VISIBLE);
-            binding.rvLabTests.setLayoutManager(new LinearLayoutManager(this));
-            binding.rvLabTests.setNestedScrollingEnabled(false);
-            binding.rvLabTests.setAdapter(new LabTestAdapter(labTests));
-        }
+        // ── Editable Lab Tests ────────────────────────────────────────────────
+        labAdapter = new EditableLabTestAdapter(labTests);
+        binding.rvLabTests.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvLabTests.setAdapter(labAdapter);
+        binding.rvLabTests.setNestedScrollingEnabled(false);
+        // Always show card so the user can add rows even if OCR found none
+        binding.cardLabTests.setVisibility(View.VISIBLE);
 
-        // Show medicines
-        if (!medicines.isEmpty()) {
-            binding.cardMedicines.setVisibility(View.VISIBLE);
-            StringBuilder sb = new StringBuilder();
-            for (MedicalRecord.Medicine m : medicines) {
-                sb.append("• ").append(m.name != null ? m.name : "");
-                if (m.dosage != null && !m.dosage.isEmpty()) sb.append(" — ").append(m.dosage);
-                if (m.frequency != null && !m.frequency.isEmpty()) sb.append(", ").append(m.frequency);
-                if (m.duration != null && !m.duration.isEmpty()) sb.append(" for ").append(m.duration);
-                sb.append("\n");
-            }
-            binding.tvMedicinesList.setText(sb.toString().trim());
-        }
+        binding.btnAddLabRow.setOnClickListener(v -> {
+            labTests.add(new MedicalRecord.LabTest());
+            labAdapter.notifyItemInserted(labTests.size() - 1);
+        });
 
-        // Profile selector — hidden in shared mode (the owner's profile is fixed)
+        // ── Editable Medicines ────────────────────────────────────────────────
+        medAdapter = new EditableMedicineAdapter(medicines);
+        binding.rvMedicines.setLayoutManager(new LinearLayoutManager(this));
+        binding.rvMedicines.setAdapter(medAdapter);
+        binding.rvMedicines.setNestedScrollingEnabled(false);
+        binding.cardMedicines.setVisibility(View.VISIBLE);
+
+        binding.btnAddMedicineRow.setOnClickListener(v -> {
+            medicines.add(new MedicalRecord.Medicine());
+            medAdapter.notifyItemInserted(medicines.size() - 1);
+        });
+
+        // ── Profile selector ──────────────────────────────────────────────────
         if (sharedOwnerId != null) {
             binding.cardProfileSelect.setVisibility(View.GONE);
             binding.tvSharedBanner.setVisibility(View.VISIBLE);
-            binding.tvSharedBanner.setText("⇪ Saving into " + (sharedOwnerName != null ? sharedOwnerName : "owner")
-                    + "’s profile — " + (sharedProfileName != null ? sharedProfileName : ""));
-            // Session active profile must NOT override the shared target
+            binding.tvSharedBanner.setText("⇪ Saving into "
+                    + (sharedOwnerName != null ? sharedOwnerName : "owner")
+                    + "'s profile — "
+                    + (sharedProfileName != null ? sharedProfileName : ""));
             profileId = null;
         } else {
             updateProfileDisplay();
-            binding.btnSelectProfile.setOnClickListener(v -> showProfileSelector());
+            binding.btnSelectProfile.setOnClickListener(v2 -> showProfileSelector());
             loadProfiles();
         }
 
@@ -146,17 +151,17 @@ public class OcrReviewActivity extends AppCompatActivity {
         binding.btnCancel.setOnClickListener(v -> finish());
     }
 
+    // ── Profile helpers (unchanged from before) ───────────────────────────────
+
     private void loadProfiles() {
-        SessionManager session = SessionManager.getInstance(this);
-        ApiClient.getApiService().getProfiles(session.getBearerToken())
+        ApiClient.getApiService()
+                .getProfiles(SessionManager.getInstance(this).getBearerToken())
                 .enqueue(new Callback<ProfileListResponse>() {
-                    @Override
-                    public void onResponse(Call<ProfileListResponse> call,
-                                           Response<ProfileListResponse> response) {
+                    @Override public void onResponse(Call<ProfileListResponse> call,
+                                                    Response<ProfileListResponse> response) {
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().profiles != null) {
-                            availableProfiles = response.body().profiles;
-                            // Auto-select if only one profile exists and none selected
+                            availableProfiles.addAll(response.body().profiles);
                             if (profileId == null && availableProfiles.size() == 1) {
                                 FamilyProfile p = availableProfiles.get(0);
                                 profileId   = p.id;
@@ -174,7 +179,6 @@ public class OcrReviewActivity extends AppCompatActivity {
         if (profileId != null && !profileId.isEmpty()) {
             String name = profileName;
             if (name == null || name.isEmpty()) {
-                // Try to find name from loaded profiles
                 for (FamilyProfile p : availableProfiles) {
                     if (p.id.equals(profileId)) {
                         name = p.actualName != null && !p.actualName.isEmpty()
@@ -198,48 +202,31 @@ public class OcrReviewActivity extends AppCompatActivity {
         dialog.setContentView(R.layout.dialog_select_profile);
         dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-
-        RecyclerView rv   = dialog.findViewById(R.id.rv_profiles);
-        Button btnAdd     = dialog.findViewById(R.id.btn_add_profile);
-        Button btnClose   = dialog.findViewById(R.id.btn_close);
-
+        RecyclerView rv = dialog.findViewById(R.id.rv_profiles);
+        Button btnAdd   = dialog.findViewById(R.id.btn_add_profile);
+        Button btnClose = dialog.findViewById(R.id.btn_close);
         rv.setLayoutManager(new LinearLayoutManager(this));
-
-        // Build adapter inline
         rv.setAdapter(new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
-            @Override
-            public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+            @Override public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int vt) {
                 View v = getLayoutInflater().inflate(R.layout.item_profile_selector, parent, false);
                 return new RecyclerView.ViewHolder(v) {};
             }
-            @Override
-            public void onBindViewHolder(RecyclerView.ViewHolder holder, int pos) {
+            @Override public void onBindViewHolder(RecyclerView.ViewHolder h, int pos) {
                 FamilyProfile p = availableProfiles.get(pos);
-                TextView tvName    = holder.itemView.findViewById(R.id.tv_profile_name_sel);
-                TextView tvDetails = holder.itemView.findViewById(R.id.tv_profile_details_sel);
-                TextView tvCheck   = holder.itemView.findViewById(R.id.tv_check);
-
-                String displayName = (p.actualName != null && !p.actualName.isEmpty())
-                        ? p.actualName : p.profileName;
-                tvName.setText(displayName);
-                tvDetails.setText(p.age + " yrs • " + (p.gender != null ? p.gender : "") + " • " + (p.relationship != null ? p.relationship : ""));
-                tvCheck.setVisibility(p.id.equals(profileId) ? View.VISIBLE : View.GONE);
-
-                holder.itemView.setOnClickListener(v -> {
-                    profileId   = p.id;
-                    profileName = displayName;
+                String dn = (p.actualName != null && !p.actualName.isEmpty()) ? p.actualName : p.profileName;
+                ((TextView) h.itemView.findViewById(R.id.tv_profile_name_sel)).setText(dn);
+                ((TextView) h.itemView.findViewById(R.id.tv_profile_details_sel))
+                        .setText(p.age + " yrs • " + (p.gender != null ? p.gender : "") + " • " + (p.relationship != null ? p.relationship : ""));
+                h.itemView.findViewById(R.id.tv_check).setVisibility(p.id.equals(profileId) ? View.VISIBLE : View.GONE);
+                h.itemView.setOnClickListener(v -> {
+                    profileId = p.id; profileName = dn;
                     SessionManager.getInstance(OcrReviewActivity.this).setActiveProfile(p.id);
-                    updateProfileDisplay();
-                    dialog.dismiss();
+                    updateProfileDisplay(); dialog.dismiss();
                 });
             }
             @Override public int getItemCount() { return availableProfiles.size(); }
         });
-
-        btnAdd.setOnClickListener(v -> {
-            dialog.dismiss();
-            showCreateProfileDialog();
-        });
+        btnAdd.setOnClickListener(v -> { dialog.dismiss(); showCreateProfileDialog(); });
         btnClose.setOnClickListener(v -> dialog.dismiss());
         dialog.show();
     }
@@ -247,100 +234,44 @@ public class OcrReviewActivity extends AppCompatActivity {
     private void showCreateProfileDialog() {
         Dialog dialog = new Dialog(this);
         dialog.setContentView(R.layout.dialog_add_profile);
-        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-
-        // New dialog uses AutoCompleteTextView dropdowns — no et_profile_name, no spinners
-        com.google.android.material.textfield.TextInputEditText etActual =
-                dialog.findViewById(R.id.et_actual_name);
-        com.google.android.material.textfield.TextInputEditText etAge =
-                dialog.findViewById(R.id.et_age);
-        android.widget.AutoCompleteTextView etRelation =
-                dialog.findViewById(R.id.et_relationship);
-        android.widget.AutoCompleteTextView etGender =
-                dialog.findViewById(R.id.et_gender);
-        android.widget.AutoCompleteTextView etBlood =
-                dialog.findViewById(R.id.et_blood_group);
-        com.google.android.material.button.MaterialButton btnSave =
-                dialog.findViewById(R.id.btn_save_profile);
-        com.google.android.material.button.MaterialButton btnCancel =
-                dialog.findViewById(R.id.btn_cancel);
-
-        // Wire dropdown adapters
-        String[] relationships = getResources().getStringArray(R.array.relationships);
-        String[] genders       = getResources().getStringArray(R.array.genders);
-        String[] bloodGroups   = getResources().getStringArray(R.array.blood_groups);
-        if (etRelation != null) etRelation.setAdapter(new android.widget.ArrayAdapter<>(
-                this, android.R.layout.simple_dropdown_item_1line, relationships));
-        if (etGender != null) etGender.setAdapter(new android.widget.ArrayAdapter<>(
-                this, android.R.layout.simple_dropdown_item_1line, genders));
-        if (etBlood != null) etBlood.setAdapter(new android.widget.ArrayAdapter<>(
-                this, android.R.layout.simple_dropdown_item_1line, bloodGroups));
-
-        if (btnCancel != null) btnCancel.setOnClickListener(v -> {
-            dialog.dismiss();
-            showProfileSelector();
-        });
-
-        if (btnSave != null) btnSave.setOnClickListener(v -> {
-            String actual   = etActual   != null ? etActual.getText().toString().trim()   : "";
-            String ageStr   = etAge      != null ? etAge.getText().toString().trim()      : "";
-            String relation = etRelation != null ? etRelation.getText().toString().trim() : "Self";
-            String gender   = etGender   != null ? etGender.getText().toString().trim()   : "Female";
-            String blood    = etBlood    != null ? etBlood.getText().toString().trim()    : "Unknown";
-
-            if (actual.isEmpty()) {
-                Toast.makeText(this, "Full name is required", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            if (ageStr.isEmpty()) {
-                Toast.makeText(this, "Age is required", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            int age;
-            try { age = Integer.parseInt(ageStr); } catch (NumberFormatException e) {
-                Toast.makeText(this, "Enter a valid age", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
+        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        com.google.android.material.textfield.TextInputEditText etActual = dialog.findViewById(R.id.et_actual_name);
+        com.google.android.material.textfield.TextInputEditText etAge = dialog.findViewById(R.id.et_age);
+        android.widget.AutoCompleteTextView etRelation = dialog.findViewById(R.id.et_relationship);
+        android.widget.AutoCompleteTextView etGender   = dialog.findViewById(R.id.et_gender);
+        android.widget.AutoCompleteTextView etBlood    = dialog.findViewById(R.id.et_blood_group);
+        com.google.android.material.button.MaterialButton btnSave   = dialog.findViewById(R.id.btn_save_profile);
+        com.google.android.material.button.MaterialButton btnCancel = dialog.findViewById(R.id.btn_cancel);
+        if (etRelation != null) etRelation.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, getResources().getStringArray(R.array.relationships)));
+        if (etGender   != null) etGender.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, getResources().getStringArray(R.array.genders)));
+        if (etBlood    != null) etBlood.setAdapter(new android.widget.ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, getResources().getStringArray(R.array.blood_groups)));
+        if (btnCancel != null) btnCancel.setOnClickListener(v -> { dialog.dismiss(); showProfileSelector(); });
+        if (btnSave   != null) btnSave.setOnClickListener(v -> {
+            String actual = etActual != null ? etActual.getText().toString().trim() : "";
+            String ageStr = etAge    != null ? etAge.getText().toString().trim()    : "";
+            if (actual.isEmpty()) { Toast.makeText(this, "Full name required", Toast.LENGTH_SHORT).show(); return; }
+            int age; try { age = Integer.parseInt(ageStr); } catch (NumberFormatException e) { Toast.makeText(this, "Valid age required", Toast.LENGTH_SHORT).show(); return; }
             ProfileRequest req = new ProfileRequest();
-            req.profileName  = actual;
-            req.actualName   = actual;
-            req.age          = age;
-            req.gender       = gender.isEmpty()   ? "Female"  : gender;
-            req.bloodGroup   = blood.isEmpty()    ? "Unknown" : blood;
-            req.relationship = relation.isEmpty() ? "Self"    : relation;
-
+            req.profileName = actual; req.actualName = actual; req.age = age;
+            req.gender = etGender != null && !etGender.getText().toString().isEmpty() ? etGender.getText().toString() : "Female";
+            req.bloodGroup = etBlood != null && !etBlood.getText().toString().isEmpty() ? etBlood.getText().toString() : "Unknown";
+            req.relationship = etRelation != null && !etRelation.getText().toString().isEmpty() ? etRelation.getText().toString() : "Self";
             btnSave.setEnabled(false);
-            final String displayName = actual;
-            ApiClient.getApiService()
-                    .createProfile(SessionManager.getInstance(this).getBearerToken(), req)
+            final String dn = actual;
+            ApiClient.getApiService().createProfile(SessionManager.getInstance(this).getBearerToken(), req)
                     .enqueue(new Callback<ProfileResponse>() {
-                        @Override
-                        public void onResponse(Call<ProfileResponse> call,
-                                               Response<ProfileResponse> response) {
+                        @Override public void onResponse(Call<ProfileResponse> c, Response<ProfileResponse> r) {
                             dialog.dismiss();
-                            if (response.isSuccessful() && response.body() != null
-                                    && response.body().success
-                                    && response.body().profile != null) {
-                                FamilyProfile created = response.body().profile;
-                                profileId   = created.id;
-                                profileName = displayName;
+                            if (r.isSuccessful() && r.body() != null && r.body().success && r.body().profile != null) {
+                                FamilyProfile created = r.body().profile;
+                                profileId = created.id; profileName = dn;
                                 SessionManager.getInstance(OcrReviewActivity.this).setActiveProfile(profileId);
-                                availableProfiles.add(created);
-                                updateProfileDisplay();
-                                Toast.makeText(OcrReviewActivity.this,
-                                        "Profile created!", Toast.LENGTH_SHORT).show();
-                            } else {
-                                Toast.makeText(OcrReviewActivity.this,
-                                        "Failed to create profile", Toast.LENGTH_SHORT).show();
-                            }
+                                availableProfiles.add(created); updateProfileDisplay();
+                                Toast.makeText(OcrReviewActivity.this, "Profile created!", Toast.LENGTH_SHORT).show();
+                            } else Toast.makeText(OcrReviewActivity.this, "Failed to create profile", Toast.LENGTH_SHORT).show();
                         }
-                        @Override
-                        public void onFailure(Call<ProfileResponse> call, Throwable t) {
-                            dialog.dismiss();
-                            Toast.makeText(OcrReviewActivity.this,
-                                    "Network error", Toast.LENGTH_SHORT).show();
+                        @Override public void onFailure(Call<ProfileResponse> c, Throwable t) {
+                            dialog.dismiss(); Toast.makeText(OcrReviewActivity.this, "Network error", Toast.LENGTH_SHORT).show();
                         }
                     });
         });
@@ -349,13 +280,13 @@ public class OcrReviewActivity extends AppCompatActivity {
 
     private void showConfidenceBadge(String confidence) {
         if ("high".equals(confidence)) {
-            binding.tvConfidence.setText("✓  High confidence — AI extracted successfully");
+            binding.tvConfidence.setText("✓  High confidence — review and edit if needed, then save");
             binding.tvConfidence.setBackgroundResource(R.drawable.bg_badge_green);
         } else if ("low".equals(confidence)) {
-            binding.tvConfidence.setText("⚠  Low confidence — please review carefully");
+            binding.tvConfidence.setText("⚠  Low confidence — please review all values carefully");
             binding.tvConfidence.setBackgroundResource(R.drawable.bg_badge_yellow);
         } else {
-            binding.tvConfidence.setText("✎  No text detected — fill in manually");
+            binding.tvConfidence.setText("✎  No text detected — fill in values manually");
             binding.tvConfidence.setBackgroundResource(R.drawable.bg_badge_red);
         }
     }
@@ -368,37 +299,51 @@ public class OcrReviewActivity extends AppCompatActivity {
         }
     }
 
+    // ── Save — reads live data from adapters (which contain the user's edits) ──
+
     private void saveRecord() {
-        // Shared mode requires the owner's profile context, not a local selection
         if (sharedOwnerId == null && (profileId == null || profileId.isEmpty())) {
             showProfileSelector();
             return;
         }
 
-        String doctorName = binding.etDoctorName.getText().toString().trim();
-        String hospital   = binding.etHospitalName.getText().toString().trim();
+        String doctorName  = binding.etDoctorName.getText().toString().trim();
+        String hospital    = binding.etHospitalName.getText().toString().trim();
         String patientName = binding.etPatientName.getText().toString().trim();
-        String labName    = binding.etLabName.getText().toString().trim();
-        String diagnosis  = binding.etDiagnosis.getText().toString().trim();
-        String visitDate  = binding.etVisitDate.getText().toString().trim();
-        String notes      = binding.etNotes.getText().toString().trim();
-        String recordType = binding.spinnerRecordType.getSelectedItem().toString();
+        String labName     = binding.etLabName.getText().toString().trim();
+        String diagnosis   = binding.etDiagnosis.getText().toString().trim();
+        String visitDate   = binding.etVisitDate.getText().toString().trim();
+        String notes       = binding.etNotes.getText().toString().trim();
+        String recordType  = binding.spinnerRecordType.getSelectedItem().toString();
+
+        // ── Collect edited lab tests from the adapter ─────────────────────────
+        List<MedicalRecord.LabTest> finalLabs = labAdapter.collectAll();
+        // Remove blank rows (test name empty)
+        List<MedicalRecord.LabTest> cleanLabs = new ArrayList<>();
+        for (MedicalRecord.LabTest t : finalLabs) {
+            if (t.testName != null && !t.testName.trim().isEmpty()) cleanLabs.add(t);
+        }
+
+        // ── Collect edited medicines from the adapter ─────────────────────────
+        List<MedicalRecord.Medicine> finalMeds = medAdapter.collectAll();
+        List<MedicalRecord.Medicine> cleanMeds = new ArrayList<>();
+        for (MedicalRecord.Medicine m : finalMeds) {
+            if (m.name != null && !m.name.trim().isEmpty()) cleanMeds.add(m);
+        }
 
         setLoading(true);
 
         try {
             Gson gson = new Gson();
             Map<String, RequestBody> fields = new HashMap<>();
+
             if (sharedOwnerId != null) {
-                // SHARED UPLOAD — record belongs to the OWNER; backend validates
-                // the recipient's usable upload grant before persisting.
-                fields.put("ownerUserId",   toBody(sharedOwnerId));
-                fields.put("profileId",     toBody(sharedProfileId != null ? sharedProfileId : ""));
+                fields.put("ownerUserId", toBody(sharedOwnerId));
+                fields.put("profileId",   toBody(sharedProfileId != null ? sharedProfileId : ""));
             } else {
-                // Own upload — ownerUserId is the logged-in user, profileId tags the record
                 String userId = SessionManager.getInstance(this).getUserId();
-                fields.put("ownerUserId",   toBody(userId != null ? userId : ""));
-                fields.put("profileId",     toBody(profileId));
+                fields.put("ownerUserId", toBody(userId != null ? userId : ""));
+                fields.put("profileId",   toBody(profileId));
             }
             fields.put("recordType",    toBody(recordType));
             fields.put("doctorName",    toBody(doctorName));
@@ -412,37 +357,34 @@ public class OcrReviewActivity extends AppCompatActivity {
                     : visitDate));
             fields.put("notes",         toBody(notes));
             fields.put("extractedText", toBody(extractedText != null ? extractedText : ""));
-            if (!labTests.isEmpty())
-                fields.put("labTests",  toBody(gson.toJson(labTests)));
-            if (!medicines.isEmpty())
-                fields.put("medicines", toBody(gson.toJson(medicines)));
 
-            // Attach the cached file directly from its absolute path
+            if (!cleanLabs.isEmpty())
+                fields.put("labTests",  toBody(gson.toJson(cleanLabs)));
+            if (!cleanMeds.isEmpty())
+                fields.put("medicines", toBody(gson.toJson(cleanMeds)));
+
             MultipartBody.Part filePart = null;
             if (fileUriStr != null && !fileUriStr.isEmpty()) {
                 try {
-                    File cachedFile = new File(fileUriStr);
-                    if (cachedFile.exists() && cachedFile.length() > 0) {
+                    File f = new File(fileUriStr);
+                    if (f.exists() && f.length() > 0) {
                         String mime = fileMime != null ? fileMime : "application/octet-stream";
-                        RequestBody fileBody = RequestBody.create(cachedFile, MediaType.parse(mime));
-                        filePart = MultipartBody.Part.createFormData("file",
-                                fileName != null ? fileName : cachedFile.getName(), fileBody);
+                        filePart = MultipartBody.Part.createFormData(
+                                "file", fileName != null ? fileName : f.getName(),
+                                RequestBody.create(f, MediaType.parse(mime)));
                     }
                 } catch (Exception e) {
-                    android.util.Log.w("OcrReview", "Could not attach file: " + e.getMessage());
+                    android.util.Log.w("OcrReview", "File attach failed: " + e.getMessage());
                 }
             }
 
-            final MultipartBody.Part finalFilePart = filePart;
+            final MultipartBody.Part fp = filePart;
             ApiClient.getApiService()
-                    .uploadRecord(SessionManager.getInstance(this).getBearerToken(),
-                            fields, finalFilePart)
+                    .uploadRecord(SessionManager.getInstance(this).getBearerToken(), fields, fp)
                     .enqueue(new Callback<RecordResponse>() {
-                        @Override
-                        public void onResponse(Call<RecordResponse> call,
-                                               Response<RecordResponse> response) {
+                        @Override public void onResponse(Call<RecordResponse> call,
+                                                        Response<RecordResponse> response) {
                             setLoading(false);
-                            // Clean up cached file after upload attempt
                             if (fileUriStr != null) new File(fileUriStr).delete();
                             if (response.isSuccessful() && response.body() != null
                                     && response.body().success) {
@@ -457,8 +399,7 @@ public class OcrReviewActivity extends AppCompatActivity {
                                 Toast.makeText(OcrReviewActivity.this, msg, Toast.LENGTH_LONG).show();
                             }
                         }
-                        @Override
-                        public void onFailure(Call<RecordResponse> call, Throwable t) {
+                        @Override public void onFailure(Call<RecordResponse> call, Throwable t) {
                             setLoading(false);
                             if (fileUriStr != null) new File(fileUriStr).delete();
                             Toast.makeText(OcrReviewActivity.this,
@@ -483,58 +424,163 @@ public class OcrReviewActivity extends AppCompatActivity {
         binding.btnSelectProfile.setEnabled(!loading);
     }
 
-    @Override
-    public boolean onSupportNavigateUp() { onBackPressed(); return true; }
+    @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
 
-    // ── Inline lab test adapter ───────────────────────────────────────────────
-    static class LabTestAdapter extends RecyclerView.Adapter<LabTestAdapter.VH> {
-        private final List<MedicalRecord.LabTest> tests;
-        LabTestAdapter(List<MedicalRecord.LabTest> tests) { this.tests = tests; }
+    // ══════════════════════════════════════════════════════════════════════════
+    // Editable Lab Test Adapter
+    // Each row is an inline form with EditTexts for name / value / unit / range.
+    // Changes are written back into the underlying List<LabTest> in real time
+    // via TextWatchers so collectAll() just returns the already-updated list.
+    // ══════════════════════════════════════════════════════════════════════════
+    static class EditableLabTestAdapter
+            extends RecyclerView.Adapter<EditableLabTestAdapter.VH> {
+
+        private final List<MedicalRecord.LabTest> items;
+
+        EditableLabTestAdapter(List<MedicalRecord.LabTest> items) { this.items = items; }
+
+        /** Call before saving — returns the live list (already updated by watchers). */
+        List<MedicalRecord.LabTest> collectAll() { return items; }
 
         @Override
         public VH onCreateViewHolder(ViewGroup parent, int viewType) {
-            View v = android.view.LayoutInflater.from(parent.getContext())
-                    .inflate(R.layout.item_lab_test, parent, false);
+            View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_lab_test_edit, parent, false);
             return new VH(v);
         }
 
         @Override
         public void onBindViewHolder(VH h, int pos) {
-            MedicalRecord.LabTest t = tests.get(pos);
-            h.tvName.setText(t.testName != null ? t.testName : "");
-            String valueUnit = (t.value != null ? t.value : "") +
-                    (t.unit != null && !t.unit.isEmpty() ? " " + t.unit : "");
-            h.tvValue.setText(valueUnit);
-            h.tvRange.setText(t.normalRange != null && !t.normalRange.isEmpty()
-                    ? "Ref: " + t.normalRange : "");
+            MedicalRecord.LabTest t = items.get(pos);
 
-            // Colour code status
-            int color;
-            android.content.Context ctx = h.itemView.getContext();
-            if ("high".equals(t.status) || "positive".equals(t.status)) {
-                color = ctx.getResources().getColor(R.color.color_error, null);
-                h.tvStatus.setText("↑");
-            } else if ("low".equals(t.status)) {
-                color = ctx.getResources().getColor(R.color.accent, null);
-                h.tvStatus.setText("↓");
-            } else {
-                color = ctx.getResources().getColor(R.color.color_success, null);
-                h.tvStatus.setText("✓");
-            }
-            h.tvValue.setTextColor(color);
-            h.tvStatus.setTextColor(color);
+            // Set text without triggering old watcher
+            h.setIgnore(true);
+            h.etName.setText(t.testName  != null ? t.testName  : "");
+            h.etValue.setText(t.value    != null ? t.value     : "");
+            h.etUnit.setText(t.unit      != null ? t.unit      : "");
+            h.etRange.setText(t.normalRange != null ? t.normalRange : "");
+            h.setIgnore(false);
+
+            // Watchers write directly into the model object
+            h.watch(h.etName,  s -> { if (!h.ignoring) t.testName    = s; });
+            h.watch(h.etValue, s -> { if (!h.ignoring) t.value       = s; });
+            h.watch(h.etUnit,  s -> { if (!h.ignoring) t.unit        = s; });
+            h.watch(h.etRange, s -> { if (!h.ignoring) t.normalRange = s; });
+
+            h.btnDelete.setOnClickListener(v -> {
+                int p2 = h.getAdapterPosition();
+                if (p2 != RecyclerView.NO_ID && p2 < items.size()) {
+                    items.remove(p2);
+                    notifyItemRemoved(p2);
+                }
+            });
         }
 
-        @Override public int getItemCount() { return tests.size(); }
+        @Override public int getItemCount() { return items.size(); }
 
         static class VH extends RecyclerView.ViewHolder {
-            TextView tvName, tvValue, tvRange, tvStatus;
+            EditText etName, etValue, etUnit, etRange;
+            ImageButton btnDelete;
+            boolean ignoring = false;
+            private final List<TextWatcher> watchers = new ArrayList<>();
+
             VH(View v) {
                 super(v);
-                tvName   = v.findViewById(R.id.tv_test_name);
-                tvValue  = v.findViewById(R.id.tv_test_value);
-                tvRange  = v.findViewById(R.id.tv_test_range);
-                tvStatus = v.findViewById(R.id.tv_test_status);
+                etName   = v.findViewById(R.id.et_test_name);
+                etValue  = v.findViewById(R.id.et_test_value);
+                etUnit   = v.findViewById(R.id.et_test_unit);
+                etRange  = v.findViewById(R.id.et_test_range);
+                btnDelete = v.findViewById(R.id.btn_delete_row);
+            }
+
+            void setIgnore(boolean b) { ignoring = b; }
+
+            void watch(EditText et, java.util.function.Consumer<String> onChanged) {
+                // Remove previous watcher from this field before adding a new one
+                for (TextWatcher w : watchers) et.removeTextChangedListener(w);
+                TextWatcher tw = new TextWatcher() {
+                    public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                    public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                    public void afterTextChanged(Editable s) { onChanged.accept(s.toString().trim()); }
+                };
+                watchers.add(tw);
+                et.addTextChangedListener(tw);
+            }
+        }
+    }
+
+    // ══════════════════════════════════════════════════════════════════════════
+    // Editable Medicine Adapter — same pattern as lab tests
+    // ══════════════════════════════════════════════════════════════════════════
+    static class EditableMedicineAdapter
+            extends RecyclerView.Adapter<EditableMedicineAdapter.VH> {
+
+        private final List<MedicalRecord.Medicine> items;
+
+        EditableMedicineAdapter(List<MedicalRecord.Medicine> items) { this.items = items; }
+
+        List<MedicalRecord.Medicine> collectAll() { return items; }
+
+        @Override
+        public VH onCreateViewHolder(ViewGroup parent, int viewType) {
+            View v = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.item_medicine_edit, parent, false);
+            return new VH(v);
+        }
+
+        @Override
+        public void onBindViewHolder(VH h, int pos) {
+            MedicalRecord.Medicine m = items.get(pos);
+
+            h.setIgnore(true);
+            h.etName.setText(m.name        != null ? m.name      : "");
+            h.etDosage.setText(m.dosage    != null ? m.dosage    : "");
+            h.etFreq.setText(m.frequency   != null ? m.frequency : "");
+            h.etDuration.setText(m.duration != null ? m.duration : "");
+            h.setIgnore(false);
+
+            h.watch(h.etName,     s -> { if (!h.ignoring) m.name      = s; });
+            h.watch(h.etDosage,   s -> { if (!h.ignoring) m.dosage    = s; });
+            h.watch(h.etFreq,     s -> { if (!h.ignoring) m.frequency = s; });
+            h.watch(h.etDuration, s -> { if (!h.ignoring) m.duration  = s; });
+
+            h.btnDelete.setOnClickListener(v -> {
+                int p2 = h.getAdapterPosition();
+                if (p2 != RecyclerView.NO_ID && p2 < items.size()) {
+                    items.remove(p2);
+                    notifyItemRemoved(p2);
+                }
+            });
+        }
+
+        @Override public int getItemCount() { return items.size(); }
+
+        static class VH extends RecyclerView.ViewHolder {
+            EditText etName, etDosage, etFreq, etDuration;
+            ImageButton btnDelete;
+            boolean ignoring = false;
+            private final List<TextWatcher> watchers = new ArrayList<>();
+
+            VH(View v) {
+                super(v);
+                etName     = v.findViewById(R.id.et_med_name);
+                etDosage   = v.findViewById(R.id.et_med_dosage);
+                etFreq     = v.findViewById(R.id.et_med_frequency);
+                etDuration = v.findViewById(R.id.et_med_duration);
+                btnDelete  = v.findViewById(R.id.btn_delete_med_row);
+            }
+
+            void setIgnore(boolean b) { ignoring = b; }
+
+            void watch(EditText et, java.util.function.Consumer<String> onChanged) {
+                for (TextWatcher w : watchers) et.removeTextChangedListener(w);
+                TextWatcher tw = new TextWatcher() {
+                    public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+                    public void onTextChanged(CharSequence s, int a, int b, int c) {}
+                    public void afterTextChanged(Editable s) { onChanged.accept(s.toString().trim()); }
+                };
+                watchers.add(tw);
+                et.addTextChangedListener(tw);
             }
         }
     }
