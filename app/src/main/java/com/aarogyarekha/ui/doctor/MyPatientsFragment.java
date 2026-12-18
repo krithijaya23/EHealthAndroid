@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -70,17 +69,25 @@ public class MyPatientsFragment extends Fragment {
                         binding.progressBar.setVisibility(View.GONE);
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().accessList != null) {
-                            List<AccessControl> active = new ArrayList<>();
+                            List<AccessControl> visible = new ArrayList<>();
+                            long now = System.currentTimeMillis();
                             for (AccessControl g : response.body().accessList) {
+                                // Show pending grants (so the doctor can accept)
+                                // and active grants that are not yet expired.
+                                if (g.isPending()) {
+                                    visible.add(g);
+                                    continue;
+                                }
                                 if (!g.isActive()) continue;
-                                if (DoctorDashboardFragment.parseIso(g.expiryDate) == null
-                                        || DoctorDashboardFragment.parseIso(g.expiryDate).getTime()
-                                           <= System.currentTimeMillis()) continue;
-                                active.add(g);
+                                Date exp = DoctorDashboardFragment.parseIso(g.expiryDate);
+                                // If we can't parse the date, still show it rather than hiding it
+                                if (exp == null || exp.getTime() > now) {
+                                    visible.add(g);
+                                }
                             }
-                            adapter.updateData(active);
+                            adapter.updateData(visible);
                             binding.tvEmptyPatients.setVisibility(
-                                    active.isEmpty() ? View.VISIBLE : View.GONE);
+                                    visible.isEmpty() ? View.VISIBLE : View.GONE);
                         } else {
                             binding.tvEmptyPatients.setVisibility(View.VISIBLE);
                         }
@@ -95,6 +102,11 @@ public class MyPatientsFragment extends Fragment {
     }
 
     private void openPatientRecords(AccessControl grant) {
+        // If the grant is still pending, the doctor needs to accept first
+        if (grant.isPending()) {
+            acceptAndReload(grant);
+            return;
+        }
         Intent intent = new Intent(requireContext(), PatientRecordsActivity.class);
         intent.putExtra(PatientRecordsActivity.EXTRA_OWNER_USER_ID,
                 grant.ownerUserId != null ? grant.ownerUserId.id : null);
@@ -104,6 +116,34 @@ public class MyPatientsFragment extends Fragment {
         intent.putExtra(PatientRecordsActivity.EXTRA_PROFILE_NAME,
                 grant.profileId != null ? grant.profileId.displayName() : "");
         startActivity(intent);
+    }
+
+    private void acceptAndReload(AccessControl grant) {
+        if (binding != null) binding.progressBar.setVisibility(android.view.View.VISIBLE);
+        ApiClient.getApiService()
+                .acceptInvitation(SessionManager.getInstance(requireContext()).getBearerToken(),
+                        grant.id)
+                .enqueue(new Callback<com.aarogyarekha.data.model.BaseResponse>() {
+                    @Override
+                    public void onResponse(Call<com.aarogyarekha.data.model.BaseResponse> call,
+                                           Response<com.aarogyarekha.data.model.BaseResponse> response) {
+                        if (binding == null) return;
+                        binding.progressBar.setVisibility(android.view.View.GONE);
+                        String msg = response.isSuccessful() && response.body() != null
+                                ? response.body().message : "Could not accept invitation";
+                        android.widget.Toast.makeText(requireContext(), msg,
+                                android.widget.Toast.LENGTH_LONG).show();
+                        // Reload so the card changes from PENDING to ACTIVE
+                        loadPatients();
+                    }
+                    @Override
+                    public void onFailure(Call<com.aarogyarekha.data.model.BaseResponse> call, Throwable t) {
+                        if (binding == null) return;
+                        binding.progressBar.setVisibility(android.view.View.GONE);
+                        android.widget.Toast.makeText(requireContext(),
+                                "Network error", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                });
     }
 
     static class PatientsAdapter extends RecyclerView.Adapter<PatientsAdapter.VH> {
@@ -146,7 +186,8 @@ public class MyPatientsFragment extends Fragment {
                 SimpleDateFormat out = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
                 expText = "Access expires: " + out.format(exp);
             }
-            h.tvExpiry.setText(expText + " · Permissions: View");
+            String status = g.isPending() ? " · ⏳ PENDING — tap to accept" : " · Permissions: View";
+            h.tvExpiry.setText(expText + status);
 
             h.itemView.setOnClickListener(v -> { if (listener != null) listener.onOpen(g); });
         }

@@ -11,10 +11,14 @@ const {
   getSharedProfileRecords,
   checkAccess,
 } = require('../controllers/accessController');
-const { protect, requirePatient, blockPendingDoctors } = require('../middleware/authMiddleware');
+const { protect, requirePatient } = require('../middleware/authMiddleware');
 
 router.use(protect);
-router.use(blockPendingDoctors);
+// NOTE: blockPendingDoctors is intentionally NOT applied here.
+// Doctors (pending or verified) must be able to see invitations shared with them
+// and accept them. The individual write operations (share, update, revoke) are
+// already gated by requirePatient, which blocks all doctors. The shared-profile
+// record read is gated by grant checks in the controller.
 
 // Look up any registered user by email (used by both patients and verified doctors)
 router.get('/lookup-user', lookupUser);
@@ -26,12 +30,14 @@ router.put('/permissions/:id', requirePatient, updatePermissions);
 router.delete('/revoke/:id',   requirePatient, revokeAccess);
 router.get('/granted',         requirePatient, getGrantedAccess); // Shared By Me
 
-// ── Recipient operations — patients + verified doctors ────────────────────────
-// acceptInvitation: the recipient (doctor or family member) accepts.
-router.post('/accept/:id',           acceptInvitation);
-router.get('/shared-with-me',        getSharedWithMe);       // Shared With Me
-router.get('/received',              getSharedWithMe);        // backward compat
+// ── Recipient operations — any authenticated user (patient or doctor) ─────────
+// acceptInvitation: the recipient accepts the pending invitation.
+// shared-with-me: list all grants where I am the recipient (pending + active + expired).
+// shared-profile: load records for an active shared profile.
+router.post('/accept/:id',               acceptInvitation);
+router.get('/shared-with-me',            getSharedWithMe);       // Shared With Me
+router.get('/received',                  getSharedWithMe);        // backward compat
 router.get('/shared-profile/:profileId', getSharedProfileRecords);
-router.get('/check/:profileId',      checkAccess);
+router.get('/check/:profileId',          checkAccess);
 
 module.exports = router;
