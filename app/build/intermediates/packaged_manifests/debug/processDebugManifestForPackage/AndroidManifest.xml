@@ -109,14 +109,17 @@
         <!-- Access Control activities -->
         <activity
             android:name="com.aarogyarekha.ui.access.AccessControlActivity"
+            android:exported="false"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.aarogyarekha.ui.access.GrantAccessActivity"
+            android:exported="false"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name="com.aarogyarekha.ui.access.SharedProfileActivity"
+            android:exported="false"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
             android:windowSoftInputMode="adjustResize" />
 

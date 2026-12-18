@@ -120,6 +120,7 @@ public class AccessControlActivity extends AppCompatActivity {
                 .enqueue(new retrofit2.Callback<AccessListResponse>() {
                     @Override public void onResponse(Call<AccessListResponse> call,
                                                     Response<AccessListResponse> response) {
+                        if (binding == null) return;
                         withMe.clear();
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().accessList != null)
@@ -127,7 +128,10 @@ public class AccessControlActivity extends AppCompatActivity {
                         withMeAdapter.notifyDataSetChanged();
                         updateEmptyState();
                     }
-                    @Override public void onFailure(Call<AccessListResponse> call, Throwable t) {}
+                    @Override public void onFailure(Call<AccessListResponse> call, Throwable t) {
+                        if (binding == null) return;
+                        binding.progressBar.setVisibility(View.GONE);
+                    }
                 });
     }
 
@@ -240,14 +244,23 @@ public class AccessControlActivity extends AppCompatActivity {
     static String formatLocal(String iso) {
         if (iso == null || iso.isEmpty()) return "—";
         try {
+            // Try with milliseconds first (most common from Mongoose)
             SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
             in.setTimeZone(TimeZone.getTimeZone("UTC"));
             Date d = in.parse(iso);
             SimpleDateFormat out = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
             return out.format(d);
-        } catch (Exception e) {
-            return iso.length() > 16 ? iso.substring(0, 16).replace('T', ' ') : iso;
-        }
+        } catch (Exception ignored) {}
+        try {
+            // Fallback: without milliseconds
+            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
+            in.setTimeZone(TimeZone.getTimeZone("UTC"));
+            Date d = in.parse(iso);
+            SimpleDateFormat out = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
+            return out.format(d);
+        } catch (Exception ignored) {}
+        // Last resort: return trimmed ISO string
+        return iso.length() > 16 ? iso.substring(0, 16).replace('T', ' ') : iso;
     }
 
     // ── Shared card adapter ──────────────────────────────────────────────────

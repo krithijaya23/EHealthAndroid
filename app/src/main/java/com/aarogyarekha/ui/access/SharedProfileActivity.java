@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.aarogyarekha.data.api.ApiClient;
 import com.aarogyarekha.data.model.MedicalRecord;
-import com.aarogyarekha.data.model.RecordListResponse;
+import com.aarogyarekha.data.model.SharedProfileResponse;
 import com.aarogyarekha.databinding.ActivitySharedProfileBinding;
 import com.aarogyarekha.ui.records.EditRecordActivity;
 import com.aarogyarekha.ui.records.RecordDetailActivity;
@@ -83,8 +83,6 @@ public class SharedProfileActivity extends AppCompatActivity {
             intent.putExtra(UploadRecordActivity.EXTRA_SHARED_PROFILE_NAME, profileName);
             startActivity(intent);
         });
-
-        loadRecords();
     }
 
     @Override
@@ -96,27 +94,62 @@ public class SharedProfileActivity extends AppCompatActivity {
             finish();
             return;
         }
+        // profileId must be non-null for a profile-scoped grant
+        if (profileId == null) {
+            Toast.makeText(this, "No profile specified for this shared access", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
         binding.progressBar.setVisibility(View.VISIBLE);
+        // Use the dedicated shared-profile endpoint — validates the grant server-side,
+        // returns only records covered by the grant, and writes the audit log entry.
         ApiClient.getApiService()
-                .getRecords(SessionManager.getInstance(this).getBearerToken(),
-                        ownerUserId, profileId, 1, 50, "", "")
-                .enqueue(new Callback<RecordListResponse>() {
-                    @Override public void onResponse(Call<RecordListResponse> call,
-                                                    Response<RecordListResponse> response) {
+                .getSharedProfileRecords(
+                        SessionManager.getInstance(this).getBearerToken(), profileId)
+                .enqueue(new Callback<SharedProfileResponse>() {
+                    @Override public void onResponse(Call<SharedProfileResponse> call,
+                                                    Response<SharedProfileResponse> response) {
+                        if (binding == null) return;
                         binding.progressBar.setVisibility(View.GONE);
-                        if (response.isSuccessful() && response.body() != null
-                                && response.body().records != null) {
-                            adapter.updateData(response.body().records);
-                            binding.tvEmptyRecords.setVisibility(
-                                    response.body().records.isEmpty() ? View.VISIBLE : View.GONE);
+                        if (response.isSuccessful() && response.body() != null) {
+                            SharedProfileResponse body = response.body();
+
+                            // Update permissions from server — overrides intent extras so they
+                            // stay accurate even if the grant was modified since the list screen.
+                            if (body.permissions != null) {
+                                canUpload = body.permissions.canUpload;
+                                canEdit   = body.permissions.canEdit;
+                                binding.fabSharedUpload.setVisibility(
+                                        canUpload ? View.VISIBLE : View.GONE);
+                                StringBuilder perms = new StringBuilder("You can: View");
+                                if (canUpload) perms.append(" · Upload");
+                                if (canEdit)   perms.append(" · Edit");
+                                binding.tvSharedPermissions.setText(perms.toString());
+                            }
+
+                            if (body.records != null) {
+                                adapter.updateData(body.records);
+                                binding.tvEmptyRecords.setVisibility(
+                                        body.records.isEmpty() ? View.VISIBLE : View.GONE);
+                            } else {
+                                binding.tvEmptyRecords.setVisibility(View.VISIBLE);
+                            }
                         } else if (response.code() == 403) {
-                            binding.tvEmptyRecords.setText("Access denied or expired — ask the owner to renew it");
+                            binding.tvEmptyRecords.setText(
+                                    "Access denied or expired — ask the owner to renew it");
                             binding.tvEmptyRecords.setVisibility(View.VISIBLE);
+                            binding.fabSharedUpload.setVisibility(View.GONE);
+                        } else {
+                            Toast.makeText(SharedProfileActivity.this,
+                                    "Failed to load records (HTTP " + response.code() + ")",
+                                    Toast.LENGTH_SHORT).show();
                         }
                     }
-                    @Override public void onFailure(Call<RecordListResponse> call, Throwable t) {
+                    @Override public void onFailure(Call<SharedProfileResponse> call, Throwable t) {
+                        if (binding == null) return;
                         binding.progressBar.setVisibility(View.GONE);
-                        Toast.makeText(SharedProfileActivity.this, "Network error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(SharedProfileActivity.this,
+                                "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

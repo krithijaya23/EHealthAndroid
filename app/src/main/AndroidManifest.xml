@@ -80,12 +80,15 @@
         <!-- Access Control activities -->
         <activity android:name=".ui.access.AccessControlActivity"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.access.GrantAccessActivity"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity android:name=".ui.access.SharedProfileActivity"
             android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+            android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <!-- Profile Management: Add Doctor -->

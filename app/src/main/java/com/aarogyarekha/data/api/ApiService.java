@@ -130,6 +130,11 @@ public interface ApiService {
                                                    @Path("id") String accessId,
                                                    @Body ShareAccessRequest body);
 
+    @GET("access/shared-profile/{profileId}")
+    Call<com.aarogyarekha.data.model.SharedProfileResponse> getSharedProfileRecords(
+            @Header("Authorization") String token,
+            @Path("profileId") String profileId);
+
     @DELETE("access/revoke/{id}")
     Call<BaseResponse> revokeAccess(@Header("Authorization") String token,
                                      @Path("id") String accessId);
