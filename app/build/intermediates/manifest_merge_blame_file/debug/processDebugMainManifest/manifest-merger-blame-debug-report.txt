@@ -87,506 +87,505 @@
 48-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:28:9-54
 49        android:supportsRtl="true"
 49-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:30:9-35
-50        android:testOnly="true"
-51        android:theme="@style/Theme.AarogyaRekha"
-51-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:31:9-50
-52        android:usesCleartextTraffic="true" >
-52-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:32:9-44
-53
-54        <!-- Splash / Entry Activity -->
-55        <activity
-55-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:35:9-43:20
-56            android:name="com.aarogyarekha.ui.SplashActivity"
-56-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:36:13-46
-57            android:exported="true"
-57-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:37:13-36
-58            android:theme="@style/Theme.AarogyaRekha.Splash" >
-58-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:38:13-61
-59            <intent-filter>
-59-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:39:13-42:29
-60                <action android:name="android.intent.action.MAIN" />
-60-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:40:17-69
-60-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:40:25-66
-61
-62                <category android:name="android.intent.category.LAUNCHER" />
-62-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:41:17-77
-62-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:41:27-74
-63            </intent-filter>
-64        </activity>
-65
-66        <!-- Auth Activities -->
-67        <activity
-67-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:46:9-48:58
-68            android:name="com.aarogyarekha.ui.auth.LoginActivity"
-68-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:46:19-56
-69            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-69-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:47:13-66
-70            android:windowSoftInputMode="adjustResize" />
-70-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:48:13-55
-71        <activity
-71-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:49:9-51:58
-72            android:name="com.aarogyarekha.ui.auth.SignupActivity"
-72-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:49:19-57
-73            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-73-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:50:13-66
-74            android:windowSoftInputMode="adjustResize" />
-74-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:51:13-55
-75        <activity
-75-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:52:9-54:58
-76            android:name="com.aarogyarekha.ui.auth.ForgotPasswordActivity"
-76-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:52:19-65
-77            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-77-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:53:13-66
-78            android:windowSoftInputMode="adjustResize" />
-78-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:54:13-55
-79
-80        <!-- Main Activity (hosts bottom nav + fragments) -->
-81        <activity
-81-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:57:9-59:40
-82            android:name="com.aarogyarekha.ui.MainActivity"
-82-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:57:19-50
-83            android:exported="false"
-83-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:59:13-37
-84            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
-84-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:58:13-66
-85
-86        <!-- Record Detail Activity -->
-87        <activity
-87-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:62:9-63:69
-88            android:name="com.aarogyarekha.ui.records.RecordDetailActivity"
-88-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:62:19-66
-89            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
-89-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:63:13-66
-90
-91        <!-- Upload Activity -->
-92        <activity
-92-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:66:9-68:58
-93            android:name="com.aarogyarekha.ui.records.UploadRecordActivity"
-93-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:66:19-66
-94            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-94-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:67:13-66
-95            android:windowSoftInputMode="adjustResize" />
-95-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:68:13-55
-96
-97        <!-- OCR Review Activity -->
-98        <activity
-98-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:9-73:58
-99            android:name="com.aarogyarekha.ui.records.OcrReviewActivity"
-99-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:19-63
-100            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-100-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:72:13-66
-101            android:windowSoftInputMode="adjustResize" />
-101-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:73:13-55
-102
-103        <!-- Edit Record Activity (owner or edit-permitted recipient) -->
-104        <activity
-104-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:9-78:58
-105            android:name="com.aarogyarekha.ui.records.EditRecordActivity"
-105-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:19-64
-106            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-106-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:77:13-66
-107            android:windowSoftInputMode="adjustResize" />
-107-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:78:13-55
-108
-109        <!-- Access Control activities -->
-110        <activity
-110-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:9-84:58
-111            android:name="com.aarogyarekha.ui.access.AccessControlActivity"
-111-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:19-66
-112            android:exported="false"
-112-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:83:13-37
-113            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-113-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:82:13-66
-114            android:windowSoftInputMode="adjustResize" />
-114-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:84:13-55
-115        <activity
-115-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:85:9-88:58
-116            android:name="com.aarogyarekha.ui.access.GrantAccessActivity"
-116-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:85:19-64
-117            android:exported="false"
-117-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:87:13-37
-118            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-118-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:86:13-66
-119            android:windowSoftInputMode="adjustResize" />
-119-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:88:13-55
-120        <activity
-120-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:89:9-92:58
-121            android:name="com.aarogyarekha.ui.access.SharedProfileActivity"
-121-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:89:19-66
-122            android:exported="false"
-122-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:91:13-37
-123            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-123-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:90:13-66
-124            android:windowSoftInputMode="adjustResize" />
-124-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:92:13-55
-125
-126        <!-- Profile Management: Add Doctor -->
-127        <activity
-127-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:9-97:58
-128            android:name="com.aarogyarekha.ui.profiles.AddDoctorActivity"
-128-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:19-64
-129            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-129-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:96:13-66
-130            android:windowSoftInputMode="adjustResize" />
-130-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:97:13-55
-131
-132        <!-- Doctor activities -->
-133        <activity
-133-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:100:9-102:40
-134            android:name="com.aarogyarekha.ui.doctor.DoctorMainActivity"
-134-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:100:19-63
-135            android:exported="false"
-135-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:102:13-37
-136            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
-136-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:101:13-66
-137        <activity
-137-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:9-105:58
-138            android:name="com.aarogyarekha.ui.doctor.PatientRecordsActivity"
-138-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:19-67
-139            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-139-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:104:13-66
-140            android:windowSoftInputMode="adjustResize" />
-140-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:105:13-55
-141        <activity
-141-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:106:9-108:40
-142            android:name="com.aarogyarekha.ui.doctor.DoctorPendingActivity"
-142-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:106:19-66
-143            android:exported="false"
-143-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:108:13-37
-144            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
-144-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:107:13-66
-145
-146        <!-- File Provider for camera/file sharing -->
-147        <provider
-148            android:name="androidx.core.content.FileProvider"
-148-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:112:13-62
-149            android:authorities="com.aarogyarekha.fileprovider"
-149-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:113:13-64
-150            android:exported="false"
-150-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:114:13-37
-151            android:grantUriPermissions="true" >
-151-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:115:13-47
-152            <meta-data
-152-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:116:13-118:54
-153                android:name="android.support.FILE_PROVIDER_PATHS"
-153-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:117:17-67
-154                android:resource="@xml/file_paths" />
-154-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:118:17-51
-155        </provider>
-156
-157        <!-- Reminders Activity -->
-158        <activity
-158-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:122:9-124:58
-159            android:name="com.aarogyarekha.ui.reminder.RemindersActivity"
-159-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:122:19-64
-160            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
-160-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:123:13-66
-161            android:windowSoftInputMode="adjustResize" />
-161-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:124:13-55
-162
-163        <!-- Reminder Receiver -->
-164        <receiver
-164-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:127:9-128:40
-165            android:name="com.aarogyarekha.reminder.ReminderReceiver"
-165-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:127:19-60
-166            android:exported="false" />
-166-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:128:13-37
-167        <receiver
-167-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:130:9-138:20
-168            android:name="com.aarogyarekha.reminder.BootReceiver"
-168-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:130:19-56
-169            android:exported="true" >
-169-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:131:13-36
-170            <intent-filter>
-170-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:132:13-137:29
-171                <action android:name="android.intent.action.BOOT_COMPLETED" />
-171-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:17-79
-171-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:25-76
-172                <action android:name="android.intent.action.TIME_SET" />
-172-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:17-73
-172-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:25-70
-173                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-173-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:17-81
-173-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:25-78
-174                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-174-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:136:17-84
-174-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:136:25-81
-175            </intent-filter>
-176        </receiver>
-177
-178        <provider
-178-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:29:9-37:20
-179            android:name="androidx.startup.InitializationProvider"
-179-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:30:13-67
-180            android:authorities="com.aarogyarekha.androidx-startup"
-180-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:31:13-68
-181            android:exported="false" >
-181-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:32:13-37
-182            <meta-data
-182-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:34:13-36:52
-183                android:name="androidx.work.WorkManagerInitializer"
-183-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:35:17-68
-184                android:value="androidx.startup" />
-184-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:36:17-49
-185            <meta-data
-185-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-186                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-186-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
-187                android:value="androidx.startup" />
-187-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
-188            <meta-data
-188-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
-189                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-189-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
-190                android:value="androidx.startup" />
-190-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
-191            <meta-data
-191-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-192                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-192-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-193                android:value="androidx.startup" />
-193-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-194        </provider>
-195
-196        <service
-196-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:39:9-45:35
-197            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
-197-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:40:13-88
-198            android:directBootAware="false"
-198-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:41:13-44
-199            android:enabled="@bool/enable_system_alarm_service_default"
-199-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:42:13-72
-200            android:exported="false" />
-200-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:43:13-37
-201        <service
-201-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:46:9-52:35
-202            android:name="androidx.work.impl.background.systemjob.SystemJobService"
-202-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:47:13-84
-203            android:directBootAware="false"
-203-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:48:13-44
-204            android:enabled="@bool/enable_system_job_service_default"
-204-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:49:13-70
-205            android:exported="true"
-205-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:50:13-36
-206            android:permission="android.permission.BIND_JOB_SERVICE" />
-206-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:51:13-69
-207        <service
-207-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:53:9-59:35
-208            android:name="androidx.work.impl.foreground.SystemForegroundService"
-208-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:54:13-81
-209            android:directBootAware="false"
-209-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:55:13-44
-210            android:enabled="@bool/enable_system_foreground_service_default"
-210-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:56:13-77
-211            android:exported="false" />
-211-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:57:13-37
-212
-213        <receiver
-213-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:61:9-66:35
-214            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
-214-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:62:13-88
-215            android:directBootAware="false"
-215-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:63:13-44
-216            android:enabled="true"
-216-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:64:13-35
-217            android:exported="false" />
-217-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:65:13-37
-218        <receiver
-218-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:67:9-77:20
-219            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
-219-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:68:13-106
-220            android:directBootAware="false"
-220-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:69:13-44
-221            android:enabled="false"
-221-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:70:13-36
-222            android:exported="false" >
-222-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:71:13-37
-223            <intent-filter>
-223-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:73:13-76:29
-224                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
-224-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:17-87
-224-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:25-84
-225                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
-225-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:17-90
-225-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:25-87
-226            </intent-filter>
-227        </receiver>
-228        <receiver
-228-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:78:9-88:20
-229            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
-229-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:79:13-104
-230            android:directBootAware="false"
-230-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:80:13-44
-231            android:enabled="false"
-231-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:81:13-36
-232            android:exported="false" >
-232-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:82:13-37
-233            <intent-filter>
-233-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:84:13-87:29
-234                <action android:name="android.intent.action.BATTERY_OKAY" />
-234-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:17-77
-234-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:25-74
-235                <action android:name="android.intent.action.BATTERY_LOW" />
-235-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:17-76
-235-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:25-73
-236            </intent-filter>
-237        </receiver>
-238        <receiver
-238-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:89:9-99:20
-239            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
-239-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:90:13-104
-240            android:directBootAware="false"
-240-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:91:13-44
-241            android:enabled="false"
-241-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:92:13-36
-242            android:exported="false" >
-242-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:93:13-37
-243            <intent-filter>
-243-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:95:13-98:29
-244                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
-244-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:17-83
-244-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:25-80
-245                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
-245-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:17-82
-245-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:25-79
-246            </intent-filter>
-247        </receiver>
-248        <receiver
-248-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:100:9-109:20
-249            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
-249-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:101:13-103
-250            android:directBootAware="false"
-250-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:102:13-44
-251            android:enabled="false"
-251-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:103:13-36
-252            android:exported="false" >
-252-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:104:13-37
-253            <intent-filter>
-253-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:106:13-108:29
-254                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
-254-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:17-79
-254-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:25-76
-255            </intent-filter>
-256        </receiver>
-257        <receiver
-257-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:110:9-121:20
-258            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
-258-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:111:13-88
-259            android:directBootAware="false"
-259-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:112:13-44
-260            android:enabled="false"
-260-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:113:13-36
-261            android:exported="false" >
-261-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:114:13-37
-262            <intent-filter>
-262-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:116:13-120:29
-263                <action android:name="android.intent.action.BOOT_COMPLETED" />
-263-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:17-79
-263-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:25-76
-264                <action android:name="android.intent.action.TIME_SET" />
-264-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:17-73
-264-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:25-70
-265                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-265-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:17-81
-265-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:25-78
-266            </intent-filter>
-267        </receiver>
-268        <receiver
-268-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:122:9-131:20
-269            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
-269-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:123:13-99
-270            android:directBootAware="false"
-270-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:124:13-44
-271            android:enabled="@bool/enable_system_alarm_service_default"
-271-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:125:13-72
-272            android:exported="false" >
-272-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:126:13-37
-273            <intent-filter>
-273-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:128:13-130:29
-274                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
-274-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:17-98
-274-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:25-95
-275            </intent-filter>
-276        </receiver>
-277        <receiver
-277-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:132:9-142:20
-278            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
-278-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:133:13-78
-279            android:directBootAware="false"
-279-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:134:13-44
-280            android:enabled="true"
-280-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:135:13-35
-281            android:exported="true"
-281-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:136:13-36
-282            android:permission="android.permission.DUMP" >
-282-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:137:13-57
-283            <intent-filter>
-283-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:139:13-141:29
-284                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
-284-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:17-88
-284-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:25-85
-285            </intent-filter>
-286        </receiver>
-287
-288        <uses-library
-288-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:25:9-27:40
-289            android:name="androidx.window.extensions"
-289-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:26:13-54
-290            android:required="false" />
-290-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:27:13-37
-291        <uses-library
-291-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:28:9-30:40
-292            android:name="androidx.window.sidecar"
-292-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:29:13-51
-293            android:required="false" />
-293-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:30:13-37
-294
-295        <receiver
-295-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-296            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-296-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-297            android:directBootAware="false"
-297-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-298            android:enabled="true"
-298-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-299            android:exported="true"
-299-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-300            android:permission="android.permission.DUMP" >
-300-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-301            <intent-filter>
-301-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-302                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-302-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-302-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-303            </intent-filter>
-304            <intent-filter>
-304-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-305                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-305-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-305-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-306            </intent-filter>
-307            <intent-filter>
-307-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-308                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-308-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-308-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-309            </intent-filter>
-310            <intent-filter>
-310-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-311                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-311-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-311-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-312            </intent-filter>
-313        </receiver>
-314
-315        <service
-315-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
-316            android:name="androidx.room.MultiInstanceInvalidationService"
-316-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
-317            android:directBootAware="true"
-317-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
-318            android:exported="false" />
-318-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
-319    </application>
-320
-321</manifest>
+50        android:theme="@style/Theme.AarogyaRekha"
+50-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:31:9-50
+51        android:usesCleartextTraffic="true" >
+51-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:32:9-44
+52
+53        <!-- Splash / Entry Activity -->
+54        <activity
+54-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:35:9-43:20
+55            android:name="com.aarogyarekha.ui.SplashActivity"
+55-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:36:13-46
+56            android:exported="true"
+56-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:37:13-36
+57            android:theme="@style/Theme.AarogyaRekha.Splash" >
+57-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:38:13-61
+58            <intent-filter>
+58-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:39:13-42:29
+59                <action android:name="android.intent.action.MAIN" />
+59-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:40:17-69
+59-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:40:25-66
+60
+61                <category android:name="android.intent.category.LAUNCHER" />
+61-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:41:17-77
+61-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:41:27-74
+62            </intent-filter>
+63        </activity>
+64
+65        <!-- Auth Activities -->
+66        <activity
+66-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:46:9-48:58
+67            android:name="com.aarogyarekha.ui.auth.LoginActivity"
+67-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:46:19-56
+68            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+68-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:47:13-66
+69            android:windowSoftInputMode="adjustResize" />
+69-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:48:13-55
+70        <activity
+70-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:49:9-51:58
+71            android:name="com.aarogyarekha.ui.auth.SignupActivity"
+71-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:49:19-57
+72            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+72-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:50:13-66
+73            android:windowSoftInputMode="adjustResize" />
+73-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:51:13-55
+74        <activity
+74-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:52:9-54:58
+75            android:name="com.aarogyarekha.ui.auth.ForgotPasswordActivity"
+75-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:52:19-65
+76            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+76-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:53:13-66
+77            android:windowSoftInputMode="adjustResize" />
+77-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:54:13-55
+78
+79        <!-- Main Activity (hosts bottom nav + fragments) -->
+80        <activity
+80-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:57:9-59:40
+81            android:name="com.aarogyarekha.ui.MainActivity"
+81-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:57:19-50
+82            android:exported="false"
+82-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:59:13-37
+83            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+83-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:58:13-66
+84
+85        <!-- Record Detail Activity -->
+86        <activity
+86-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:62:9-63:69
+87            android:name="com.aarogyarekha.ui.records.RecordDetailActivity"
+87-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:62:19-66
+88            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+88-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:63:13-66
+89
+90        <!-- Upload Activity -->
+91        <activity
+91-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:66:9-68:58
+92            android:name="com.aarogyarekha.ui.records.UploadRecordActivity"
+92-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:66:19-66
+93            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+93-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:67:13-66
+94            android:windowSoftInputMode="adjustResize" />
+94-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:68:13-55
+95
+96        <!-- OCR Review Activity -->
+97        <activity
+97-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:9-73:58
+98            android:name="com.aarogyarekha.ui.records.OcrReviewActivity"
+98-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:71:19-63
+99            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+99-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:72:13-66
+100            android:windowSoftInputMode="adjustResize" />
+100-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:73:13-55
+101
+102        <!-- Edit Record Activity (owner or edit-permitted recipient) -->
+103        <activity
+103-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:9-78:58
+104            android:name="com.aarogyarekha.ui.records.EditRecordActivity"
+104-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:76:19-64
+105            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+105-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:77:13-66
+106            android:windowSoftInputMode="adjustResize" />
+106-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:78:13-55
+107
+108        <!-- Access Control activities -->
+109        <activity
+109-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:9-84:58
+110            android:name="com.aarogyarekha.ui.access.AccessControlActivity"
+110-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:81:19-66
+111            android:exported="false"
+111-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:83:13-37
+112            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+112-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:82:13-66
+113            android:windowSoftInputMode="adjustResize" />
+113-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:84:13-55
+114        <activity
+114-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:85:9-88:58
+115            android:name="com.aarogyarekha.ui.access.GrantAccessActivity"
+115-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:85:19-64
+116            android:exported="false"
+116-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:87:13-37
+117            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+117-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:86:13-66
+118            android:windowSoftInputMode="adjustResize" />
+118-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:88:13-55
+119        <activity
+119-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:89:9-92:58
+120            android:name="com.aarogyarekha.ui.access.SharedProfileActivity"
+120-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:89:19-66
+121            android:exported="false"
+121-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:91:13-37
+122            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+122-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:90:13-66
+123            android:windowSoftInputMode="adjustResize" />
+123-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:92:13-55
+124
+125        <!-- Profile Management: Add Doctor -->
+126        <activity
+126-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:9-97:58
+127            android:name="com.aarogyarekha.ui.profiles.AddDoctorActivity"
+127-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:95:19-64
+128            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+128-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:96:13-66
+129            android:windowSoftInputMode="adjustResize" />
+129-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:97:13-55
+130
+131        <!-- Doctor activities -->
+132        <activity
+132-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:100:9-102:40
+133            android:name="com.aarogyarekha.ui.doctor.DoctorMainActivity"
+133-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:100:19-63
+134            android:exported="false"
+134-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:102:13-37
+135            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+135-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:101:13-66
+136        <activity
+136-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:9-105:58
+137            android:name="com.aarogyarekha.ui.doctor.PatientRecordsActivity"
+137-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:103:19-67
+138            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+138-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:104:13-66
+139            android:windowSoftInputMode="adjustResize" />
+139-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:105:13-55
+140        <activity
+140-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:106:9-108:40
+141            android:name="com.aarogyarekha.ui.doctor.DoctorPendingActivity"
+141-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:106:19-66
+142            android:exported="false"
+142-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:108:13-37
+143            android:theme="@style/Theme.AarogyaRekha.NoActionBar" />
+143-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:107:13-66
+144
+145        <!-- File Provider for camera/file sharing -->
+146        <provider
+147            android:name="androidx.core.content.FileProvider"
+147-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:112:13-62
+148            android:authorities="com.aarogyarekha.fileprovider"
+148-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:113:13-64
+149            android:exported="false"
+149-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:114:13-37
+150            android:grantUriPermissions="true" >
+150-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:115:13-47
+151            <meta-data
+151-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:116:13-118:54
+152                android:name="android.support.FILE_PROVIDER_PATHS"
+152-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:117:17-67
+153                android:resource="@xml/file_paths" />
+153-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:118:17-51
+154        </provider>
+155
+156        <!-- Reminders Activity -->
+157        <activity
+157-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:122:9-124:58
+158            android:name="com.aarogyarekha.ui.reminder.RemindersActivity"
+158-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:122:19-64
+159            android:theme="@style/Theme.AarogyaRekha.NoActionBar"
+159-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:123:13-66
+160            android:windowSoftInputMode="adjustResize" />
+160-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:124:13-55
+161
+162        <!-- Reminder Receiver -->
+163        <receiver
+163-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:127:9-128:40
+164            android:name="com.aarogyarekha.reminder.ReminderReceiver"
+164-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:127:19-60
+165            android:exported="false" />
+165-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:128:13-37
+166        <receiver
+166-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:130:9-138:20
+167            android:name="com.aarogyarekha.reminder.BootReceiver"
+167-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:130:19-56
+168            android:exported="true" >
+168-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:131:13-36
+169            <intent-filter>
+169-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:132:13-137:29
+170                <action android:name="android.intent.action.BOOT_COMPLETED" />
+170-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:17-79
+170-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:25-76
+171                <action android:name="android.intent.action.TIME_SET" />
+171-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:17-73
+171-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:25-70
+172                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+172-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:17-81
+172-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:25-78
+173                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+173-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:136:17-84
+173-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:136:25-81
+174            </intent-filter>
+175        </receiver>
+176
+177        <provider
+177-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:29:9-37:20
+178            android:name="androidx.startup.InitializationProvider"
+178-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:30:13-67
+179            android:authorities="com.aarogyarekha.androidx-startup"
+179-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:31:13-68
+180            android:exported="false" >
+180-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:32:13-37
+181            <meta-data
+181-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:34:13-36:52
+182                android:name="androidx.work.WorkManagerInitializer"
+182-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:35:17-68
+183                android:value="androidx.startup" />
+183-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:36:17-49
+184            <meta-data
+184-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+185                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+185-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:30:17-75
+186                android:value="androidx.startup" />
+186-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1e45603e8705f8adc19bdd9b0d16cf1d\transformed\jetified-emoji2-1.3.0\AndroidManifest.xml:31:17-49
+187            <meta-data
+187-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+188                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+188-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+189                android:value="androidx.startup" />
+189-->[androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f84b8b480ec894f559f5ce14872cd37c\transformed\jetified-lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+190            <meta-data
+190-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+191                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+191-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+192                android:value="androidx.startup" />
+192-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+193        </provider>
+194
+195        <service
+195-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:39:9-45:35
+196            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+196-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:40:13-88
+197            android:directBootAware="false"
+197-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:41:13-44
+198            android:enabled="@bool/enable_system_alarm_service_default"
+198-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:42:13-72
+199            android:exported="false" />
+199-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:43:13-37
+200        <service
+200-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:46:9-52:35
+201            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+201-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:47:13-84
+202            android:directBootAware="false"
+202-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:48:13-44
+203            android:enabled="@bool/enable_system_job_service_default"
+203-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:49:13-70
+204            android:exported="true"
+204-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:50:13-36
+205            android:permission="android.permission.BIND_JOB_SERVICE" />
+205-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:51:13-69
+206        <service
+206-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:53:9-59:35
+207            android:name="androidx.work.impl.foreground.SystemForegroundService"
+207-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:54:13-81
+208            android:directBootAware="false"
+208-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:55:13-44
+209            android:enabled="@bool/enable_system_foreground_service_default"
+209-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:56:13-77
+210            android:exported="false" />
+210-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:57:13-37
+211
+212        <receiver
+212-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:61:9-66:35
+213            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+213-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:62:13-88
+214            android:directBootAware="false"
+214-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:63:13-44
+215            android:enabled="true"
+215-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:64:13-35
+216            android:exported="false" />
+216-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:65:13-37
+217        <receiver
+217-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:67:9-77:20
+218            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+218-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:68:13-106
+219            android:directBootAware="false"
+219-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:69:13-44
+220            android:enabled="false"
+220-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:70:13-36
+221            android:exported="false" >
+221-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:71:13-37
+222            <intent-filter>
+222-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:73:13-76:29
+223                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+223-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:17-87
+223-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:74:25-84
+224                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+224-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:17-90
+224-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:75:25-87
+225            </intent-filter>
+226        </receiver>
+227        <receiver
+227-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:78:9-88:20
+228            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+228-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:79:13-104
+229            android:directBootAware="false"
+229-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:80:13-44
+230            android:enabled="false"
+230-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:81:13-36
+231            android:exported="false" >
+231-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:82:13-37
+232            <intent-filter>
+232-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:84:13-87:29
+233                <action android:name="android.intent.action.BATTERY_OKAY" />
+233-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:17-77
+233-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:85:25-74
+234                <action android:name="android.intent.action.BATTERY_LOW" />
+234-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:17-76
+234-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:86:25-73
+235            </intent-filter>
+236        </receiver>
+237        <receiver
+237-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:89:9-99:20
+238            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+238-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:90:13-104
+239            android:directBootAware="false"
+239-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:91:13-44
+240            android:enabled="false"
+240-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:92:13-36
+241            android:exported="false" >
+241-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:93:13-37
+242            <intent-filter>
+242-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:95:13-98:29
+243                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+243-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:17-83
+243-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:96:25-80
+244                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+244-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:17-82
+244-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:97:25-79
+245            </intent-filter>
+246        </receiver>
+247        <receiver
+247-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:100:9-109:20
+248            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+248-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:101:13-103
+249            android:directBootAware="false"
+249-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:102:13-44
+250            android:enabled="false"
+250-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:103:13-36
+251            android:exported="false" >
+251-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:104:13-37
+252            <intent-filter>
+252-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:106:13-108:29
+253                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+253-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:17-79
+253-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:107:25-76
+254            </intent-filter>
+255        </receiver>
+256        <receiver
+256-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:110:9-121:20
+257            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+257-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:111:13-88
+258            android:directBootAware="false"
+258-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:112:13-44
+259            android:enabled="false"
+259-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:113:13-36
+260            android:exported="false" >
+260-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:114:13-37
+261            <intent-filter>
+261-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:116:13-120:29
+262                <action android:name="android.intent.action.BOOT_COMPLETED" />
+262-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:17-79
+262-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:133:25-76
+263                <action android:name="android.intent.action.TIME_SET" />
+263-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:17-73
+263-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:134:25-70
+264                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+264-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:17-81
+264-->C:\AarogyaRekha-Android\app\src\main\AndroidManifest.xml:135:25-78
+265            </intent-filter>
+266        </receiver>
+267        <receiver
+267-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:122:9-131:20
+268            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+268-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:123:13-99
+269            android:directBootAware="false"
+269-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:124:13-44
+270            android:enabled="@bool/enable_system_alarm_service_default"
+270-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:125:13-72
+271            android:exported="false" >
+271-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:126:13-37
+272            <intent-filter>
+272-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:128:13-130:29
+273                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+273-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:17-98
+273-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:129:25-95
+274            </intent-filter>
+275        </receiver>
+276        <receiver
+276-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:132:9-142:20
+277            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+277-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:133:13-78
+278            android:directBootAware="false"
+278-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:134:13-44
+279            android:enabled="true"
+279-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:135:13-35
+280            android:exported="true"
+280-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:136:13-36
+281            android:permission="android.permission.DUMP" >
+281-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:137:13-57
+282            <intent-filter>
+282-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:139:13-141:29
+283                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+283-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:17-88
+283-->[androidx.work:work-runtime:2.10.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\1cc361cfe694f466b00d53c417c50905\transformed\work-runtime-2.10.0\AndroidManifest.xml:140:25-85
+284            </intent-filter>
+285        </receiver>
+286
+287        <uses-library
+287-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:25:9-27:40
+288            android:name="androidx.window.extensions"
+288-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:26:13-54
+289            android:required="false" />
+289-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:27:13-37
+290        <uses-library
+290-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:28:9-30:40
+291            android:name="androidx.window.sidecar"
+291-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:29:13-51
+292            android:required="false" />
+292-->[androidx.window:window:1.0.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0121ed729a7f6c8fd81263c3672ad384\transformed\jetified-window-1.0.0\AndroidManifest.xml:30:13-37
+293
+294        <receiver
+294-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+295            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+295-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+296            android:directBootAware="false"
+296-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+297            android:enabled="true"
+297-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+298            android:exported="true"
+298-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+299            android:permission="android.permission.DUMP" >
+299-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+300            <intent-filter>
+300-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+301                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+301-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+301-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+302            </intent-filter>
+303            <intent-filter>
+303-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+304                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+304-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+304-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+305            </intent-filter>
+306            <intent-filter>
+306-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+307                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+307-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+307-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+308            </intent-filter>
+309            <intent-filter>
+309-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+310                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+310-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+310-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\f48b9fb15425f1355a861401dffb0283\transformed\jetified-profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+311            </intent-filter>
+312        </receiver>
+313
+314        <service
+314-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+315            android:name="androidx.room.MultiInstanceInvalidationService"
+315-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+316            android:directBootAware="true"
+316-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+317            android:exported="false" />
+317-->[androidx.room:room-runtime:2.6.1] C:\Users\Krithi\.gradle\caches\8.11.1\transforms\0a4f3f67c9a7b40088400c8710973a22\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+318    </application>
+319
+320</manifest>
