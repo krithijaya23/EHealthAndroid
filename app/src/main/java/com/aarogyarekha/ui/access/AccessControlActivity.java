@@ -98,21 +98,27 @@ public class AccessControlActivity extends AppCompatActivity {
         SessionManager session = SessionManager.getInstance(this);
         binding.progressBar.setVisibility(View.VISIBLE);
 
+        // Track both calls; hide progress when both complete
+        final int[] pending = {2};
+
         ApiClient.getApiService().getGrantedAccess(session.getBearerToken())
                 .enqueue(new retrofit2.Callback<AccessListResponse>() {
                     @Override public void onResponse(Call<AccessListResponse> call,
                                                     Response<AccessListResponse> response) {
                         if (binding == null) return;
-                        binding.progressBar.setVisibility(View.GONE);
                         byMe.clear();
                         if (response.isSuccessful() && response.body() != null
                                 && response.body().accessList != null)
                             byMe.addAll(response.body().accessList);
                         byMeAdapter.notifyDataSetChanged();
+                        pending[0]--;
+                        if (pending[0] == 0) binding.progressBar.setVisibility(View.GONE);
                         updateEmptyState();
                     }
                     @Override public void onFailure(Call<AccessListResponse> call, Throwable t) {
-                        if (binding != null) binding.progressBar.setVisibility(View.GONE);
+                        if (binding == null) return;
+                        pending[0]--;
+                        if (pending[0] == 0) binding.progressBar.setVisibility(View.GONE);
                     }
                 });
 
@@ -126,21 +132,40 @@ public class AccessControlActivity extends AppCompatActivity {
                                 && response.body().accessList != null)
                             withMe.addAll(response.body().accessList);
                         withMeAdapter.notifyDataSetChanged();
+                        pending[0]--;
+                        if (pending[0] == 0) binding.progressBar.setVisibility(View.GONE);
                         updateEmptyState();
                     }
                     @Override public void onFailure(Call<AccessListResponse> call, Throwable t) {
                         if (binding == null) return;
-                        binding.progressBar.setVisibility(View.GONE);
+                        pending[0]--;
+                        if (pending[0] == 0) binding.progressBar.setVisibility(View.GONE);
                     }
                 });
     }
 
     private void updateEmptyState() {
         List<AccessControl> current = showingByMe ? byMe : withMe;
-        binding.tvEmptyAccess.setVisibility(current.isEmpty() ? View.VISIBLE : View.GONE);
-        binding.tvEmptyAccess.setText(showingByMe
-                ? "You haven't shared any profile yet. Tap Grant Access below."
-                : "Nothing is shared with you yet.");
+        if (current.isEmpty()) {
+            binding.tvEmptyAccess.setVisibility(View.VISIBLE);
+            binding.tvEmptyAccess.setText(showingByMe
+                    ? "You haven't shared any profile yet.\nTap \"+ Grant New Access\" below."
+                    : "Nothing is shared with you yet.");
+        } else {
+            binding.tvEmptyAccess.setVisibility(View.GONE);
+            if (!showingByMe) {
+                // Count pending invitations so the user knows they need to accept
+                int pendingCount = 0;
+                for (AccessControl a : current) {
+                    if (a.isPending() && !isReallyExpired(a.expiryDate)) pendingCount++;
+                }
+                if (pendingCount > 0) {
+                    Toast.makeText(this,
+                            pendingCount + " pending invitation(s) — tap to accept",
+                            Toast.LENGTH_SHORT).show();
+                }
+            }
+        }
     }
 
     // ── Manage dialog (Shared By Me) ─────────────────────────────────────────
@@ -226,19 +251,86 @@ public class AccessControlActivity extends AppCompatActivity {
     }
 
     private void acceptInvitation(AccessControl a) {
+        // If the invitation is already expired locally, skip the network call
+        // and explain clearly what the user needs to do.
+        if (a.isExpired()) {
+            new AlertDialog.Builder(this)
+                    .setTitle("Invitation Expired")
+                    .setMessage("This invitation expired on " + formatLocal(a.expiryDate) +
+                            ".\n\nAsk the owner to create a new access grant for you.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
+        binding.progressBar.setVisibility(View.VISIBLE);
         ApiClient.getApiService()
                 .acceptInvitation(SessionManager.getInstance(this).getBearerToken(), a.id)
                 .enqueue(new retrofit2.Callback<BaseResponse>() {
-                    @Override public void onResponse(Call<BaseResponse> call, Response<BaseResponse> response) {
-                        String msg = response.isSuccessful() && response.body() != null
-                                ? response.body().message : "Accept failed";
-                        Toast.makeText(AccessControlActivity.this, msg, Toast.LENGTH_LONG).show();
-                        loadAll();
+                    @Override public void onResponse(Call<BaseResponse> call,
+                                                    Response<BaseResponse> response) {
+                        if (binding == null) return;
+                        binding.progressBar.setVisibility(View.GONE);
+                        if (response.isSuccessful() && response.body() != null
+                                && response.body().success) {
+                            Toast.makeText(AccessControlActivity.this,
+                                    response.body().message != null
+                                            ? response.body().message
+                                            : "Access accepted — you can now view the shared profile",
+                                    Toast.LENGTH_LONG).show();
+                            loadAll();
+                        } else {
+                            // Parse error body (Retrofit returns null body on 4xx)
+                            String msg = "Could not accept invitation";
+                            try {
+                                if (response.errorBody() != null) {
+                                    String raw = response.errorBody().string();
+                                    int start = raw.indexOf("\"message\":\"");
+                                    if (start >= 0) {
+                                        start += 11;
+                                        int end = raw.indexOf("\"", start);
+                                        if (end > start) msg = raw.substring(start, end);
+                                    }
+                                }
+                            } catch (Exception ignored) {}
+                            // Check for the specific "expired" error from the backend
+                            if (msg.toLowerCase().contains("expir")) {
+                                new AlertDialog.Builder(AccessControlActivity.this)
+                                        .setTitle("Invitation Expired")
+                                        .setMessage("This invitation has expired.\n\n" +
+                                                "Ask the owner to create a new access grant for you.")
+                                        .setPositiveButton("OK", null)
+                                        .show();
+                            } else {
+                                Toast.makeText(AccessControlActivity.this,
+                                        "Failed: " + msg, Toast.LENGTH_LONG).show();
+                            }
+                            loadAll();
+                        }
                     }
                     @Override public void onFailure(Call<BaseResponse> call, Throwable t) {
-                        Toast.makeText(AccessControlActivity.this, "Network error", Toast.LENGTH_SHORT).show();
+                        if (binding == null) return;
+                        binding.progressBar.setVisibility(View.GONE);
+                        Toast.makeText(AccessControlActivity.this,
+                                "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
+    }
+
+    static boolean isReallyExpired(String iso) {
+        if (iso == null || iso.isEmpty()) return false;
+        try {
+            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+            in.setTimeZone(TimeZone.getTimeZone("UTC"));
+            Date d = in.parse(iso);
+            return d != null && new Date().after(d);
+        } catch (Exception ignored) {}
+        try {
+            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
+            in.setTimeZone(TimeZone.getTimeZone("UTC"));
+            Date d = in.parse(iso);
+            return d != null && new Date().after(d);
+        } catch (Exception ignored) {}
+        return false;
     }
 
     static String formatLocal(String iso) {
@@ -301,7 +393,15 @@ public class AccessControlActivity extends AppCompatActivity {
 
             int bg, fg;
             String label;
-            if (a.isPending())  { bg = 0xFFD97706; fg = Color.WHITE; label = " PENDING "; }
+            // A grant can be pending AND past its expiryDate simultaneously —
+            // show it as expired in that case so the user understands it can't be accepted.
+            boolean reallyExpired = a.expiryDate != null && !a.expiryDate.isEmpty()
+                    && formatLocal(a.expiryDate).equals("—") == false
+                    && isReallyExpired(a.expiryDate);
+            if (reallyExpired && a.isPending()) {
+                // Pending but expired — treat as expired for display
+                bg = 0xFF94A3B8; fg = Color.WHITE; label = " EXPIRED ";
+            } else if (a.isPending())  { bg = 0xFFD97706; fg = Color.WHITE; label = " PENDING "; }
             else if (a.isActive()) { bg = 0xFF059669; fg = Color.WHITE; label = " ACTIVE "; }
             else if (a.isExpired()) { bg = 0xFF94A3B8; fg = Color.WHITE; label = " EXPIRED "; }
             else { bg = 0xFFDC2626; fg = Color.WHITE; label = " REVOKED "; }
@@ -311,10 +411,22 @@ public class AccessControlActivity extends AppCompatActivity {
 
             h.action.setOnClickListener(v -> {
                 if (sharedWithMe) {
-                    if (a.isPending()) acceptInvitation(a);
-                    else if (a.isActive()) openSharedProfile(a);
-                    else Toast.makeText(AccessControlActivity.this,
-                            "Access is " + a.status, Toast.LENGTH_SHORT).show();
+                    boolean expired = reallyExpired || a.isExpired();
+                    if (expired) {
+                        new AlertDialog.Builder(AccessControlActivity.this)
+                                .setTitle("Invitation Expired")
+                                .setMessage("This invitation expired on " + formatLocal(a.expiryDate) +
+                                        ".\n\nAsk the owner to create a new access grant.")
+                                .setPositiveButton("OK", null)
+                                .show();
+                    } else if (a.isPending()) {
+                        acceptInvitation(a);
+                    } else if (a.isActive()) {
+                        openSharedProfile(a);
+                    } else {
+                        Toast.makeText(AccessControlActivity.this,
+                                "Access is " + a.status, Toast.LENGTH_SHORT).show();
+                    }
                 } else {
                     showManageDialog(a);
                 }

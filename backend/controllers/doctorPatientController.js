@@ -176,22 +176,31 @@ const getMyDoctors = async (req, res, next) => {
     const profileMap = {};
     profiles.forEach(p => { profileMap[p.userId.toString()] = p; });
 
-    // For each relationship, also check whether a usable access grant exists
+    // For each relationship, also check whether a usable or pending access grant exists
     const AccessControl = require('../models/AccessControl');
     const grants = await AccessControl.find({
       ownerUserId: req.user._id,
-      status: 'active',
+      status: { $in: ['active', 'pending'] },
       expiryDate: { $gt: new Date() },
     });
     const grantedDoctorIds = new Set(
       grants.map(g => g.targetUserId?.toString()).filter(Boolean)
+    );
+    // Separate tracking for active vs pending so the UI can show the right label
+    const activeDoctorIds = new Set(
+      grants.filter(g => g.status === 'active').map(g => g.targetUserId?.toString()).filter(Boolean)
+    );
+    const pendingDoctorIds = new Set(
+      grants.filter(g => g.status === 'pending').map(g => g.targetUserId?.toString()).filter(Boolean)
     );
 
     const doctors = relationships
       .filter(r => r.doctorUserId) // skip orphaned records
       .map(r => {
         const dp = profileMap[r.doctorUserId._id.toString()];
-        const hasActiveGrant = grantedDoctorIds.has(r.doctorUserId._id.toString());
+        const uid = r.doctorUserId._id.toString();
+        const hasActiveGrant  = activeDoctorIds.has(uid);
+        const hasPendingGrant = pendingDoctorIds.has(uid) && !hasActiveGrant;
         return {
           relationshipId:   r._id,
           doctorId:         r.doctorUserId._id,
@@ -204,6 +213,7 @@ const getMyDoctors = async (req, res, next) => {
           qualification:    dp?.qualification  || '',
           addedAt:          r.addedAt,
           hasActiveGrant,
+          hasPendingGrant,
         };
       });
 

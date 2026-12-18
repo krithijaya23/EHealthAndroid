@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import com.aarogyarekha.R;
 import com.aarogyarekha.data.api.ApiClient;
@@ -39,6 +40,7 @@ public class GrantAccessActivity extends AppCompatActivity {
     private List<FamilyProfile> profiles;
     private FamilyProfile selectedProfile;
     private final Calendar expiry = Calendar.getInstance();
+    private boolean expiryPickedByUser = false; // true once the user touches the pickers
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,11 +51,14 @@ public class GrantAccessActivity extends AppCompatActivity {
         setSupportActionBar(binding.toolbar);
         if (getSupportActionBar() != null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
 
+        // Pre-set expiry to 7 days from now so the user always has a sane default
+        expiry.add(Calendar.DAY_OF_YEAR, 7);
+        updateExpiryPreview();
+
         binding.btnPickExpiryDate.setOnClickListener(v -> pickDate());
         binding.btnPickExpiryTime.setOnClickListener(v -> pickTime());
-        binding.btnGrant.setOnClickListener(v -> grant());
+        binding.btnGrant.setOnClickListener(v -> confirmAndGrant());
 
-        // Pre-fill for doctor-targeted grants launched from the doctor list
         String prefillEmail = getIntent().getStringExtra(EXTRA_PREFILL_EMAIL);
         String recipientRole = getIntent().getStringExtra(EXTRA_RECIPIENT_ROLE);
         if (prefillEmail != null && !prefillEmail.isEmpty()) {
@@ -75,8 +80,6 @@ public class GrantAccessActivity extends AppCompatActivity {
             binding.cbPermEdit.setChecked(false);
             binding.cbPermUpload.setAlpha(0.45f);
             binding.cbPermEdit.setAlpha(0.45f);
-            binding.tvExpiryPreview.setText("Doctor grants are view-only");
-            binding.tvExpiryPreview.setVisibility(View.VISIBLE);
         }
     }
 
@@ -117,29 +120,43 @@ public class GrantAccessActivity extends AppCompatActivity {
 
     private void pickDate() {
         Calendar now = Calendar.getInstance();
+        // Start date picker from current expiry value (not today) so the
+        // existing selection is preserved when re-opening.
         new DatePickerDialog(this, (d, y, m, day) -> {
             expiry.set(y, m, day);
+            expiryPickedByUser = true;
             updateExpiryPreview();
-        }, now.get(Calendar.YEAR), now.get(Calendar.MONTH), now.get(Calendar.DAY_OF_MONTH)).show();
+        }, expiry.get(Calendar.YEAR), expiry.get(Calendar.MONTH),
+                expiry.get(Calendar.DAY_OF_MONTH)).show();
     }
 
     private void pickTime() {
-        Calendar now = Calendar.getInstance();
         new TimePickerDialog(this, (t, h, min) -> {
             expiry.set(Calendar.HOUR_OF_DAY, h);
             expiry.set(Calendar.MINUTE, min);
             expiry.set(Calendar.SECOND, 0);
+            expiryPickedByUser = true;
             updateExpiryPreview();
-        }, now.get(Calendar.HOUR_OF_DAY), now.get(Calendar.MINUTE), true).show();
+        }, expiry.get(Calendar.HOUR_OF_DAY), expiry.get(Calendar.MINUTE), true).show();
     }
 
     private void updateExpiryPreview() {
         SimpleDateFormat local = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
-        binding.tvExpiryPreview.setText("Expires: " + local.format(expiry.getTime()));
+        long remaining = expiry.getTimeInMillis() - System.currentTimeMillis();
+        String warning = "";
+        if (remaining < 60 * 60 * 1000L) {
+            // Less than 1 hour — show a prominent warning
+            warning = "\n⚠️ Less than 1 hour — recipient won't have time to accept!";
+        } else if (remaining < 24 * 60 * 60 * 1000L) {
+            warning = "\n⚠️ Less than 24 hours remaining.";
+        }
+        binding.tvExpiryPreview.setText("Expires: " + local.format(expiry.getTime()) + warning);
         binding.tvExpiryPreview.setVisibility(View.VISIBLE);
     }
 
-    private void grant() {
+    /** Show a confirmation dialog before submitting so the user can review exactly
+     *  what profile is being shared, with whom, and until when. */
+    private void confirmAndGrant() {
         String email = binding.etRecipientEmail.getText().toString().trim();
         if (TextUtils.isEmpty(email) || !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             binding.etRecipientEmail.setError("Enter the recipient's registered email");
@@ -149,11 +166,49 @@ public class GrantAccessActivity extends AppCompatActivity {
             Toast.makeText(this, "Select which profile to share", Toast.LENGTH_SHORT).show();
             return;
         }
-        if (expiry.getTimeInMillis() <= System.currentTimeMillis()) {
-            Toast.makeText(this, "Set an expiration date and time in the future", Toast.LENGTH_LONG).show();
+        if (!binding.cbPermView.isChecked()) {
+            Toast.makeText(this, "View permission is required with any access", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        // Enforce minimum 1-hour expiry
+        long remaining = expiry.getTimeInMillis() - System.currentTimeMillis();
+        if (remaining <= 0) {
+            Toast.makeText(this, "Expiry must be in the future. Adjust the date/time.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        if (remaining < 60 * 60 * 1000L) {
+            Toast.makeText(this,
+                    "Expiry must be at least 1 hour from now so the recipient has time to accept.",
+                    Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        String profileLabel = selectedProfile.actualName != null && !selectedProfile.actualName.isEmpty()
+                ? selectedProfile.actualName : selectedProfile.profileName;
+        SimpleDateFormat local = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
+        String expiryLabel = local.format(expiry.getTime());
+
+        // Build permissions summary for the confirmation dialog
+        StringBuilder perms = new StringBuilder("View");
+        if (binding.cbPermUpload.isChecked()) perms.append(" + Upload");
+        if (binding.cbPermEdit.isChecked()) perms.append(" + Edit");
+
+        new AlertDialog.Builder(this)
+                .setTitle("Confirm Access Grant")
+                .setMessage(
+                        "Profile:     " + profileLabel + "\n" +
+                        "Recipient:   " + email + "\n" +
+                        "Permissions: " + perms + "\n" +
+                        "Expires:     " + expiryLabel + "\n\n" +
+                        "The recipient will see a pending invitation and must accept it " +
+                        "before viewing any records.")
+                .setPositiveButton("Grant Access", (d, w) -> submitGrant(email))
+                .setNegativeButton("Go Back", null)
+                .show();
+    }
+
+    private void submitGrant(String email) {
         // Serialize the chosen local date/time as a UTC ISO-8601 timestamp
         SimpleDateFormat utc = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
         utc.setTimeZone(TimeZone.getTimeZone("UTC"));
@@ -167,11 +222,6 @@ public class GrantAccessActivity extends AppCompatActivity {
         body.canEdit     = binding.cbPermEdit.isChecked();
         body.expiresAt   = expiresAt;
 
-        if (!body.canView) {
-            Toast.makeText(this, "View permission is required with any access", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
         binding.progressBar.setVisibility(View.VISIBLE);
         binding.btnGrant.setEnabled(false);
         ApiClient.getApiService()
@@ -181,24 +231,42 @@ public class GrantAccessActivity extends AppCompatActivity {
                                                     Response<AccessResponse> response) {
                         binding.progressBar.setVisibility(View.GONE);
                         binding.btnGrant.setEnabled(true);
-                        if (response.isSuccessful() && response.body() != null && response.body().success) {
-                            Toast.makeText(GrantAccessActivity.this,
-                                    response.body().message != null ? response.body().message
-                                            : "Access granted",
-                                    Toast.LENGTH_LONG).show();
+                        if (response.isSuccessful() && response.body() != null
+                                && response.body().success) {
+                            String msg = response.body().message != null
+                                    ? response.body().message
+                                    : "Invitation created — recipient must accept it";
+                            Toast.makeText(GrantAccessActivity.this, msg, Toast.LENGTH_LONG).show();
                             setResult(RESULT_OK);
                             finish();
                         } else {
+                            // Parse the error body — Retrofit returns null body on 4xx/5xx
                             String msg = "Could not grant access";
-                            if (response.body() != null && response.body().message != null)
+                            if (response.body() != null && response.body().message != null) {
                                 msg = response.body().message;
-                            Toast.makeText(GrantAccessActivity.this, msg, Toast.LENGTH_LONG).show();
+                            } else {
+                                try {
+                                    if (response.errorBody() != null) {
+                                        String raw = response.errorBody().string();
+                                        // Extract "message":"..." from JSON without a full parser
+                                        int start = raw.indexOf("\"message\":\"");
+                                        if (start >= 0) {
+                                            start += 11;
+                                            int end = raw.indexOf("\"", start);
+                                            if (end > start) msg = raw.substring(start, end);
+                                        }
+                                    }
+                                } catch (Exception ignored) {}
+                            }
+                            Toast.makeText(GrantAccessActivity.this,
+                                    "Failed: " + msg, Toast.LENGTH_LONG).show();
                         }
                     }
                     @Override public void onFailure(Call<AccessResponse> call, Throwable t) {
                         binding.progressBar.setVisibility(View.GONE);
                         binding.btnGrant.setEnabled(true);
-                        Toast.makeText(GrantAccessActivity.this, "Network error", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(GrantAccessActivity.this,
+                                "Network error: " + t.getMessage(), Toast.LENGTH_SHORT).show();
                     }
                 });
     }

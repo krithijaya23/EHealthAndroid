@@ -119,6 +119,19 @@ public class MyPatientsFragment extends Fragment {
     }
 
     private void acceptAndReload(AccessControl grant) {
+        // Check expiry locally before making the network call
+        Date exp = DoctorDashboardFragment.parseIso(grant.expiryDate);
+        if (exp != null && exp.before(new Date())) {
+            new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Invitation Expired")
+                    .setMessage("This invitation expired on " +
+                            new java.text.SimpleDateFormat("dd MMM yyyy, hh:mm a",
+                                    java.util.Locale.getDefault()).format(exp) +
+                            ".\n\nAsk the patient to create a new access grant for you.")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return;
+        }
         if (binding != null) binding.progressBar.setVisibility(android.view.View.VISIBLE);
         ApiClient.getApiService()
                 .acceptInvitation(SessionManager.getInstance(requireContext()).getBearerToken(),
@@ -129,19 +142,48 @@ public class MyPatientsFragment extends Fragment {
                                            Response<com.aarogyarekha.data.model.BaseResponse> response) {
                         if (binding == null) return;
                         binding.progressBar.setVisibility(android.view.View.GONE);
-                        String msg = response.isSuccessful() && response.body() != null
-                                ? response.body().message : "Could not accept invitation";
-                        android.widget.Toast.makeText(requireContext(), msg,
-                                android.widget.Toast.LENGTH_LONG).show();
-                        // Reload so the card changes from PENDING to ACTIVE
-                        loadPatients();
+                        if (response.isSuccessful() && response.body() != null
+                                && response.body().success) {
+                            android.widget.Toast.makeText(requireContext(),
+                                    response.body().message != null
+                                            ? response.body().message
+                                            : "Access accepted — you can now view the records",
+                                    android.widget.Toast.LENGTH_LONG).show();
+                            loadPatients();
+                        } else {
+                            // Parse error body
+                            String msg = "Could not accept invitation";
+                            try {
+                                if (response.errorBody() != null) {
+                                    String raw = response.errorBody().string();
+                                    int start = raw.indexOf("\"message\":\"");
+                                    if (start >= 0) {
+                                        start += 11;
+                                        int end = raw.indexOf("\"", start);
+                                        if (end > start) msg = raw.substring(start, end);
+                                    }
+                                }
+                            } catch (Exception ignored) {}
+                            if (msg.toLowerCase().contains("expir")) {
+                                new androidx.appcompat.app.AlertDialog.Builder(requireContext())
+                                        .setTitle("Invitation Expired")
+                                        .setMessage("This invitation has expired.\n\n" +
+                                                "Ask the patient to create a new access grant.")
+                                        .setPositiveButton("OK", null)
+                                        .show();
+                            } else {
+                                android.widget.Toast.makeText(requireContext(),
+                                        "Failed: " + msg, android.widget.Toast.LENGTH_LONG).show();
+                            }
+                            loadPatients();
+                        }
                     }
                     @Override
                     public void onFailure(Call<com.aarogyarekha.data.model.BaseResponse> call, Throwable t) {
                         if (binding == null) return;
                         binding.progressBar.setVisibility(android.view.View.GONE);
                         android.widget.Toast.makeText(requireContext(),
-                                "Network error", android.widget.Toast.LENGTH_SHORT).show();
+                                "Network error: " + t.getMessage(), android.widget.Toast.LENGTH_SHORT).show();
                     }
                 });
     }

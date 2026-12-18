@@ -13,4 +13,5 @@ public class DoctorRelationship {
     @SerializedName("qualification")    public String qualification;
     @SerializedName("addedAt")          public String addedAt;
     @SerializedName("hasActiveGrant")   public boolean hasActiveGrant;
+    @SerializedName("hasPendingGrant")  public boolean hasPendingGrant;
 }

@@ -410,13 +410,16 @@ public class ProfilesFragment extends Fragment {
             if (details.length() == 0) details.append("Details not provided");
             h.tvDetails.setText(details.toString());
 
-            // Access status line
+            // Access status line — three distinct states
             if (d.hasActiveGrant) {
-                h.tvAccess.setText("ACCESS GRANTED");
+                h.tvAccess.setText("✓ RECORD ACCESS ACTIVE");
                 h.tvAccess.setTextColor(h.itemView.getResources().getColor(R.color.color_success, null));
-            } else {
-                h.tvAccess.setText("NO RECORD ACCESS — grant via Access Control");
+            } else if (d.hasPendingGrant) {
+                h.tvAccess.setText("⏳ INVITATION SENT — awaiting doctor acceptance");
                 h.tvAccess.setTextColor(h.itemView.getResources().getColor(R.color.color_warning, null));
+            } else {
+                h.tvAccess.setText("NO RECORD ACCESS — tap share to grant");
+                h.tvAccess.setTextColor(h.itemView.getResources().getColor(R.color.text_muted, null));
             }
 
             h.btnRemove.setOnClickListener(v -> { if (removeListener != null) removeListener.onRemove(d); });
